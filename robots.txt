@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://piracidade.com.br/sitemap.xml

@@ -23,5 +23,4 @@ function start(){scan(document.documentElement);icons();
   m.addedNodes&&m.addedNodes.forEach(scan);});})
  .observe(document.documentElement,{childList:true,subtree:true,attributes:true,
   attributeFilter:['src','style','href']});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
-else start();})();
+start();})();

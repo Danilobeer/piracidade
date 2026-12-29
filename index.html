@@ -65,6 +65,7 @@ nav.main a[aria-current]{border-bottom-color:var(--cyan)}
 .destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.93) 42%);color:#fff;padding:70px 30px 26px}
 .destaque h1{color:#fff;max-width:72%}.destaque p{color:#e3eef8;max-width:68%}.destaque .meta{color:#cfe3f5}.destaque .meta b{color:#fff}
 .hero-capivara{position:absolute;right:18px;bottom:0;height:62%;width:auto;z-index:3;pointer-events:none}
+.destaque .foto img.hero-capivara{width:auto;height:78%;object-fit:contain}
 .hero-balao{position:absolute;right:24px;bottom:34%;z-index:4;background:rgba(255,255,255,.96);color:var(--navy);border-radius:14px;padding:14px 16px;max-width:230px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .hero-balao small{color:var(--blue);font-weight:800}.hero-balao b{display:block;font-size:19px;line-height:1.2;margin:2px 0 10px}
 .hero-balao a{background:var(--cyan);color:#fff;font-weight:800;border-radius:8px;padding:10px 14px;display:inline-block}
@@ -174,11 +175,11 @@ main{display:flex;flex-direction:column}
  .tabs a{color:#fff;font-weight:800;font-size:13px;text-transform:uppercase;padding:12px 12px;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
  .tabs a[aria-current]{border-bottom-color:var(--cyan)}
  .wrap{padding:0 14px}
- .ad-970 .slot,.ad-728 .slot{max-width:300px;min-height:250px}
+ .ad-970 .slot,.ad-728 .slot{max-width:100%;min-height:104px}
  .hero-grid{display:contents}
- .destaque{order:1;margin-top:14px}
- #sec-ultimas{order:2}
- .ad-topo{order:3}
+ .ad-topo{order:1;margin:14px auto 2px}
+ .destaque{order:2;margin-top:14px}
+ #sec-ultimas{order:3}
  .side-col{order:4;display:flex;flex-direction:column;gap:0}
  .ad-meio{order:5}
  #sec-suacidade{order:6}
@@ -187,9 +188,11 @@ main{display:flex;flex-direction:column}
  .videos{grid-template-columns:1fr}
  .top-search{display:none}
  .destaque{position:relative}
- .destaque .foto{aspect-ratio:16/11}
- .destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.92) 38%);color:#fff;padding:52px 18px 18px}
- .destaque h1{font-size:24px;color:#fff}.destaque p{color:#e3eef8;font-size:14.5px}.destaque .meta{color:#cfe3f5}
+ .destaque .foto{aspect-ratio:16/10}
+ .destaque .foto .tag{z-index:5}
+ .destaque .foto .tag.cidade-tag{top:50px;left:16px;right:auto}
+ .destaque .corpo{position:static;background:linear-gradient(180deg,#072c5e,#031633);color:#fff;padding:16px 18px 18px}
+ .destaque h1{font-size:24px;color:#fff;max-width:100%}.destaque p{color:#e3eef8;font-size:14.5px;max-width:100%}.destaque .meta{color:#cfe3f5;max-width:100%}
  .capivara h2{font-size:24px}.capivara p{font-size:14.5px}
  .cards{grid-template-columns:1fr;gap:12px}
  .card{flex-direction:row;align-items:stretch}
@@ -202,7 +205,7 @@ main{display:flex;flex-direction:column}
  .bottombar a[aria-current]{color:var(--blue)}
 }
 @media(max-width:900px){.suacidade{grid-template-columns:1fr 1fr}.ticker .itens a:nth-child(n+2){display:none}}
-@media(max-width:680px){.rail{display:none}.hero-capivara{height:46%}.hero-balao{display:none}.destaque h1,.destaque p{max-width:100%}.suacidade{grid-template-columns:1fr}.ticker .rot{font-size:11px}}
+@media(max-width:680px){.rail{display:none}.destaque .foto img.hero-capivara{height:76%;right:6px;bottom:0;z-index:6;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}.hero-balao{display:none}.destaque h1,.destaque p{max-width:100%}.suacidade{grid-template-columns:1fr}.ticker .rot{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -325,7 +328,7 @@ if(nf)nf.onsubmit=function(e){e.preventDefault();var em=nf.email.value;
 if(!A.length){document.getElementById('destaque').innerHTML='<div class="corpo"><h1>Últimas notícias</h1><p><a href="arquivo.html">Abrir o arquivo de notícias ›</a></p></div>';return;}
 /* destaque = manchete mais recente */
 var d=A[0];
-document.getElementById('destaque').innerHTML='<a href="'+link(d)+'"><div class="foto">'+(foto(d)?'<img src="'+foto(d)+'" alt="" fetchpriority="high">':'')+'<span class="tag">'+esc(CAT[d.cat]||d.cat)+'</span><span class="tag cidade-tag">📍 '+esc(cidade(d))+' · SP</span></div><img class="hero-capivara" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"><div class="corpo"><h1>'+esc(d.title)+'</h1><p>'+esc(resumo(d))+'</p><p class="meta">Por <b>Redação PiraCidade</b> · '+esc(rel(d.date))+' ('+esc(d.date)+') · '+d.leitura+' min de leitura</p></div></a><div class="hero-balao"><small>Piracicaba de todos nós</small><b>Capivara repórter traz as notícias da cidade</b><a href="sobre.html">Acompanhe aqui ›</a></div>';
+document.getElementById('destaque').innerHTML='<a href="'+link(d)+'"><div class="foto">'+(foto(d)?'<img src="'+foto(d)+'" alt="" fetchpriority="high">':'')+'<span class="tag">'+esc(CAT[d.cat]||d.cat)+'</span><span class="tag cidade-tag">📍 '+esc(cidade(d))+' · SP</span><img class="hero-capivara" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"></div><div class="corpo"><h1>'+esc(d.title)+'</h1><p>'+esc(resumo(d))+'</p><p class="meta">Por <b>Redação PiraCidade</b> · '+esc(rel(d.date))+' ('+esc(d.date)+') · '+d.leitura+' min de leitura</p></div></a><div class="hero-balao"><small>Piracicaba de todos nós</small><b>Capivara repórter traz as notícias da cidade</b><a href="sobre.html">Acompanhe aqui ›</a></div>';
 /* trilho direito: 3 notícias (Exemplo 11) */
 document.getElementById('rail').innerHTML=A.slice(1,4).map(function(n){return '<article class="rail-card"><a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true" style="display:block">'+(foto(n)?'<img src="'+foto(n)+'" alt="" loading="lazy">':'')+'</a><div class="corpo"><span class="cat '+esc(n.cat)+'">'+esc(CAT[n.cat]||n.cat)+'</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></article>'}).join('');
 /* faixa Agora na região */

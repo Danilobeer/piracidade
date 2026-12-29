@@ -76,3 +76,48 @@ h1,h2,.cod,.logo-txt{font-family:"Baloo 2",Poppins,Inter,system-ui,sans-serif}
 .hero-pag .wrap{position:relative;z-index:1}
 @media(max-width:900px){.page-h-row{max-width:calc(100% - 104px)}}
 @media(max-width:560px){.page-h-row{max-width:calc(100% - 78px)}}
+
+/* Overflow mobile/tablet: grids nunca estouram a largura (cards/Servico/rodape cortados) */
+html,body{overflow-x:clip;max-width:100%}
+.wrap{width:100%}
+.suacidade>* ,.cards>*,.pf-grid>*,.foot-grid>*,.hero-grid>*,.esp-hero>*{min-width:0}
+.card,.servdia,.clube-card{min-width:0;overflow:hidden}
+.card h3,.card p,.servdia li,footer a{overflow-wrap:break-word}
+footer form{flex-wrap:wrap}footer input{flex:1 1 160px;min-width:0}footer button{flex:0 1 auto}
+img{max-width:100%}
+@media(max-width:1024px){.suacidade{grid-template-columns:1fr 1fr}.pf-grid,.foot-grid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.suacidade,.pf-grid,.foot-grid,.cards{grid-template-columns:1fr}.servdia{width:100%}.ad .slot{max-width:100%}}
+
+/* Destaque editorias/cidades: titulo uma vez, abaixo da foto (sem overlay duplicado/cortado) */
+.hero-grid .destaque .corpo{position:static;background:#fff;color:#10233c;padding:20px 24px 24px}
+.hero-grid .destaque h1,.hero-grid .destaque h2{color:#041e42;max-width:100%}
+.hero-grid .destaque p{color:#33475e;max-width:100%}
+.hero-grid .destaque .meta{color:#5a6b7a}
+
+/* Videos igual Exemplo 18/PDF: destaque thumb+play, Mais vistos, grade clara */
+.videos-hero{align-items:start}
+.video-destaque .foto{position:relative;display:block;aspect-ratio:16/9}
+.video-destaque .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.play-big{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:#0b63ce;border:6px solid #fff;color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(4,30,66,.35)}
+.mais-vistos li{align-items:flex-start}
+.lat-thumb{position:relative;flex:none;width:132px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;display:block;background:#dbe5ee}
+.lat-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play-sm{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:#0b63ce;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.video-card{background:#fff;color:#10233c;border-radius:0;padding:0;min-height:0;display:flex;flex-direction:column;gap:8px;box-shadow:none}
+.video-card:hover{text-decoration:none}
+.video-card .thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#dbe5ee}
+.video-card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.video-card .play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:#fff;color:#0b63ce;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(4,30,66,.3)}
+.video-card h3{font-size:16px;line-height:1.3;margin:2px 0 0;color:#041e42}
+.video-card .meta{font-size:13px;color:#5a6b7a}
+@media(max-width:1024px){.videos{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.videos{grid-template-columns:1fr}.lat-thumb{width:104px}.play-big{width:68px;height:68px;font-size:26px}}
+/* hero: título não fica atrás da capivara */
+.hero-pag h1{max-width:64%}
+.hero-pag .sub{max-width:54%}
+@media(max-width:1100px){.hero-pag h1,.hero-pag .sub{max-width:100%}}
+/* destaque: link do titulo navy no corpo branco (era branco no branco nas cidades) */
+.destaque .corpo h1 a,.destaque .corpo h2 a,.destaque .corpo h3 a{color:#041e42;text-decoration:none}
+.destaque .corpo h1 a:hover,.destaque .corpo h2 a:hover{color:#0b63ce;text-decoration:underline}
+.destaque .corpo{color:#10233c}

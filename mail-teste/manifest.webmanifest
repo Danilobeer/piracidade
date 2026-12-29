@@ -24,6 +24,30 @@
   },
   "icons": [
     {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
       "src": "icons/favicon-64.png",
       "sizes": "64x64",
       "type": "image/png",
@@ -46,12 +70,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "screenshots": [
@@ -78,6 +96,11 @@
       "url": "./#escrever",
       "icons": [
         {
+          "src": "logo.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        },
+        {
           "src": "icons/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
@@ -91,6 +114,11 @@
       "url": "./#entrada",
       "icons": [
         {
+          "src": "logo.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        },
+        {
           "src": "icons/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
@@ -103,6 +131,11 @@
       "description": "Continuar um rascunho salvo neste aparelho",
       "url": "./#rascunhos",
       "icons": [
+        {
+          "src": "logo.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        },
         {
           "src": "icons/icon-192.png",
           "sizes": "192x192",

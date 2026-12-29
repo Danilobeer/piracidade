@@ -1,12 +1,17 @@
 {
   "name": "PLIM",
   "short_name": "PLIM",
+  "id": "./",
   "lang": "pt-BR",
   "dir": "ltr",
   "description": "PLIM — chegou, você viu · by DPCorp. App de e-mail (teste): Android, iPhone e PC. Exemplos marcados; nada sigiloso.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#07031a",
   "theme_color": "#07031a",
@@ -14,7 +19,34 @@
     "productivity",
     "news"
   ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "icons": [
+    {
+      "src": "icons/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "logo.svg",
       "sizes": "any",
@@ -22,14 +54,61 @@
       "purpose": "any"
     }
   ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "PLIM no computador (exemplos marcados)"
+    },
+    {
+      "src": "screenshots/celular.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "PLIM no celular (exemplos marcados)"
+    }
+  ],
   "shortcuts": [
     {
       "name": "Escrever e-mail",
-      "url": "./#escrever"
+      "short_name": "Escrever",
+      "description": "Abrir um e-mail novo",
+      "url": "./#escrever",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Caixa de entrada",
-      "url": "./#entrada"
+      "short_name": "Entrada",
+      "description": "Ver a caixa de entrada",
+      "url": "./#entrada",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Rascunhos",
+      "short_name": "Rascunhos",
+      "description": "Continuar um rascunho salvo neste aparelho",
+      "url": "./#rascunhos",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

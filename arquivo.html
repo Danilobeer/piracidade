@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arquivo de notícias | PiraCidade</title><style>body{font:17px/1.6 system-ui;margin:0;color:#16202a;background:#f6f8fa}header,footer{background:#0b2340;color:#fff;padding:16px}header a,footer a{color:#fff}main{max-width:900px;margin:0 auto;padding:24px 16px 48px}.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0}.meta{color:#5a6b7a;font-size:14px}button,input{font:inherit;padding:10px;min-height:44px}.ad{border:1px dashed #8aa;padding:18px;text-align:center;color:#456;margin:24px 0}.ad b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase}</style></head><body>
+<header><a href="index.html">PiraCidade</a> · <a href="noticias.html">Notícias</a> · <a href="cidades.html">Cidades</a></header>
+<main><h1>Arquivo de notícias</h1><p id="count" aria-live="polite"></p><input id="q" type="search" placeholder="Buscar no arquivo…" aria-label="Buscar no arquivo"><div class="ad"><b>Publicidade</b><a href="contato.html#anuncie">Anuncie no PiraCidade</a></div><div id="list"></div><p><button id="prev">Anterior</button> <span id="page"></span> <button id="next">Próxima</button></p></main>
+<footer>PiraCidade — Piracicaba + 24 cidades · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a> · <a href="contato.html">Contato</a></footer>
+<script src="assets/piracidade-dados.js"></script><script>
+(function(){var a=window.PIRACIDADE_ACERVO||[],per=12,page=1,q='';
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){var f=a.filter(function(x){return !q||(x.title+' '+x.cat+' '+x.cidades).toLowerCase().indexOf(q)>-1});var pages=Math.max(1,Math.ceil(f.length/per));if(page>pages)page=pages;var slice=f.slice((page-1)*per,page*per);
+document.getElementById('count').textContent=f.length?('Mostrando '+slice.length+' de '+f.length+' notícias alcançáveis'):'Nenhum resultado';
+document.getElementById('list').innerHTML=slice.map(function(x){return '<article class="card"><p class="meta">'+esc(x.date)+' · '+esc(x.cat)+' · '+esc(x.cidades)+'</p><h2><a href="materia.html?id='+encodeURIComponent(x.id)+'">'+esc(x.title)+'</a></h2></article>'}).join('')||'<p>Nenhum resultado para essa busca.</p>';
+document.getElementById('page').textContent='Página '+page+' de '+pages;document.getElementById('prev').disabled=page<=1;document.getElementById('next').disabled=page>=pages;}
+document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();page=1;render()});
+document.getElementById('prev').onclick=function(){page--;render()};document.getElementById('next').onclick=function(){page++;render()};render();
+})();
+</script><script src="assets/js/piracidade-loja3.js?v=3"></script></body></html>

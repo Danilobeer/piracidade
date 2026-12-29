@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matéria | PiraCidade</title><meta name="description" content="Notícia do PiraCidade — Piracicaba e região."><style>body{font:17px/1.6 system-ui;margin:0;color:#16202a;background:#f6f8fa}header,footer{background:#0b2340;color:#fff;padding:16px}header a,footer a{color:#fff}main{max-width:760px;margin:0 auto;padding:24px 16px 48px;background:#fff}h1{line-height:1.2}.meta{color:#5a6b7a}.ad{border:1px dashed #8aa;padding:18px;text-align:center;color:#456;margin:24px 0}.ad b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase}</style></head><body>
+<header><a href="index.html">PiraCidade</a> · <a href="noticias.html">Notícias</a> · <a href="arquivo.html">Arquivo</a> · <a href="cidades.html">Cidades</a></header>
+<main><article id="m"><p>Carregando…</p></article><div class="ad"><b>Publicidade</b><a href="contato.html#anuncie">Anuncie no PiraCidade</a></div><section><h2>Leia também</h2><ul id="rel"></ul></section></main>
+<footer>PiraCidade — Piracicaba + 24 cidades · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a> · <a href="contato.html">Contato</a></footer>
+<script src="assets/piracidade-dados.js"></script><script>
+(function(){var id=new URLSearchParams(location.search).get('id')||location.hash.slice(1);var a=window.PIRACIDADE_ACERVO||[];var n=a.find(function(x){return x.id===id});var m=document.getElementById('m');
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+if(!n){m.innerHTML='<h1>Notícia não encontrada</h1><p>Volte ao <a href="arquivo.html">arquivo de notícias</a>.</p>';return}
+document.title=n.title+' | PiraCidade';
+m.innerHTML='<p class="meta">'+esc(n.cat)+' · '+esc(n.cidades)+' · '+esc(n.date)+'</p><h1>'+esc(n.title)+'</h1>'+(n.text||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'<p><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard&&navigator.clipboard.writeText(location.href)">Compartilhar</button></p>';
+document.getElementById('rel').innerHTML=a.filter(function(x){return x.id!==n.id&&(x.cidades===n.cidades||x.cat===n.cat)}).slice(0,5).map(function(x){return '<li><a href="materia.html?id='+encodeURIComponent(x.id)+'">'+esc(x.title)+'</a></li>'}).join('');
+})();
+</script><script src="assets/js/piracidade-loja3.js?v=3"></script></body></html>

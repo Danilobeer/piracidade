@@ -49,6 +49,7 @@
 })();
 /* Rodapé padrão "Sobre o grupo" em todas as páginas */
 (function(){
+ if(/piracidade/.test(location.hostname))return; /* PiraCidade tem rodapé próprio; links do portal DPCorp não existem neste domínio */
  document.addEventListener('DOMContentLoaded',function(){
   if(document.querySelector('.dp-rodape-grupo'))return;
   /* um rodapé só: remove rodapés antigos da página */

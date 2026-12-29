@@ -1,7 +1,7 @@
 /* PiraCidade — banner/topo padrão PDF (Exemplos 12/13/14): fonte, fundo com ondas e capivara */
 html,body{overflow-x:clip}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,.cod,.logo-txt{font-family:Poppins,Inter,system-ui,sans-serif}
+h1,h2,.cod,.logo-txt{font-family:"Baloo 2",Poppins,Inter,system-ui,sans-serif}
 .mast{background:linear-gradient(180deg,#062a5e 0%,#041f47 78%,#031633 100%);position:relative}
 .mast::after{content:"";position:absolute;right:0;bottom:0;width:46%;height:64px;pointer-events:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 80' preserveAspectRatio='none'%3E%3Cpath d='M0 78 C150 20 300 90 450 38 C520 14 570 22 600 8 L600 80 Z' fill='%230b63ce' fill-opacity='.35'/%3E%3Cpath d='M60 80 C200 34 340 88 480 44 C540 26 580 30 600 22 L600 80 Z' fill='%2318b26b' fill-opacity='.28'/%3E%3Cpath d='M0 70 C160 16 320 76 600 2' fill='none' stroke='%2338bdf8' stroke-opacity='.5' stroke-width='2'/%3E%3C/svg%3E") right bottom/100% 100% no-repeat}
 .mast-row{position:relative;z-index:1}
@@ -20,7 +20,7 @@ h1,h2,.cod,.logo-txt{font-family:Poppins,Inter,system-ui,sans-serif}
  color:#0a2547}
 /* Título do banner: letra do PDF */
 .hero-cidades h1,.hero-pag h1,.page-h h1,.page-head h1,.clube-faixa h1{
- font-family:Poppins,Inter,system-ui,sans-serif;font-weight:800;color:#062a5e;letter-spacing:-.025em;line-height:1.02}
+ font-family:"Baloo 2",Poppins,Inter,system-ui,sans-serif;font-weight:800;color:#062a5e;letter-spacing:-.025em;line-height:1.02}
 .hero-cidades h1{font-size:clamp(58px,8.4vw,118px)}
 .hero-pag h1{font-size:clamp(52px,7vw,88px)}
 .page-h h1,.page-head h1{font-size:clamp(44px,6vw,76px)}

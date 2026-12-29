@@ -1,422 +1,393 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org; frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://bauval.org; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>XV de Piracicaba | PiraCidade</title><link rel="canonical" href="https://piracidade.com.br/xv.html">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org; frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://bauval.org; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XV de Piracicaba — aba exclusiva PiraCidade</title>
+<meta name="description" content="Página exclusiva do XV de Piracicaba no PiraCidade: notícias, próximos jogos e a história do clube, que manda seus jogos no Barão da Serra Negra.">
+<link rel="canonical" href="https://piracidade.com.br/xv.html">
+<link rel="icon" href="assets/piracidade-favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#041e42">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PiraCidade"><meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://piracidade.com.br/xv.html"><meta property="og:title" content="XV de Piracicaba — PiraCidade">
+<meta property="og:description" content="Página exclusiva do XV de Piracicaba no PiraCidade: notícias, próximos jogos e a história do clube, que manda seus jogos no Barão da Serra Negra.">
+<meta property="og:image" content="https://piracidade.com.br/assets/piracidade-logo.svg">
 <style>
-  :root{
-    --bg:#f4f4f2; --surface:#ffffff; --ink:#111111; --muted:#5c5c5c;
-    --line:#dcdcdc; --black:#0a0a0a; --white:#ffffff;
-    --navy:#10294f; /* identidade PiraCidade, discreta */
-    --chip:#eeeeec;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0d0d0d; --surface:#171717; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2c2c2c; --chip:#222222; --navy:#8fb3e8; }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-  a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+:root{--navy:#041e42;--navy2:#072c5e;--blue:#0b6fa3;--cyan:#19a7e0;--ink:#10233c;--mut:#5a6b7a;--line:#dbe5ee;--bg:#f4f7fa;--gold:#f5b921;--green:#2e9e5b}
+*{box-sizing:border-box}html{scroll-padding-top:150px}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #facc15;box-shadow:0 0 0 5px #04102f;border-radius:4px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:99}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+/* ===== Cabeçalho — barra azul MAIOR (Exemplo 12): logo dentro da barra azul ===== */
+.topbar{background:#031633;color:#cfe3f5;font-size:13px}
+.topbar .wrap{display:flex;gap:18px;align-items:center;min-height:36px;flex-wrap:wrap}
+.topbar b{color:#fff}.topbar .sp{flex:1}.topbar a{color:#cfe3f5;font-weight:600}
+header.mast{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff}
+.mast-row{display:flex;align-items:center;gap:28px;min-height:124px;padding:10px 0}
+.mast .logo{height:104px;width:auto;display:block}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav.main a{color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:12px 10px;border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center}
+nav.main a[aria-current]{border-bottom-color:var(--cyan)}
+.mast-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{width:48px;height:48px;border-radius:50%;border:2px solid #7fb6d9;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.btn-anuncie{background:var(--cyan);color:#fff;font-weight:800;border-radius:999px;padding:13px 22px;min-height:48px;display:inline-flex;align-items:center;gap:8px}
+.btn-anuncie:hover{background:var(--blue);text-decoration:none}
+.hamb{display:none;background:none;border:0;color:#fff;font-size:28px;width:48px;height:48px;cursor:pointer}
+.searchbar{display:none;background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
+.searchbar.open{display:block}
+.searchbar form{display:flex;gap:10px}.searchbar input{flex:1;font:inherit;padding:12px 16px;border:2px solid var(--blue);border-radius:999px;min-height:48px}
+.searchbar button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:0 26px;font-weight:800;cursor:pointer;min-height:48px}
+.tabs{display:none}
+/* ===== Publicidade marcada ===== */
+.ad{margin:22px auto;text-align:center}
+.ad small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.ad .slot{margin:0 auto;border-radius:12px;background:linear-gradient(90deg,#072c5e,#0b6fa3);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px;text-align:center}
+.ad .slot:hover{text-decoration:none;filter:brightness(1.08)}
+.ad .slot b{font-size:20px;font-weight:900;color:#fff}.ad .slot span{font-size:13.5px;color:#d7e9f7}
 
-  /* barra PiraCidade */
-  .topbar{background:var(--surface);border-bottom:3px solid var(--ink)}
-  .topbar .wrap{display:flex;align-items:center;gap:12px;min-height:52px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-  .brand{font-weight:900;letter-spacing:.14em;font-size:15px;color:var(--navy)}
-  .brand small{display:block;letter-spacing:.28em;font-size:9px;color:var(--muted);font-weight:700}
-  .preview-badge{margin-left:auto;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;
-    letter-spacing:.12em;padding:7px 12px;border-radius:999px;text-transform:uppercase}
-  @media (prefers-color-scheme: dark){ .preview-badge{background:#f2f2f2;color:#0d0d0d} }
+.ad-970 .slot{max-width:970px;min-height:110px}.ad-728 .slot{max-width:728px;min-height:110px}
+/* ===== Destaque + capivara + mais lidas ===== */
+.hero-grid{display:grid;grid-template-columns:3fr 1fr;gap:22px;margin-top:8px}
+.ticker{background:#fff;border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;gap:16px;align-items:center;min-height:46px;overflow:hidden}
+.ticker .rot{background:#d92d20;color:#fff;font-weight:900;font-size:12.5px;letter-spacing:.05em;padding:7px 14px;border-radius:6px;white-space:nowrap}
+.ticker .itens{display:flex;gap:26px;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}
+.ticker .itens a{overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.ticker .vermais{margin-left:auto;color:var(--blue);font-weight:800;white-space:nowrap}
+.rail{display:flex;flex-direction:column;gap:16px}
+.rail-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(4,30,66,.07)}
+.rail-card .foto{aspect-ratio:16/7.5;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--blue))}
+.rail-card .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.rail-card .corpo{padding:11px 14px 13px}.rail-card h3{font-size:15px;line-height:1.3;margin:6px 0 4px}
+.destaque{position:relative}
+.destaque .foto{aspect-ratio:16/9.2!important}
+.destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.93) 42%);color:#fff;padding:70px 30px 26px}
+.destaque h1{color:#fff;max-width:72%}.destaque p{color:#e3eef8;max-width:68%}.destaque .meta{color:#cfe3f5}.destaque .meta b{color:#fff}
+.hero-capivara{position:absolute;right:18px;bottom:0;height:62%;width:auto;z-index:3;pointer-events:none}
+.hero-balao{position:absolute;right:24px;bottom:34%;z-index:4;background:rgba(255,255,255,.96);color:var(--navy);border-radius:14px;padding:14px 16px;max-width:230px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.hero-balao small{color:var(--blue);font-weight:800}.hero-balao b{display:block;font-size:19px;line-height:1.2;margin:2px 0 10px}
+.hero-balao a{background:var(--cyan);color:#fff;font-weight:800;border-radius:8px;padding:10px 14px;display:inline-block}
+.suacidade{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:20px}
+.suacidade .card.big .foto{aspect-ratio:16/10}
+.servdia{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;border-radius:16px;padding:22px}
+.servdia h2{color:#fff;border:0;padding:0}.servdia ul{list-style:none;margin:0;padding:0}
+.servdia li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.18);font-weight:700}
+.servdia li a{color:#fff}.servdia .btn{display:block;text-align:center;background:var(--cyan);color:#fff;font-weight:900;border-radius:9px;padding:13px;margin-top:16px}
+.servdia p{color:#cfe3f5;font-size:13px}
+.btn-assine{background:var(--cyan);color:#fff!important;font-weight:900;border-radius:999px;padding:8px 18px}
 
-  /* hero preto e branco */
-  .hero{background:var(--black);color:var(--white);position:relative;overflow:hidden}
-  .hero::after{content:"XV";position:absolute;right:-30px;top:50%;transform:translateY(-50%);
-    font-size:340px;font-weight:900;line-height:1;color:transparent;
-    -webkit-text-stroke:2px rgba(255,255,255,.14);pointer-events:none}
-  .hero .wrap{position:relative;z-index:1;display:flex;gap:28px;align-items:center;padding:44px 18px 40px;flex-wrap:wrap}
-  .crest{width:168px;height:168px;border-radius:50%;object-fit:cover;border:5px solid #fff;flex:0 0 auto;background:#000}
-  .hero h1{margin:0;font-size:clamp(38px,7vw,72px);line-height:.95;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
-  .hero h1 span{display:block;font-size:.42em;letter-spacing:.34em;font-weight:700;margin-top:10px}
-  .hero p{margin:16px 0 0;max-width:560px;color:#d8d8d8;font-size:16px;line-height:1.55}
-  .stripes{height:14px;background:repeating-linear-gradient(90deg,#0a0a0a 0 46px,#fff 46px 92px);border-top:1px solid #333}
+.destaque{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(4,30,66,.08)}
+.destaque .foto{position:relative;aspect-ratio:16/8.2;background:linear-gradient(135deg,var(--navy2),var(--blue))}
+.destaque .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:16px;left:16px;background:var(--cyan);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px 12px;border-radius:6px;text-transform:uppercase}
+.tag.cidade-tag{left:auto;right:16px;background:rgba(4,30,66,.75);text-transform:none;letter-spacing:0}
+.destaque .corpo{padding:22px 26px 26px}
+.destaque h1{font-size:38px;line-height:1.15;margin:0 0 12px;color:var(--navy)}
+.destaque p{color:#33475e;font-size:17px;margin:0 0 14px}
+.meta{color:var(--mut);font-size:14px}.meta b{color:var(--blue)}
+.capivara{background:linear-gradient(160deg,#0a4d8f,#062a57);color:#fff;border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.capivara .kicker{color:#9fd8f5;font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+.capivara h2{font-size:30px;line-height:1.15;margin:8px 0 10px;max-width:65%}
+.capivara p{color:#d7e9f7;max-width:62%;margin:0 0 16px}
+.capivara img{position:absolute;right:6px;bottom:0;height:86%;width:auto}
+.capivara .btn{background:var(--cyan);color:#fff;font-weight:800;padding:12px 18px;border-radius:8px;display:inline-block;position:relative;z-index:2}
+.balao{position:absolute;top:18px;right:18px;background:#fff;color:var(--navy);font-weight:800;font-size:13px;border-radius:14px;padding:8px 12px;z-index:2;text-align:center}
+.maislidas{background:#fff;border-radius:16px;padding:20px 22px;margin-top:22px;box-shadow:0 2px 14px rgba(4,30,66,.08)}
+.maislidas h2,.sec-h{font-size:20px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);border-left:5px solid var(--cyan);padding-left:12px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center}
+.maislidas h2 a,.sec-h a{font-size:13px;color:var(--blue);text-transform:none;letter-spacing:0}
+.maislidas ol{list-style:none;margin:0;padding:0;counter-reset:ml}
+.maislidas li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.maislidas li:last-child{border:0}
+.maislidas .n{font-size:32px;font-weight:900;color:var(--cyan);line-height:1;min-width:30px}
+.maislidas h3{font-size:15.5px;margin:0 0 3px;line-height:1.3}
+/* ===== Últimas / cards ===== */
+section.bloco{margin:34px 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(4,30,66,.07);display:flex;flex-direction:column}
+.card .foto{aspect-ratio:16/9.5;background:linear-gradient(135deg,var(--navy2),var(--blue));overflow:hidden}
+.card .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.card .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);align-self:flex-start;padding:3px 9px;border-radius:5px}
+.cat.cultura{background:var(--green)}.cat.esporte{background:#12805c}.cat.policia{background:#b3261e}.cat.economia{background:#8a6d00}.cat.clima{background:#c25700}.cat.servico{background:#5b4bc4}
+.card h3{font-size:16.5px;line-height:1.3;margin:0}
+.card p{font-size:14px;color:#44586e;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{margin-top:auto;padding-top:6px}
+.mais-btn{display:block;margin:24px auto 0;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:800;border-radius:999px;padding:13px 34px;cursor:pointer;font:inherit;min-height:48px}
+/* ===== Serviço / enquete / clubes / cidades ===== */
+.trio{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:22px}
+.painel{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(4,30,66,.07)}
+.painel ul{list-style:none;margin:0;padding:0}.painel li{padding:9px 0;border-bottom:1px solid var(--line)}
+.painel li:last-child{border:0}.painel h3{font-size:15.5px;margin:0}
+.enquete label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;min-height:48px}
+.enquete button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer;min-height:48px}
+.enquete .res{font-size:14px;color:var(--mut)}
+.clubes{display:flex;gap:12px;flex-wrap:wrap}
+.clubes a{background:var(--navy);color:#fff;font-weight:800;border-radius:12px;padding:16px 20px;flex:1;text-align:center;min-width:150px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.chips a b{color:var(--blue);margin-left:6px}
+/* ===== Rodapé único ===== */
+footer{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#d7e9f7;margin-top:44px;border-radius:36px 36px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:28px;padding:40px 0 28px}
+footer .logo{height:84px;width:auto}
+footer h3{color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin:7px 0}footer a{color:#d7e9f7}
+.news form{display:flex;gap:8px}.news input{flex:1;font:inherit;padding:12px 14px;border-radius:999px;border:0;min-height:48px;min-width:0}
+.news button{background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer;min-height:48px}
+.foot-base{border-top:1px solid rgba(255,255,255,.18);padding:16px 0 90px;font-size:13.5px;text-align:center}
+.bottombar{display:none}
+.pf-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:28px;padding-top:40px;padding-bottom:28px}
+.pf-logo{height:84px;width:auto;display:block}
+.pf-redes{display:flex;gap:14px;font-weight:800}
+.pf-base{border-top:1px solid rgba(255,255,255,.18);padding:16px 20px 90px;font-size:13.5px;text-align:center}
+footer form{display:flex;gap:8px}footer input{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:999px;border:0;min-height:48px}footer button{background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer;min-height:48px}
+@media(max-width:900px){.pf-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.pf-grid{grid-template-columns:1fr}}
 
-  /* contagem / próximo jogo */
-  .nextbar{background:var(--surface);border-bottom:1px solid var(--line)}
-  .nextbar .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
-  .nextbar .label{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .nextbar .match{font-size:19px;font-weight:800}
-  .countdown{margin-left:auto;display:flex;gap:8px;text-align:center}
-  .countdown div{background:var(--ink);color:var(--bg);border-radius:10px;min-width:58px;padding:8px 4px}
-  @media (prefers-color-scheme: dark){ .countdown div{background:#f2f2f2;color:#0d0d0d} }
-  .countdown b{display:block;font-size:22px;line-height:1}
-  .countdown span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
-  .countdown-note{width:100%;font-size:12px;color:var(--muted)}
+main{display:flex;flex-direction:column}
+.top-search{display:flex;align-items:center;gap:8px}
+.top-search input{font:inherit;font-size:14px;padding:9px 14px;border:0;border-radius:999px;min-height:40px;width:190px}
+.top-search button{background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:800;min-height:40px;cursor:pointer}
+.redes{display:flex;gap:14px;font-weight:700}
+.drawer{display:none;background:#fff;border-bottom:2px solid var(--line);padding:10px 0}
+.drawer.open{display:block}
+.drawer a{display:block;padding:13px 20px;font-weight:800;color:var(--navy);min-height:48px}
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.video-card{background:var(--navy);color:#fff;border-radius:14px;padding:20px;min-height:170px;display:flex;flex-direction:column;gap:10px}
+.video-card .play{width:52px;height:52px;border-radius:50%;background:#e62117;display:flex;align-items:center;justify-content:center;font-size:20px}
+.video-card h3{margin:0;font-size:16px;line-height:1.35}.video-card span{color:#cfe3f5;font-size:13.5px;margin-top:auto}
+.maislidas .thumb{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none}
+.clubes a small{display:block;font-weight:600;color:#cfe3f5;margin-top:5px}
+.bottombar button{flex:1;background:none;border:0;font:inherit;font-size:11.5px;font-weight:700;color:var(--mut);padding:8px 2px 7px;min-height:52px;cursor:pointer}
+.bottombar button b{display:block;font-size:19px;line-height:1.15}
+.tabs-wrap{position:relative}
+@media(max-width:900px){.videos{grid-template-columns:repeat(2,1fr)}}
+/* ===== Mobile — Exemplo 23 ===== */
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.trio{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}nav.main{display:none}.hamb{display:block}}
+@media(max-width:680px){
+ .topbar{display:none}
+ .mast-row{min-height:96px;justify-content:space-between;padding:6px 0}
+ .mast .logo{height:80px}
+ .btn-anuncie{display:none}
+ .tabs{display:flex;gap:2px;overflow-x:auto;background:var(--navy);padding:0 8px;scrollbar-width:none}
+ .tabs a{color:#fff;font-weight:800;font-size:13px;text-transform:uppercase;padding:12px 12px;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+ .tabs a[aria-current]{border-bottom-color:var(--cyan)}
+ .wrap{padding:0 14px}
+ .ad-970 .slot,.ad-728 .slot{max-width:300px;min-height:250px}
+ .hero-grid{display:contents}
+ .destaque{order:1;margin-top:14px}
+ #sec-ultimas{order:2}
+ .ad-topo{order:3}
+ .side-col{order:4;display:flex;flex-direction:column;gap:0}
+ .ad-meio{order:5}
+ #sec-suacidade{order:6}
+ .ad-ultimo{order:7}
+ .tabs{mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .videos{grid-template-columns:1fr}
+ .top-search{display:none}
+ .destaque{position:relative}
+ .destaque .foto{aspect-ratio:16/11}
+ .destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.92) 38%);color:#fff;padding:52px 18px 18px}
+ .destaque h1{font-size:24px;color:#fff}.destaque p{color:#e3eef8;font-size:14.5px}.destaque .meta{color:#cfe3f5}
+ .capivara h2{font-size:24px}.capivara p{font-size:14.5px}
+ .cards{grid-template-columns:1fr;gap:12px}
+ .card{flex-direction:row;align-items:stretch}
+ .card .foto{width:118px;flex:none;aspect-ratio:auto}
+ .card .corpo{padding:11px 13px}.card h3{font-size:15px}.card p{display:none}
+ .foot-grid{grid-template-columns:1fr;padding:30px 0 18px}
+ .bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+ .bottombar a{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--mut);padding:8px 2px 7px;min-height:52px}
+ .bottombar a b{display:block;font-size:19px;line-height:1.15}
+ .bottombar a[aria-current]{color:var(--blue)}
+}
+@media(max-width:900px){.suacidade{grid-template-columns:1fr 1fr}.ticker .itens a:nth-child(n+2){display:none}}
+@media(max-width:680px){.rail{display:none}.hero-capivara{height:46%}.hero-balao{display:none}.destaque h1,.destaque p{max-width:100%}.suacidade{grid-template-columns:1fr}.ticker .rot{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-  nav.sections{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-  nav.sections .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
-  nav.sections a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
-  nav.sections a:hover{background:var(--chip)}
-
-  section{padding:38px 0 8px}
-  h2{margin:0 0 6px;font-size:clamp(24px,4vw,34px);font-weight:900;text-transform:uppercase;letter-spacing:.01em}
-  .sub{margin:0 0 20px;color:var(--muted);line-height:1.55;max-width:720px}
-
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
-  .card .date{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .card h3{margin:0;font-size:20px;line-height:1.25}
-  .card p{margin:0;color:var(--muted);line-height:1.55;font-size:15px;flex:1}
-  .card a.more{font-weight:800;font-size:14px;text-decoration:none;border-bottom:3px solid var(--ink);align-self:flex-start;padding:4px 0;min-height:32px;display:inline-flex;align-items:center}
-  .tag{display:inline-block;background:var(--chip);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .filters button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);
-    border-radius:999px;padding:9px 16px;min-height:42px;cursor:pointer}
-  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  @media (prefers-color-scheme: dark){ .filters button[aria-pressed="true"]{background:#f2f2f2;color:#0d0d0d;border-color:#f2f2f2} }
-
-  .fixtures{display:grid;gap:12px}
-  .fixture{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
-    display:grid;grid-template-columns:118px 1fr auto;gap:16px;align-items:center}
-  .fixture .when{font-weight:900;font-size:17px;line-height:1.2}
-  .fixture .when span{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:3px}
-  .fixture .who{font-size:18px;font-weight:800;line-height:1.3}
-  .fixture .where{color:var(--muted);font-size:14px;margin-top:3px}
-  .fixture[hidden]{display:none}
-  @media (max-width:620px){
-    .fixture{grid-template-columns:1fr;gap:8px}
-    .crest{width:120px;height:120px}
-    .countdown{margin-left:0}
-    .hero::after{font-size:200px;right:-50px}
-  }
-
-  .history{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-  .facts{background:var(--black);color:#fff;border-radius:16px;padding:22px}
-  .facts dl{margin:0;display:grid;gap:14px}
-  .facts dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;font-weight:800}
-  .facts dd{margin:3px 0 0;font-size:19px;font-weight:800}
-  .titles{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
-  .titles ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
-  .titles li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
-  .titles li:last-child{border-bottom:0}
-  .titles b{font-size:15px}
-  .titles span{color:var(--muted);font-weight:700;text-align:right;font-size:14px}
-
-  .press{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-  .press .card img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ink)}
-  .reserved{border:2px dashed var(--muted);border-radius:16px;padding:22px;background:transparent}
-  .reserved h3{margin:0 0 8px;font-size:19px}
-  .reserved p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
-  ul.check{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-  ul.check li{padding-left:28px;position:relative;line-height:1.5;font-size:15px}
-  ul.check li::before{content:"○";position:absolute;left:2px;font-weight:900}
-  ul.check li.done::before{content:"●"}
-
-  footer{margin-top:44px;background:var(--black);color:#d8d8d8}
-  footer .wrap{padding-top:28px;padding-bottom:34px;display:grid;gap:12px}
-  footer a{color:#fff;font-weight:700}
-  footer p{margin:0;line-height:1.6;font-size:14px;max-width:760px}
-  footer .brand{color:#fff}
-
-  /* === v2 moderna/impressionante === */
-  .hero{min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:center;
-    background:radial-gradient(900px 520px at 82% 18%,rgba(255,255,255,.20),transparent 60%),
-    radial-gradient(700px 500px at 8% 90%,rgba(255,255,255,.12),transparent 55%),
-    linear-gradient(135deg,#000 0%,#171717 55%,#000 100%)}
-  .hero::before{content:"";position:absolute;inset:-40%;pointer-events:none;opacity:.5;
-    background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.055) 90px 92px);
-    animation:drift 26s linear infinite}
-  @keyframes drift{to{transform:translateX(180px)}}
-  .hero::after{animation:floatXV 9s ease-in-out infinite}
-  @keyframes floatXV{0%,100%{transform:translateY(-52%)}50%{transform:translateY(-47%)}}
-  .hero .wrap{flex-wrap:nowrap}.hero h1{font-size:clamp(52px,7.5vw,104px);text-shadow:0 18px 50px rgba(0,0,0,.55)} .hero h1 .outline{display:block;font-size:1em;letter-spacing:.02em;margin:0} .hero h1 span.sub2{display:block;font-size:15px;letter-spacing:.34em;margin-top:18px}
-  .hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
-  .kicker{display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.45);
-    padding:8px 14px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;margin-bottom:20px;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
-  .kicker i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
-  @keyframes pulse{50%{transform:scale(1.7);opacity:.45}}
-  .crest-wrap{position:relative;flex:0 0 auto;perspective:900px}
-  .crest-wrap::before{content:"";position:absolute;inset:-22px;border-radius:50%;
-    background:conic-gradient(from 0deg,#fff,transparent 28%,#fff 50%,transparent 78%,#fff);
-    animation:spin 9s linear infinite;filter:blur(1px);opacity:.9}
-  .crest-wrap::after{content:"";position:absolute;inset:-38px;border-radius:50%;border:1px dashed rgba(255,255,255,.35);animation:spinRev 22s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}} @keyframes spinRev{to{transform:rotate(-360deg)}}
-  .crest{width:min(250px,62vw);height:min(250px,62vw);position:relative;z-index:1;cursor:pointer;
-    box-shadow:0 34px 90px rgba(0,0,0,.75),0 0 0 10px rgba(255,255,255,.08);
-    transition:transform .35s cubic-bezier(.2,.9,.25,1.35),box-shadow .35s;will-change:transform}
-  .crest:hover{box-shadow:0 40px 110px rgba(0,0,0,.85),0 0 70px rgba(255,255,255,.45)}
-  .crest.spinning{animation:crestSpin .9s cubic-bezier(.2,.8,.25,1)}
-  @keyframes crestSpin{to{transform:rotateY(720deg) scale(1.06)}}
-  .crest-hint{position:absolute;z-index:2;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;
-    font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#cfcfcf}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-  .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;font-weight:900;text-decoration:none;transition:.25s}
-  .btn.solid{background:#fff;color:#000}.btn.solid:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(255,255,255,.25)}
-  .btn.ghost{border:2px solid rgba(255,255,255,.65);color:#fff}.btn.ghost:hover{background:#fff;color:#000;transform:translateY(-3px)}
-  .marquee{background:#fff;color:#000;overflow:hidden;border-block:4px solid #000}
-  .marquee-track{display:flex;gap:0;width:max-content;animation:marquee 22s linear infinite;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:12px 0}
-  .marquee-track span{padding:0 26px;white-space:nowrap}
-  @keyframes marquee{to{transform:translateX(-50%)}}
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
-  .reveal.in{opacity:1;transform:none}
-  .card,.fixture,.facts,.titles,.reserved{transition:transform .3s,box-shadow .3s,border-color .3s}
-  .card:hover,.fixture:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.16);border-color:var(--ink)}
-  .countdown div{box-shadow:0 14px 30px rgba(0,0,0,.22)}
-  .countdown b.pop{animation:pop .35s ease}
-  @keyframes pop{40%{transform:scale(1.28)}}
-  h2{position:relative;padding-left:18px} h2::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:7px;background:repeating-linear-gradient(180deg,var(--ink) 0 12px,transparent 12px 18px)}
-  @media(max-width:760px){.hero .wrap{flex-wrap:wrap}.hero{min-height:auto}.hero .wrap{padding-top:54px;padding-bottom:64px}.crest-hint{bottom:-30px}.hero h1{font-size:clamp(48px,15vw,76px)}}
-  /* === v3 bandeira do XV ondulando de fundo === */
-  .flag-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1100px}
-  .flag-cloth{position:absolute;inset:-9% -6%;transform-origin:0 50%;
-    background:repeating-linear-gradient(90deg,#0b0b0b 0 92px,#f4f4f4 92px 184px);
-    clip-path:polygon(0 4%,8% 1.5%,16% 3.5%,25% 6%,34% 4%,43% 1.8%,52% 3.2%,61% 6%,70% 4.2%,79% 1.6%,88% 3.4%,100% 5.5%,100% 95%,88% 97.5%,79% 99%,70% 96.5%,61% 94.5%,52% 97%,43% 99.2%,34% 96.8%,25% 94.8%,16% 97.2%,8% 99%,0 96%);
-    animation:flagWave 6.5s ease-in-out infinite alternate;will-change:transform,clip-path}
-  .flag-cloth::before{content:"";position:absolute;inset:0;
-    background:repeating-linear-gradient(98deg,rgba(0,0,0,.42) 0 46px,rgba(255,255,255,.20) 92px,rgba(0,0,0,.38) 150px,rgba(255,255,255,.10) 210px);
-    background-size:340px 100%;animation:flagShade 4.8s linear infinite;mix-blend-mode:multiply}
-  .flag-cloth::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.68) 38%,rgba(0,0,0,.34) 68%,rgba(0,0,0,.48) 100%),
-    linear-gradient(180deg,rgba(0,0,0,.55),transparent 28%,transparent 72%,rgba(0,0,0,.65))}
-  @keyframes flagWave{
-    0%{transform:rotateY(-4deg) skewY(-1.1deg) translateY(-8px) scale(1.03);
-      clip-path:polygon(0 4%,8% 1.5%,16% 3.5%,25% 6%,34% 4%,43% 1.8%,52% 3.2%,61% 6%,70% 4.2%,79% 1.6%,88% 3.4%,100% 5.5%,100% 95%,88% 97.5%,79% 99%,70% 96.5%,61% 94.5%,52% 97%,43% 99.2%,34% 96.8%,25% 94.8%,16% 97.2%,8% 99%,0 96%)}
-    50%{transform:rotateY(2.5deg) skewY(.7deg) translateY(5px) scale(1.045)}
-    100%{transform:rotateY(-1.5deg) skewY(1.2deg) translateY(10px) scale(1.03);
-      clip-path:polygon(0 6%,8% 3.8%,16% 1.6%,25% 3.4%,34% 6.2%,43% 4%,52% 1.7%,61% 3.6%,70% 6.1%,79% 4%,88% 1.8%,100% 3.8%,100% 96.8%,88% 94.8%,79% 97%,70% 99.2%,61% 96.8%,52% 94.6%,43% 97.2%,34% 99%,25% 96.6%,16% 94.9%,8% 97.4%,0 94.5%)}}
-  @keyframes flagShade{to{background-position:340px 0}}
-  .flag-crest{position:absolute;right:4%;top:50%;width:min(430px,44vw);aspect-ratio:1;object-fit:cover;border-radius:50%;
-    transform:translateY(-50%);opacity:.20;mix-blend-mode:screen;filter:grayscale(1) contrast(1.15);
-    animation:flagCrest 6.5s ease-in-out infinite alternate}
-  @keyframes flagCrest{from{transform:translateY(-53%) rotate(-2deg) scale(1)}to{transform:translateY(-47%) rotate(2deg) scale(1.04)}}
-  .flag-pole{position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,#000,#8a8a8a 45%,#222);opacity:.85;box-shadow:8px 0 24px rgba(0,0,0,.55)}
-  @media(max-width:760px){.flag-cloth{background:repeating-linear-gradient(90deg,#0b0b0b 0 54px,#f4f4f4 54px 108px)}
-    .flag-cloth::after{background:linear-gradient(90deg,rgba(0,0,0,.90),rgba(0,0,0,.62) 55%,rgba(0,0,0,.46)),
-    linear-gradient(180deg,rgba(0,0,0,.6),transparent 30%,transparent 68%,rgba(0,0,0,.72))}
-    .flag-crest{right:-16%;width:330px;opacity:.16}
-    .hero h1{font-size:clamp(40px,12.5vw,58px)} .hero p{font-size:15px}
-    .btn{padding:0 16px;font-size:14px;min-height:46px} .hero-cta{gap:8px}}
-  /* === v4 mascote Seu Pira na frente de tudo === */
-  .hero .wrap{z-index:3}
-  .hero-copy{position:relative;z-index:4;max-width:565px} .hero-copy p{max-width:500px}
-  .hero h1{font-size:clamp(52px,5.6vw,80px)} .hero .wrap{gap:20px} .crest{width:min(215px,62vw);height:min(215px,62vw)} @media(max-width:760px){.crest{width:150px;height:150px}}
-  .hero-mascot{position:absolute;z-index:20;right:max(-24px,calc(50% - 660px));bottom:-8px;
-    height:min(545px,80%);width:auto;pointer-events:none;user-select:none;
-    filter:drop-shadow(0 34px 44px rgba(0,0,0,.72)) drop-shadow(0 0 34px rgba(255,255,255,.34)) saturate(1.14) contrast(1.05);
-    animation:mascotFloat 4.6s ease-in-out infinite;transform-origin:50% 92%}
-  .hero-mascot-glow{position:absolute;z-index:19;right:max(18px,calc(50% - 560px));bottom:7%;
-    width:390px;height:390px;border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle,rgba(255,255,255,.42) 0%,rgba(255,255,255,.16) 42%,transparent 70%);
-    animation:mascotGlow 3.8s ease-in-out infinite}
-  @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-16px) rotate(.8deg)}}
-  @keyframes mascotGlow{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.08);opacity:1}}
-  @media(max-width:1100px){.hero-mascot{height:min(540px,82%);right:-54px;opacity:1}.hero-copy{max-width:590px}}
-  @media(max-width:760px){
-    .hero .wrap{padding-top:34px;padding-bottom:315px}
-    .hero-cta{flex-direction:column;align-items:flex-start}
-    .hero-mascot{height:315px;right:-18px;bottom:-4px}
-    .crest{width:150px;height:150px}
-    .hero-mascot-glow{width:270px;height:270px;right:-12px;bottom:34px}
-    .crest{width:150px;height:150px}
-  }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* ===== Faixa do clube (padrao unico dos 5 clubes) ===== */
+.clube-faixa{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border-radius:16px;margin-top:18px;padding:26px 28px;display:flex;gap:24px;align-items:center;position:relative;overflow:hidden}
+.clube-faixa .escudo{width:110px;height:110px;object-fit:contain;flex:none;background:rgba(255,255,255,.08);border-radius:14px;padding:8px}
+.clube-faixa .kicker{color:#9fd8f5;font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase;margin:0}
+.clube-faixa h1{font-size:38px;line-height:1.1;margin:6px 0 8px;color:#fff}
+.clube-faixa p{color:#d7e9f7;margin:0 0 14px;max-width:640px}
+.clube-atalhos{display:flex;gap:10px;flex-wrap:wrap}
+.clube-atalhos a{background:var(--cyan);color:#fff;font-weight:800;border-radius:999px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
+.clube-atalhos a:hover{background:var(--blue);text-decoration:none}
+.clube-faixa .seu-pira{height:170px;width:auto;margin-left:auto;flex:none;align-self:flex-end}
+.destaque-clube{margin-top:22px}.destaque-clube .corpo{position:static;background:none;color:var(--ink);padding:22px 26px 26px}.destaque-clube p{color:#33475e;max-width:none}.destaque-clube .meta{color:var(--mut)}.destaque-clube .meta b{color:var(--blue)}
+.destaque-clube figure{margin:0}
+.destaque-clube figcaption{font-size:13px;color:var(--mut);padding:8px 4px 0}
+.jogos{list-style:none;margin:0;padding:0;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(4,30,66,.07);overflow:hidden}
+.jogos li{display:flex;gap:18px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.jogos li:last-child{border:0}
+.jogos .data{font-weight:900;color:var(--blue);min-width:118px}
+.jogos .confronto{font-weight:800;font-size:17px;color:var(--navy)}
+.jogos .detalhe{color:var(--mut);font-size:14px}
+.historia{background:#fff;border-radius:16px;padding:24px 26px;box-shadow:0 2px 12px rgba(4,30,66,.07)}
+.historia details{margin-top:14px}
+.historia summary{font-weight:800;color:var(--blue);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}
+.ficha div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.ficha dt{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ficha dd{margin:4px 0 0;font-weight:800;color:var(--navy)}
+.outros{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.outros a{background:var(--navy);color:#fff;font-weight:800;border-radius:14px;padding:20px 14px;text-align:center;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.outros a small{font-weight:600;color:#cfe3f5}
+.outros a.atual{background:var(--blue);outline:3px solid var(--cyan)}
+.fonte{color:var(--mut);font-size:14px;margin-top:18px}
+@media(max-width:900px){.outros{grid-template-columns:repeat(2,1fr)}.clube-faixa .seu-pira{display:none}}
+@media(max-width:680px){.clube-faixa{flex-direction:column;align-items:flex-start;padding:22px 18px}.clube-faixa h1{font-size:30px}.outros{grid-template-columns:1fr 1fr}.jogos .data{min-width:0}}
 </style>
-<script defer src="/assets/piracidade-temas-data.js?v=3"></script><script defer src="/assets/piracidade-binarios-data.js?v=3"></script><script defer src="/assets/js/piracidade-binarios.js?v=3"></script><link rel="stylesheet" href="/assets/clubes-padrao.css?v=1"></head>
+</head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="topbar"><div class="wrap">
+<span>📍 <b>Piracicaba, SP</b></span><span id="data-hoje"></span>
+<span><b>1.001</b> notícias no arquivo · Piracicaba + 24 cidades</span>
+<a href="arquivo.html?q=clima">🌡 Clima na região</a>
+<span class="sp"></span>
+<span class="redes"><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads</a></span>
+<form class="top-search" action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"><button type="submit">Buscar</button></form>
+<a class="btn-assine" href="#assinar">Assine</a>
+</div></div>
 
-<header class="topbar"><div class="wrap"><a href="/" aria-label="PiraCidade — página inicial"><img src="/assets/piracidade-logo.svg" alt="PiraCidade" style="height:48px;width:auto;object-fit:contain"></a><nav><a href="/">Início</a><a href="/noticias.html">Notícias</a><a href="/cidades.html">Cidades</a><a href="/esporte.html">Esporte</a><a href="/xv.html">XV</a><a href="/inter-de-limeira.html">Inter de Limeira</a><a href="/capivariano.html">Capivariano</a><a href="/uniao-sao-joao.html">União São João</a><a href="/velo-clube.html">Velo Clube</a><a href="/piracicaba.html">Piracicaba</a><a href="#noticias">Notícias do clube</a><a href="#jogos">Próximos jogos</a><a href="#historia">História</a></nav></div></header>
-
-<div class="hero">
-  <div class="flag-stage" aria-hidden="true"><div class="flag-cloth"></div><img class="flag-crest" src="data:image/jpeg;base64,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tMjX9K/OM4xkd5X2KjbfoWnBxdJJT2R07z8kEiplRFW/SI0nA0+i0lyqn9QETWD2l3yWtT7etS3ub0fTWld554DO/O72NAwg6AytB1/e9ARwU/5VVFNVPpHmSKla4yP3iMcWN+fBRZdaParqKlMuo71DYbceDhU1LaZmO9rfWd4Fa0KbZtpsF1XW1uqK4cejp2mnpye9x9YhBuNdta1BqItsez2wPpIuDA+OIOe0cuGPUYO8+0LXKqw2PTlYblr+9OvF4f631XRzdI4n/wB7J1DuHkvh3baheq2gNstUdNYrWeHotuZ0e8P1nDic9fLPWtP6Nzhvyu3Wnjl3N3kg2bUuvbrqKFtvhjjttmj4Q26j9WMDtd+I95Ws7jY/Wl4nqYPn2L0yhnCIEdrjz/0Vk889aCp8jnuBJx1DuVHjxTPevQC44HFB4MHhjwWRHHu8Tz+CMiDOJ5q4tSM2iIiAiIqgiIgIiICIiAiIgIiICIiAvC0OHEL1EFh0ZbxHEK3lZatviDuXArONasZ4YVbHuYQWuII5EFUuaWniF5yUVkiZrx+dYM/iHA/0VQaxwzHIM5xuu9U+3ksQFVAhB9Wir7jan9NRVVTSuJ+3C8tz5hbPS7VNWwsEVRXsuEA/uq6nZM0+JIz71pMcr43bzHuae0FXRUnOXNY7vLQg30bRbfVgfWmhrDUHthY6E+4qh2qNBSj89s/aw9ZiuMo+a0hsrMYfEM9oJBXhMRHqMeD+1kfBBupv2zn/ANh6sn/4m/C8/KzQcAzFs8jee2a4yu92VpB3er4piID7Dyf2xj4IN0O02jpP/ROh9PUp6nSwOmcPMlYFbtV1lVxuhju5o6c8oaKJkLWj/CM+9as8s6oWjHaSf9FQZnggsDWEct1oBHmgrqqq4XKQT1k89Q88OkmkLveVaMcbAN+UE/hYMnzPL4q09z3O3nOLj2krzKC8ZWtGImBv6x4lWi4ucXOJJPMleZXiCvKZ7VS1pccAZWQyHHF3sVxNW2ML+rh2rIa0MGAquSKoIiKoIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIGFbdC0ngcK4iLrFdE5p5ZHcqeIOFmLwtaeYCzi6xg7iqg7sVZhb1ZC8EJHIhMNVNcVUHKjceF7h3Yoq4Dle4HcqOPJeg9qARwVtzVeXh4q4msZzMK0RhZm4CvQ0DqCYaxGxOdyHtV1lOPvHPcFfRXE14AAMAYXqIqgiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiD//Z" alt="" /><div class="flag-pole"></div></div>
-  <div class="wrap">
-    <div class="crest-wrap"><img class="crest" id="crest" tabindex="0" role="button" aria-label="Escudo do XV — toque para girar" src="data:image/jpeg;base64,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tMjX9K/OM4xkd5X2KjbfoWnBxdJJT2R07z8kEiplRFW/SI0nA0+i0lyqn9QETWD2l3yWtT7etS3ub0fTWld554DO/O72NAwg6AytB1/e9ARwU/5VVFNVPpHmSKla4yP3iMcWN+fBRZdaParqKlMuo71DYbceDhU1LaZmO9rfWd4Fa0KbZtpsF1XW1uqK4cejp2mnpye9x9YhBuNdta1BqItsez2wPpIuDA+OIOe0cuGPUYO8+0LXKqw2PTlYblr+9OvF4f631XRzdI4n/wB7J1DuHkvh3baheq2gNstUdNYrWeHotuZ0e8P1nDic9fLPWtP6Nzhvyu3Wnjl3N3kg2bUuvbrqKFtvhjjttmj4Q26j9WMDtd+I95Ws7jY/Wl4nqYPn2L0yhnCIEdrjz/0Vk889aCp8jnuBJx1DuVHjxTPevQC44HFB4MHhjwWRHHu8Tz+CMiDOJ5q4tSM2iIiAiIqgiIgIiICIiAiIgIiICIiAvC0OHEL1EFh0ZbxHEK3lZatviDuXArONasZ4YVbHuYQWuII5EFUuaWniF5yUVkiZrx+dYM/iHA/0VQaxwzHIM5xuu9U+3ksQFVAhB9Wir7jan9NRVVTSuJ+3C8tz5hbPS7VNWwsEVRXsuEA/uq6nZM0+JIz71pMcr43bzHuae0FXRUnOXNY7vLQg30bRbfVgfWmhrDUHthY6E+4qh2qNBSj89s/aw9ZiuMo+a0hsrMYfEM9oJBXhMRHqMeD+1kfBBupv2zn/ANh6sn/4m/C8/KzQcAzFs8jee2a4yu92VpB3er4piID7Dyf2xj4IN0O02jpP/ROh9PUp6nSwOmcPMlYFbtV1lVxuhju5o6c8oaKJkLWj/CM+9as8s6oWjHaSf9FQZnggsDWEct1oBHmgrqqq4XKQT1k89Q88OkmkLveVaMcbAN+UE/hYMnzPL4q09z3O3nOLj2krzKC8ZWtGImBv6x4lWi4ucXOJJPMleZXiCvKZ7VS1pccAZWQyHHF3sVxNW2ML+rh2rIa0MGAquSKoIiKoIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIGFbdC0ngcK4iLrFdE5p5ZHcqeIOFmLwtaeYCzi6xg7iqg7sVZhb1ZC8EJHIhMNVNcVUHKjceF7h3Yoq4Dle4HcqOPJeg9qARwVtzVeXh4q4msZzMK0RhZm4CvQ0DqCYaxGxOdyHtV1lOPvHPcFfRXE14AAMAYXqIqgiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiD//Z" alt="Escudo preto e branco do XV de Piracicaba" /><span class="crest-hint">Toque no escudo</span></div>
-    <div class="hero-copy">
-      <div class="kicker"><i></i> Nhô Quim · Piracicaba</div><h1>XV de<br><span class="outline">Piracicaba</span><span class="sub2">Preto e branco · desde 1913</span></h1>
-      <p>Página exclusiva do XV dentro do portal PiraCidade: notícias e releases oficiais, próximos jogos e a história do clube.</p><div class="hero-cta"><a class="btn solid" href="#jogos">Próximos jogos ↓</a><a class="btn ghost" href="#noticias">Notícias e releases</a></div>
-    </div>
-  </div>
-  <div class="hero-mascot-glow" aria-hidden="true"></div>
-  <img class="hero-mascot" src="/assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade" />
-  <div class="stripes" aria-hidden="true"></div></div>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>XV de Piracicaba ✦ Preto e branco ✦ Barão da Serra Negra ✦ Desde 1913 ✦</span><span>XV de Piracicaba ✦ Preto e branco ✦ Barão da Serra Negra ✦ Desde 1913 ✦</span><span>XV de Piracicaba ✦ Preto e branco ✦ Barão da Serra Negra ✦ Desde 1913 ✦</span><span>XV de Piracicaba ✦ Preto e branco ✦ Barão da Serra Negra ✦ Desde 1913 ✦</span></div></div>
-
-<div class="nextbar">
-  <div class="wrap">
-    <div>
-      <div class="label">Estreia no Paulistão A2</div>
-      <div class="match">Osasco Sporting × XV — 16/01/2027, 15h</div>
-      <div class="label" style="margin-top:4px;letter-spacing:.04em;text-transform:none;font-size:13px">Estádio José Liberatti, em Osasco</div>
-    </div>
-    <div class="countdown" id="countdown" aria-label="Contagem regressiva para a estreia">
-      <div><b id="cd-d">–</b><span>dias</span></div>
-      <div><b id="cd-h">–</b><span>horas</span></div>
-      <div><b id="cd-m">–</b><span>min</span></div>
-      <div><b id="cd-s">–</b><span>seg</span></div>
-    </div>
-    <div class="countdown-note">Antes da estreia, o XV faz jogos-treino de pré-temporada — veja a agenda abaixo.</div>
-  </div>
+<header class="mast"><div class="wrap">
+<div class="mast-row">
+<button class="hamb" id="hamb" aria-label="Abrir menu" aria-controls="gaveta" aria-expanded="false">☰</button>
+<a href="index.html" aria-label="PiraCidade — início"><img class="logo" src="assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a>
+<nav class="main" aria-label="Editorias">
+<a href="noticias.html">Notícias</a>
+<a href="cidades.html">Cidades</a>
+<a href="esporte.html" aria-current="page">Esporte</a>
+<a href="cultura.html">Cultura</a>
+<a href="videos.html">Vídeos</a>
+<a href="radar-de-prazos.html">Serviço</a>
+<a href="eventos.html">Eventos</a>
+<a href="contato.html">Contato</a>
+</nav>
+<div class="mast-actions">
+<button class="icon-btn" id="btn-busca" aria-label="Buscar notícias" aria-controls="busca" aria-expanded="false">⌕</button>
+<a class="btn-anuncie" href="contato.html#anuncie">● Anuncie</a>
 </div>
+</div>
+</div>
+<nav class="tabs" id="menu-mobile" aria-label="Seções">
+<a href="index.html">Início</a><a href="noticias.html">Notícias</a><a href="piracicaba.html">Cidade</a><a href="videos.html">Vídeos</a><a href="eventos.html">Eventos</a><a href="cidades.html">Região</a><a href="esporte.html" aria-current="page">Esporte</a><a href="radar-de-prazos.html">Serviço</a><a href="contato.html#anuncie">Anuncie</a> ›
+</nav>
+<nav class="drawer" id="gaveta" aria-label="Menu completo">
+<a href="index.html">Início</a><a href="noticias.html">Notícias</a><a href="piracicaba.html">Cidade — Piracicaba</a><a href="cidades.html">Região — 25 cidades</a><a href="cultura.html">Cultura</a><a href="esporte.html">Esporte</a><a href="economia.html">Economia</a><a href="saude.html">Saúde</a><a href="educacao.html">Educação</a><a href="videos.html">Vídeos</a><a href="eventos.html">Eventos</a><a href="radar-de-prazos.html">Radar de prazos</a><a href="giro-de-domingo.html">Giro de domingo</a><a href="arquivo.html">Arquivo de notícias</a><a href="sobre.html">Quem somos</a><a href="contato.html">Contato</a><a href="contato.html#anuncie">Anuncie</a>
+</nav>
+</header>
 
-<nav class="sections" aria-label="Seções da página">
-  <div class="wrap">
-    <a href="#noticias">Notícias e releases</a>
-    <a href="#jogos">Próximos jogos</a>
-    <a href="#historia">História</a>
-  </div>
+
+<main class="wrap" id="conteudo">
+<section class="clube-faixa" aria-labelledby="clube-nome">
+
+<div>
+<p class="kicker">Aba exclusiva · Esporte · Piracicaba</p>
+<h1 id="clube-nome">XV de Piracicaba</h1>
+<p>Nhô Quim · Preto e branco · desde 1913 · Paulistão A2 2027</p>
+<nav class="clube-atalhos" aria-label="Seções do clube">
+<a href="#noticias">Notícias</a><a href="#jogos">Jogos</a><a href="#historia">História</a>
+</nav>
+</div>
+<img class="seu-pira" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade" loading="lazy" decoding="async">
+</section>
+
+<article class="destaque destaque-clube" id="destaque">
+<a href="#noticias"><div class="corpo"><span class="cat esporte">Paulistão A2 2027</span>
+<h2 style="font-size:30px;line-height:1.15;margin:10px 0;color:var(--navy)">Estreia no Paulistão A2: Osasco Sporting × XV, em 16/01/2027, às 15h</h2>
+<p>A estreia será fora de casa, no Estádio José Liberatti, em Osasco. Antes, o XV faz jogos-treino de pré-temporada — veja a agenda na seção de jogos.</p><p class="meta">16/01/2027 · Paulistão A2 · Piracicaba</p></div></a>
+</article>
+
+<div class="ad ad-970"><small>Publicidade</small><a class="slot" href="contato.html#anuncie"><b>Anuncie no PiraCidade</b><span>Sua marca para Piracicaba e 24 cidades da região — fale com a gente ›</span></a></div>
+
+<section class="bloco" id="noticias" aria-labelledby="h-noticias">
+<h2 class="sec-h" id="h-noticias">Notícias do XV de Piracicaba <a href="esporte.html">Esporte ›</a></h2>
+<div class="cards" id="grade-acervo"></div>
+<div class="cards" style="margin-top:20px"><article class="card"><div class="corpo"><span class="cat esporte">Paulistão A2 · verificado em 28/12/2026</span><h3><a href="https://xvpiracicaba.com.br/noticias/tabela-do-paulistao-a2-e-definida-e-xv-estreara-com-o-osasco-sporting-em-16-de-janeiro/" target="_blank" rel="noopener">Tabela do Paulistão A2 é definida; XV estreia contra o Osasco Sporting em 16 de janeiro</a></h3><p>A estreia será fora de casa, às 15h, no José Liberatti. Na rodada seguinte, em 23/01, o XV recebe o Santo André no Barão da Serra Negra, às 17h.</p><span class="meta"><a href="https://xvpiracicaba.com.br/noticias/tabela-do-paulistao-a2-e-definida-e-xv-estreara-com-o-osasco-sporting-em-16-de-janeiro/" target="_blank" rel="noopener">Ler no site oficial ›</a></span></div></article><article class="card"><div class="corpo"><span class="cat esporte">Pré-temporada · 22 de dezembro de 2026</span><h3><a href="https://xvpiracicaba.com.br/noticias/" target="_blank" rel="noopener">XV vence o São Bento por 1 a 0 em jogo-treino</a></h3><p>O gol da vitória por 1 a 0 foi de Richard Franco.</p><span class="meta"><a href="https://xvpiracicaba.com.br/noticias/" target="_blank" rel="noopener">Notícias oficiais do XV ›</a></span></div></article><article class="card"><div class="corpo"><span class="cat esporte">Elenco · 17 de dezembro de 2026</span><h3><a href="https://xvpiracicaba.com.br/noticias/" target="_blank" rel="noopener">Rafael Silva e Fábio são apresentados</a></h3><p>Os dois jogadores foram apresentados pelo clube.</p><span class="meta"><a href="https://xvpiracicaba.com.br/noticias/" target="_blank" rel="noopener">Notícias oficiais do XV ›</a></span></div></article></div>
+</section>
+
+<section class="bloco" id="jogos" aria-labelledby="h-jogos">
+<h2 class="sec-h" id="h-jogos">Próximos jogos</h2>
+<p class="meta" style="margin-bottom:12px">Jogos-treino da pré-temporada e as duas primeiras rodadas do Paulistão A2, conforme o site oficial em 28/12/2026.</p>
+<ul class="jogos"><li><span class="data">30/12/2026 · quarta, 10h</span><span class="confronto">XV × Rio Claro</span><span class="detalhe">Jogo-treino · Barão da Serra Negra (a princípio)</span></li><li><span class="data">05/01/2027 · terça, 11h</span><span class="confronto">XV × XV de Jaú</span><span class="detalhe">Jogo-treino · Piracicaba</span></li><li><span class="data">09/01/2027 · sábado, 10h</span><span class="confronto">XV × Paulista</span><span class="detalhe">Jogo-treino · Piracicaba</span></li><li><span class="data">16/01/2027 · sábado, 15h</span><span class="confronto">Osasco Sporting × XV</span><span class="detalhe">Paulistão A2 · estreia · José Liberatti, Osasco</span></li><li><span class="data">23/01/2027 · sábado, 17h</span><span class="confronto">XV × Santo André</span><span class="detalhe">Paulistão A2 · Barão da Serra Negra, Piracicaba</span></li></ul>
+</section>
+
+<div class="ad ad-728"><small>Publicidade</small><a class="slot" href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener"><b>Siga o PiraCidade no Instagram</b><span>@piracidadeoficial — notícias da cidade todos os dias ›</span></a></div>
+
+<section class="bloco" id="historia" aria-labelledby="h-historia">
+<h2 class="sec-h" id="h-historia">História</h2>
+<div class="historia">
+<p>Fundado em 15 de novembro de 1913, o XV veste preto e branco e manda seus jogos no Barão da Serra Negra, em Piracicaba.</p>
+<p><a href="#historia-completa" style="font-weight:800;color:var(--blue)">Ler a história completa nesta página ›</a></p>
+<details id="historia-completa"><summary>História completa do XV de Piracicaba</summary>
+<p>Fundado em 15 de novembro de 1913, o XV de Piracicaba — o Nhô Quim — veste preto e branco e manda seus jogos no Barão da Serra Negra, em Piracicaba.</p>
+<ul><li>Campeonato Paulista — vice-campeão: 1976</li><li>Campeonato Brasileiro Série C: 1995</li>
+<li>Paulistão A2: 1947 · 1948 · 1967 · 1983 · 2011</li><li>Copa Paulista: 2016 · 2022 · 2025</li></ul>
+<dl class="ficha"><div><dt>Fundação</dt><dd>15/11/1913</dd></div><div><dt>Cores</dt><dd>Preto e branco</dd></div><div><dt>Casa</dt><dd>Barão da Serra Negra</dd></div><div><dt>Cidade</dt><dd>Piracicaba/SP</dd></div><div><dt>Competições 2027</dt><dd>Paulistão A2</dd></div></dl>
+</details>
+</div>
+<p class="fonte">Fonte oficial para acompanhar: <a href="https://xvpiracicaba.com.br/noticias/" target="_blank" rel="noopener">Notícias oficiais do XV</a>
+· <a href="piracicaba.html">Notícias de Piracicaba</a> · <a href="esporte.html">Esporte no PiraCidade</a></p>
+</section>
+
+<section class="bloco" aria-labelledby="h-outros">
+<h2 class="sec-h" id="h-outros">Outros clubes da região</h2>
+<div class="outros"><a href="xv.html" class="atual" aria-current="page">XV de Piracicaba<small>Piracicaba · Paulistão A2 2027</small></a><a href="inter-de-limeira.html">Inter de Limeira<small>Limeira · Paulistão A2</small></a><a href="capivariano.html">Capivariano<small>Capivari · Paulistão A1</small></a><a href="uniao-sao-joao.html">União São João<small>Araras · Paulistão A3</small></a><a href="velo-clube.html">Velo Clube<small>Rio Claro · Paulistão A2</small></a></div>
+</section>
+</main>
+<footer class="pira-footer-ex13"><div class="pf-grid wrap"><div><a href="/"><img class="pf-logo" src="/assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a><p>O portal que valoriza Piracicaba e mantém você bem informado todos os dias.</p><p class="pf-redes"><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener" aria-label="Threads">@</a></p></div><div><h3>Navegação</h3><ul><li><a href="/">Início</a></li><li><a href="/noticias.html">Notícias</a></li><li><a href="/piracicaba.html">Cidade</a></li><li><a href="/esporte.html">Esporte</a></li><li><a href="/cultura.html">Cultura</a></li></ul></div><div><h3>Editorias</h3><ul><li><a href="/noticias.html">Geral</a></li><li><a href="/economia.html">Economia</a></li><li><a href="/educacao.html">Educação</a></li><li><a href="/saude.html">Saúde</a></li><li><a href="/videos.html">Vídeos</a></li></ul></div><div><h3>Institucional</h3><ul><li><a href="/sobre.html">Quem somos</a></li><li><a href="/contato.html#anuncie">Anuncie</a></li><li><a href="/contato.html">Trabalhe conosco</a></li><li><a href="/privacidade.html">Política de privacidade</a></li><li><a href="/contato.html">Fale conosco</a></li></ul></div><div><h3>Receba as notícias</h3><p>Cadastre seu e-mail e fique por dentro de tudo.</p><form id="news-form"><input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button type="submit">Assinar</button></form><p class="res" id="news-res" aria-live="polite"></p></div></div><div class="pf-base">© <span id="ano"></span> PiraCidade — A cidade em destaque. Todos os direitos reservados. &nbsp;|&nbsp; 📍 Piracicaba — SP</div></footer>
+
+<nav class="bottombar" aria-label="Navegação rápida">
+<a href="index.html"><b>⌂</b>Início</a>
+<a href="noticias.html"><b>📰</b>Notícias</a>
+<a href="videos.html"><b>▶</b>Vídeos</a>
+<a href="cidades.html"><b>📍</b>Cidade</a>
+<button type="button" id="menu-inferior" aria-controls="gaveta" aria-expanded="false"><b>☰</b>Menu</button>
 </nav>
 
-<main class="wrap">
 
-  <section id="noticias">
-    <h2>Notícias e releases</h2>
-    <p class="sub">Fatos verificados em 28/12/2026 no site oficial do clube. Quando os releases do grupo de imprensa chegarem, eles entram nesta seção.</p>
-    <div class="cards">
-      <article class="card reveal">
-        <span class="tag">Paulistão A2</span>
-        <div class="date">Verificado em 28/12/2026</div>
-        <h3>Tabela do Paulistão A2 é definida; XV estreia contra o Osasco Sporting em 16 de janeiro</h3>
-        <p>A estreia será fora de casa, às 15h, no José Liberatti. Na rodada seguinte, em 23/01, o XV recebe o Santo André no Barão da Serra Negra, às 17h.</p>
-        <a class="more" href="https://xvpiracicaba.com.br/noticias/tabela-do-paulistao-a2-e-definida-e-xv-estreara-com-o-osasco-sporting-em-16-de-janeiro/" target="_blank" rel="noopener">Ler no site oficial →</a>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Pré-temporada</span>
-        <div class="date">22 de dezembro de 2026</div>
-        <h3>XV vence o São Bento por 1 a 0 em jogo-treino</h3>
-        <p>O gol da vitória por 1 a 0 foi de Richard Franco.</p>
-        <a class="more" href="https://xvpiracicaba.com.br/noticias/" target="_blank" rel="noopener">Notícias oficiais do XV →</a>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Elenco</span>
-        <div class="date">17 de dezembro de 2026</div>
-        <h3>Rafael Silva e Fábio são apresentados</h3>
-        <p>Os dois jogadores foram apresentados pelo clube.</p>
-        <a class="more" href="https://xvpiracicaba.com.br/noticias/" target="_blank" rel="noopener">Notícias oficiais do XV →</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="jogos">
-    <h2>Próximos jogos</h2>
-    <p class="sub">Jogos-treino da pré-temporada e as duas primeiras rodadas do Paulistão A2, conforme o site oficial em 28/12/2026.</p>
-    <div class="filters" role="group" aria-label="Filtrar jogos">
-      <button type="button" data-filter="all" aria-pressed="true">Todos</button>
-      <button type="button" data-filter="treino" aria-pressed="false">Jogos-treino</button>
-      <button type="button" data-filter="a2" aria-pressed="false">Paulistão A2</button>
-    </div>
-    <div class="fixtures" id="fixtures">
-      <article class="fixture reveal" data-kind="treino">
-        <div class="when">30/12/2026<span>quarta · 10h</span></div>
-        <div><div class="who">XV × Rio Claro</div><div class="where">Jogo-treino · Barão da Serra Negra (a princípio)</div></div>
-        <span class="tag">Jogo-treino</span>
-      </article>
-      <article class="fixture reveal" data-kind="treino">
-        <div class="when">05/01/2027<span>terça · 11h</span></div>
-        <div><div class="who">XV × XV de Jaú</div><div class="where">Jogo-treino · Piracicaba</div></div>
-        <span class="tag">Jogo-treino</span>
-      </article>
-      <article class="fixture reveal" data-kind="treino">
-        <div class="when">09/01/2027<span>sábado · 10h</span></div>
-        <div><div class="who">XV × Paulista</div><div class="where">Jogo-treino · Piracicaba</div></div>
-        <span class="tag">Jogo-treino</span>
-      </article>
-      <article class="fixture reveal" data-kind="a2">
-        <div class="when">16/01/2027<span>sábado · 15h</span></div>
-        <div><div class="who">Osasco Sporting × XV</div><div class="where">Paulistão A2 · estreia · José Liberatti, Osasco</div></div>
-        <span class="tag">Paulistão A2</span>
-      </article>
-      <article class="fixture reveal" data-kind="a2">
-        <div class="when">23/01/2027<span>sábado · 17h</span></div>
-        <div><div class="who">XV × Santo André</div><div class="where">Paulistão A2 · Barão da Serra Negra, Piracicaba</div></div>
-        <span class="tag">Paulistão A2</span>
-      </article>
-    </div>
-  </section>
-
-  <section id="historia">
-    <h2>História</h2>
-    <p class="sub">Fundado em 15 de novembro de 1913, o XV veste preto e branco e manda seus jogos no Barão da Serra Negra, em Piracicaba.</p>
-    <div class="history">
-      <div class="facts reveal">
-        <dl>
-          <div><dt>Fundação</dt><dd>15/11/1913</dd></div>
-          <div><dt>Cores</dt><dd>Preto e branco</dd></div>
-          <div><dt>Casa</dt><dd>Barão da Serra Negra</dd></div>
-          <div><dt>Cidade</dt><dd>Piracicaba/SP</dd></div>
-        </dl>
-      </div>
-      <div class="titles reveal">
-        <ul>
-          <li><b>Campeonato Paulista — vice-campeão</b><span>1976</span></li>
-          <li><b>Campeonato Brasileiro Série C</b><span>1995</span></li>
-          <li><b>Paulistão A2</b><span>1947 · 1948 · 1967 · 1983 · 2011</span></li>
-          <li><b>Copa Paulista</b><span>2016 · 2022 · 2025</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  
-
-<div class="pira-loja3-ad"><small>Publicidade</small><a href="/contato.html#anuncie"><b>Anuncie no PiraCidade</b> — sua marca para Piracicaba e região. Fale com a gente.</a></div></main>
-
-<section class="bloco" id="outros-clubes"><h2>Outros clubes da região</h2><div class="pira-outros"><a href="/xv.html" aria-current="page"><b>XV de Piracicaba</b><span>Piracicaba</span></a><a href="/inter-de-limeira.html"><b>Inter de Limeira</b><span>Limeira</span></a><a href="/capivariano.html"><b>Capivariano</b><span>Capivari</span></a><a href="/uniao-sao-joao.html"><b>União São João</b><span>Araras</span></a><a href="/velo-clube.html"><b>Velo Clube</b><span>Rio Claro</span></a></div><p><a href="/piracicaba.html">Notícias de Piracicaba</a> · <a href="/esporte.html">Esporte no PiraCidade</a></p></section><div class="pira-loja3-ad"><small>Publicidade</small><a href="/contato.html#anuncie"><b>Anuncie no PiraCidade</b> — sua marca para Piracicaba e região. Fale com a gente.</a></div><footer>
-  <div class="wrap">
-    <div class="brand">PIRACIDADE</div>
-    <p>Fontes (verificadas em 28/12/2026): <a href="https://xvpiracicaba.com.br/noticias/" target="_blank" rel="noopener">notícias oficiais do XV</a> · <a href="https://xvpiracicaba.com.br/noticias/tabela-do-paulistao-a2-e-definida-e-xv-estreara-com-o-osasco-sporting-em-16-de-janeiro/" target="_blank" rel="noopener">tabela do Paulistão A2</a></p>
-  </div>
-</footer>
-
+<script src="assets/piracidade-dados.js" defer></script>
+<script src="assets/piracidade-temas-data.js?v=3" defer></script>
 <script>
-(function(){
-  // Contagem regressiva para a estreia: 16/01/2027 15h (horário de Brasília)
-  var target = new Date("2027-01-16T15:00:00-03:00").getTime();
-  var d=document.getElementById("cd-d"), h=document.getElementById("cd-h"),
-      m=document.getElementById("cd-m"), s=document.getElementById("cd-s");
-  function pad(n){ return (n<10?"0":"")+n; }
-  function tick(){
-    var diff = target - Date.now();
-    if(diff < 0) diff = 0;
-    var days = Math.floor(diff/86400000);
-    var hours = Math.floor(diff%86400000/3600000);
-    var mins = Math.floor(diff%3600000/60000);
-    var secs = Math.floor(diff%60000/1000);
-    d.textContent = days; h.textContent = pad(hours);
-    m.textContent = pad(mins); s.textContent = pad(secs);
-  }
-  tick(); setInterval(tick, 1000);
-
-  // Filtro de jogos
-  var buttons = document.querySelectorAll(".filters button");
-  var fixtures = document.querySelectorAll("#fixtures .fixture");
-  buttons.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      buttons.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
-      btn.setAttribute("aria-pressed","true");
-      var f = btn.getAttribute("data-filter");
-      fixtures.forEach(function(fx){
-        fx.hidden = !(f === "all" || fx.getAttribute("data-kind") === f);
-      });
-    });
-  });
-
-  // Logo interativo: inclina com mouse/toque e gira ao clicar
-  var crest=document.getElementById("crest"), wrap=crest.parentElement;
-  function tilt(x,y){var r=wrap.getBoundingClientRect();var dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;
-    crest.style.transform="rotateY("+(dx*26)+"deg) rotateX("+(-dy*26)+"deg) scale(1.04)";}
-  wrap.addEventListener("pointermove",function(e){tilt(e.clientX,e.clientY)});
-  wrap.addEventListener("pointerleave",function(){crest.style.transform=""});
-  function spin(){crest.classList.remove("spinning");void crest.offsetWidth;crest.classList.add("spinning");}
-  crest.addEventListener("click",spin);
-  crest.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();spin();}});
-  // Reveal ao rolar
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}})},{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
-})();
+document.addEventListener('DOMContentLoaded',function(){
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})}
+try{document.getElementById('data-hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){}
+var ano=document.getElementById('ano');if(ano)ano.textContent=new Date().getFullYear();
+var bb=document.getElementById('btn-busca'),bs=document.getElementById('busca');
+if(bb&&bs)bb.onclick=function(){var o=bs.classList.toggle('open');bb.setAttribute('aria-expanded',o);if(o)document.getElementById('busca-input').focus()};
+var gav=document.getElementById('gaveta'),hamb=document.getElementById('hamb'),mi=document.getElementById('menu-inferior');
+function alternaMenu(){var o=gav.classList.toggle('open');hamb.setAttribute('aria-expanded',o);if(mi)mi.setAttribute('aria-expanded',o);if(o)gav.querySelector('a').focus()}
+if(hamb)hamb.onclick=alternaMenu;if(mi)mi.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});alternaMenu()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gav.classList.contains('open'))alternaMenu()});
+var nf=document.getElementById('news-form');
+if(nf)nf.onsubmit=function(e){e.preventDefault();var em=nf.email.value;
+ document.getElementById('news-res').textContent='Abrindo seu e-mail para confirmar a assinatura…';
+ location.href='mailto:grupodpcore@gmail.com?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)};
+/* Noticias reais do clube no acervo (assets/piracidade-dados.js) */
+var A=window.PIRACIDADE_ACERVO||[],T=window.PIRACIDADE_TEMAS||{};
+var re=new RegExp('XV de Piracicaba|Nhô Quim|Barão da Serra Negra','i'),reTit=new RegExp('\\bXV\\b','i');
+var hits=A.filter(function(n){return re.test(n.title||'')||(re.test((n.text||[]).join(' '))&&String(n.cidades||'').indexOf('piracicaba')>-1)});
+function foto(n){return T[n.img]||T['estadio.webp']||''}
+function legenda(n){return T[n.img]?'Foto/arte da matéria — acervo PiraCidade':'Foto ilustrativa de estádio — acervo PiraCidade'}
+function resumo(n){var t=(n.text||[])[0]||'';return t.length>170?t.slice(0,167)+'…':t}
+function link(n){return 'materia.html?id='+encodeURIComponent(n.id)}
+var dest=hits.filter(function(n){return reTit.test(n.title||'')})[0]||(null);
+if(dest){
+ document.getElementById('destaque').innerHTML='<figure><a href="'+link(dest)+'"><div class="foto">'+(foto(dest)?'<img src="'+foto(dest)+'" alt="" fetchpriority="high">':'')+'<span class="tag">Esporte</span><span class="tag cidade-tag">📍 Piracicaba · SP</span></div><div class="corpo"><h2 style="font-size:32px;line-height:1.15;margin:0 0 10px">'+esc(dest.title)+'</h2><p>'+esc(resumo(dest))+'</p><p class="meta">Por <b>Redação PiraCidade</b> · '+esc(dest.date)+'</p></div></a><figcaption>'+esc(legenda(dest))+' · '+esc(dest.date)+'</figcaption></figure>';
+}
+if(!dest&&T['estadio.webp']){
+ var dEl=document.getElementById('destaque');
+ dEl.innerHTML='<figure><div class="foto"><img src="'+T['estadio.webp']+'" alt="" fetchpriority="high"><span class="tag">Esporte</span></div>'+dEl.innerHTML+'<figcaption>Foto ilustrativa de estádio — acervo PiraCidade</figcaption></figure>';
+}
+var grade=hits.filter(function(n){return !dest||n.id!==dest.id}).slice(0,6);
+document.getElementById('grade-acervo').innerHTML=grade.map(function(n){
+ return '<article class="card"><a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true">'+(foto(n)?'<img src="'+foto(n)+'" alt="" loading="lazy" decoding="async">':'')+'</a><div class="corpo"><span class="cat esporte">Esporte</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><p>'+esc(resumo(n))+'</p><span class="meta">'+esc(n.date)+' · Piracicaba</span></div></article>'}).join('');
+});
 </script>
-<script src="/assets/js/piracidade-loja3.js?v=7" defer></script></body>
+<script src="assets/js/piracidade-loja3.js?v=6" defer></script>
+</body>
 </html>

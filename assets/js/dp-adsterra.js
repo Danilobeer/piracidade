@@ -600,14 +600,15 @@
   /* Danilo 29/12/2026: banner ainda duplicado — trava dura: UM banner
      Muse visivel por pagina (fora do modal) e UM slot 728; extras
      (home-meio/lateral/fallback/cache) sao removidos. */
-  var muses=document.querySelectorAll('.dp-muse-unit');
-  var kept=false;
+  var muses=[].slice.call(document.querySelectorAll('.dp-muse-unit')).filter(function(m){return !m.closest('#modal')});
+  var pref=muses.filter(function(m){return m.closest('.ad.banner,.ad-970,[data-dp-ad="970x90"]')})[0]||muses[0];
   muses.forEach(function(m){
-   if(m.closest('#modal'))return;
-   if(!kept){kept=true;return;}
+   if(m===pref)return;
    var box=m.closest('.dp-ad-home-meio,.dp-ad-banner-970,.ad.banner,.ad-970')||m;
    box.remove();
   });
+  /* fallback nativo traz card Muse: duplicava com o banner final */
+  if(pref)document.querySelectorAll('#container-d38d5f73082782936397215f11fc5f1c a[href*="muse.ai/join"]').forEach(function(a){a.remove()});
   var slots=document.querySelectorAll('[data-dp-ad="970x90"],.dp-ad-banner-970');
   slots.forEach(function(el,i){if(i>0)el.remove();});
  }
@@ -742,6 +743,12 @@
    document.querySelectorAll('.rail,.ad-rail').forEach(function(e){e.style.zIndex='1';e.style.pointerEvents='auto'});
    var f=document.querySelector('footer');if(f){f.style.position='relative';f.style.zIndex='6';}
   },800);
+  /* fechar noticia volta a posicao anterior na subpagina (29/12) */
+  try{var rr=JSON.parse(sessionStorage.getItem('piraRestaurar')||'null');
+   if(rr&&rr.url&&location.pathname===new URL(rr.url,location.origin).pathname){
+    sessionStorage.removeItem('piraRestaurar');
+    [0,250,700,1400,2600].forEach(function(t){setTimeout(function(){scrollTo({top:rr.y||0,behavior:'instant'})},t)});
+   }}catch(e){}
   /* modal noticia: titulo da aba acompanha manchete aberta */
   var tituloOriginal=document.title;
   new MutationObserver(function(){

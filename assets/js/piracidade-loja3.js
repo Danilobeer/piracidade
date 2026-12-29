@@ -1,8 +1,11 @@
-/* PiraCidade — camada corretiva loja3 v4 (29/12/2026)
+/* PiraCidade — camada corretiva loja3 v5 (29/12/2026)
    Aplica o padrão aprovado a TODAS as páginas em uso sem apagar conteúdo real:
    menu sem corte, sem splash, barra inferior só no mobile, título sem duplicação,
    busca honesta, publicidade rotulada sem criativo de terceiros em
    inglês/alarmista nem link vazio, rodapé institucional quando falta.
+   v5: foco visível em fundo claro e escuro (contorno duplo amarelo+navy),
+   contraste do rótulo Publicidade, skip link, scroll-padding, aria-current
+   e alvos de 44px nos elementos injetados (relatório de acessibilidade).
    v4: cards de notícia (home e demais páginas) ligam para a página real
    /materia.html?id=<slug> em vez de âncora/modal na home; contadores de
    notícias vêm da fonte única /assets/piracidade-dados.js
@@ -12,7 +15,7 @@
    só publicidade da casa em português, rotulada, com destino real. Reativar
    terceiros exige aprovação do Danilo antes do merge. */
 (function(){'use strict';if(window.__piraLoja3)return;window.__piraLoja3=1;
-var css=document.createElement('style');css.id='pira-loja3-v4';css.textContent=[
+var css=document.createElement('style');css.id='pira-loja3-v5';css.textContent=[
 '#intro,.intro-overlay,.splash,#pira-open{display:none!important}',
 '@media(min-width:681px){.bottombar{display:none!important}}',
 'header nav,header .nav,.nav,.chips,.topbar nav{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;max-width:100%}',
@@ -23,12 +26,20 @@ var css=document.createElement('style');css.id='pira-loja3-v4';css.textContent=[
 'iframe[src*="adsterra"],iframe[src*="bauval"],iframe[src*="highperformanceformat"],.dp-ad,.dp-native-ad{display:none!important}',
 'a[href="//"],a[href=""]{pointer-events:none!important}',
 '.pira-loja3-ad{max-width:1080px;margin:18px auto;padding:0 16px}',
-'.pira-loja3-ad small{display:block;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px}',
+'.pira-loja3-ad small{display:block;font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:1;color:inherit;margin-bottom:6px}',
+'.pira-loja3-ad a,.pira-loja3-footer a{display:inline-flex;align-items:center;min-height:44px;padding-top:6px;padding-bottom:6px;box-sizing:border-box}',
+'.pira-loja3-ad>a{display:block}',
 '.pira-loja3-ad a{display:block;border:1px solid #ffffff33;border-radius:14px;padding:16px;text-decoration:none;background:#0a1e4a;color:#fff}',
 '.pira-loja3-footer{background:#04102f;color:#dbeafe;padding:28px 16px;margin-top:36px}',
 '.pira-loja3-footer .wrap{max-width:1080px;margin:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center}',
 '.pira-loja3-footer img{height:56px;width:auto}.pira-loja3-footer a{color:#7dd3fc;margin-right:14px}',
-':focus-visible{outline:3px solid #facc15;outline-offset:2px}',
+'html{scroll-padding-top:96px;scroll-padding-bottom:96px}',
+':focus-visible{outline:3px solid #facc15!important;outline-offset:2px;box-shadow:0 0 0 5px #04102f!important}',
+'[style*="#0e7fb8" i]{color:#0b6fa3!important}',
+'.pira-loja3-skip{position:absolute;left:12px;top:-60px;z-index:9999;background:#04102f;color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;font:700 16px system-ui;text-decoration:underline}',
+'.pira-loja3-skip:focus{top:0}',
+'@media(max-width:680px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.bottombar{padding-bottom:env(safe-area-inset-bottom)}}',
+'a[aria-current="page"]{font-weight:800;text-decoration:underline;text-underline-offset:3px}',
 '@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}'
 ].join('\n');document.head.appendChild(css);
 function fixText(t){return t
@@ -152,6 +163,40 @@ if(q&&!/arquivo\.html$/.test(location.pathname)){var conta=document.querySelecto
   else if(vazio)vazio.remove();
   if(conta&&termo)conta.textContent=n===0?'Nenhum resultado':('Mostrando '+n+' resultado(s) para “'+q.value.trim()+'”');
   if(conta&&!termo)conta.textContent=cards.length+' notícias nesta página';});}
+
+/* ---- Acessibilidade: skip link, aria-current, escudo por teclado ---- */
+(function(){
+ var main=document.querySelector('main,#conteudo,[role="main"]');
+ if(main&&!document.querySelector('.pira-loja3-skip,a[href="#conteudo"]')){
+  if(!main.id)main.id='conteudo';
+  if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
+  var skip=document.createElement('a');skip.className='pira-loja3-skip';
+  skip.href='#'+main.id;skip.textContent='Pular para o conteúdo';
+  document.body.insertBefore(skip,document.body.firstChild);}
+ var atual=location.pathname.replace(/\/$/,'/index.html');
+ document.querySelectorAll('header nav a[href],.nav a[href],.bottombar a[href],.pira-loja3-footer a[href]').forEach(function(a){
+  try{if(new URL(a.href).pathname.replace(/\/$/,'/index.html')===atual)a.setAttribute('aria-current','page');}catch(e){}});
+ document.querySelectorAll('img[role="button"][tabindex]').forEach(function(img){
+  img.addEventListener('keydown',function(ev){
+   if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();img.click();}});});
+ /* Hambúrguer: aria-controls + Esc fecha e devolve o foco */
+ var btn=document.querySelector('button[aria-expanded],button[aria-label*="menu" i],.hamburger,.menu-btn,.btn-menu');
+ var nav=document.querySelector('header nav,.nav,nav');
+ if(btn&&nav){
+  if(!nav.id)nav.id='menu-principal';
+  btn.setAttribute('aria-controls',nav.id);
+  if(!btn.hasAttribute('aria-expanded'))btn.setAttribute('aria-expanded','false');
+  btn.addEventListener('click',function(){setTimeout(function(){
+   var aberto=btn.getAttribute('aria-expanded')==='true'||nav.classList.contains('open')||nav.classList.contains('aberto');
+   btn.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');},0);});
+  document.addEventListener('keydown',function(ev){
+   if(ev.key!=='Escape')return;
+   if(btn.getAttribute('aria-expanded')==='true'||nav.classList.contains('open')||nav.classList.contains('aberto')){
+    btn.click();btn.focus();}});}
+ /* Faixa de cidades: aria-label só é anunciado com papel de região/nav */
+ document.querySelectorAll('div[aria-label*="cidade" i],div[aria-label*="Cidades"]').forEach(function(e){
+  if(!e.getAttribute('role'))e.setAttribute('role','region');});
+})();
 /* Rodapé institucional quando a página não tem */
 if(!document.querySelector('footer')&&!/404/.test(location.pathname)){
  var f=document.createElement('footer');f.className='pira-loja3-footer';

@@ -10,4 +10,4 @@ document.title=n.title+' | PiraCidade';var og=document.querySelector('meta[prope
 m.innerHTML='<p class="meta">'+esc(n.cat)+' · '+esc(n.cidades)+' · '+esc(n.date)+'</p><h1>'+esc(n.title)+'</h1>'+(n.text||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'<p><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard&&navigator.clipboard.writeText(location.href).then(function(){this.textContent='Link copiado'}.bind(this))">Compartilhar</button></p>';
 document.getElementById('rel').innerHTML=a.filter(function(x){return x.id!==n.id&&(x.cidades===n.cidades||x.cat===n.cat)}).slice(0,5).map(function(x){return '<li><a href="materia.html?id='+encodeURIComponent(x.id)+'">'+esc(x.title)+'</a></li>'}).join('');
 })();
-</script><script src="assets/js/piracidade-loja3.js?v=4"></script></body></html>
+</script><script src="assets/js/piracidade-loja3.js?v=5"></script></body></html>

@@ -30,14 +30,14 @@ h1,h2,.cod,.logo-txt{font-family:"Baloo 2",Poppins,Inter,system-ui,sans-serif}
 .swoosh{height:12px;transform:rotate(-1.1deg);background:linear-gradient(90deg,#0b63ce,#38bdf8 55%,#18b26b)}
 .pill,.clube-faixa .kicker{font-family:Poppins,Inter,sans-serif}
 /* Páginas que só tinham título solto ganham o banner do PDF com a capivara oficial sem fundo */
-.page-h,.page-head{position:relative;width:100vw;margin:0 0 26px calc(50% - 50vw);padding:44px max(20px,calc(50vw - 610px)) 40px;min-height:250px;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;overflow:hidden}
+.page-h,.page-head{position:relative;width:100dvw;margin:0 0 26px calc(50% - 50dvw);padding:44px max(20px,calc(50vw - 610px)) 40px;min-height:250px;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;overflow:hidden}
 .page-h>*{position:relative;z-index:1}
 .page-h::after,.page-head::after{content:"";position:absolute;right:max(12px,calc(50vw - 640px));bottom:0;width:190px;height:250px;background:url("mascote-seu-pira-neutro.svg") bottom center/contain no-repeat;filter:drop-shadow(0 10px 16px rgba(4,30,66,.25));pointer-events:none}
 .page-h>div:first-child,.page-head .tit{max-width:min(720px,68%);position:relative;z-index:1}
 .page-h p,.page-head p{font-size:18px;color:#33475e;max-width:600px;margin:14px 0 0}
 .page-h .crumb,.page-head .crumb{position:relative;z-index:1}
 /* Clubes: mesmo banner claro, sem faixa navy antiga */
-.clube-faixa{width:100vw;margin:0 0 24px calc(50% - 50vw);padding:38px max(20px,calc(50vw - 610px)) 30px;border-radius:0;overflow:hidden}
+.clube-faixa{width:100dvw;margin:0 0 24px calc(50% - 50dvw);padding:38px max(20px,calc(50vw - 610px)) 30px;border-radius:0;overflow:hidden}
 .clube-faixa p{color:#33475e;font-size:17px}
 .clube-faixa .kicker{display:inline-block;background:#0b63ce;color:#fff;border-radius:999px;padding:7px 16px;letter-spacing:.08em}
 .clube-faixa .escudo{background:#fff;box-shadow:0 8px 24px rgba(4,30,66,.14)}
@@ -49,9 +49,9 @@ h1,h2,.cod,.logo-txt{font-family:"Baloo 2",Poppins,Inter,system-ui,sans-serif}
 .balao::after{content:"";position:absolute;right:-12px;top:44%;border:7px solid transparent;border-left:12px solid #fff}
 .hero-sub,.hero-pag .sub{font-size:19px;color:#33475e}
 /* Matéria, home e 404: mesma letra nos títulos */
-.artigo h1{font-family:Poppins,Inter,sans-serif;font-weight:700;color:#062a5e}
-.destaque h1{font-family:Poppins,Inter,sans-serif;font-weight:800}
-.erro404 .cod{font-family:Poppins,Inter,sans-serif;font-weight:800;color:#062a5e}
+.artigo h1{font-family:"Baloo 2",Poppins,Inter,sans-serif;font-weight:700;color:#062a5e}
+.destaque h1,.destaque h2{font-family:"Baloo 2",Poppins,Inter,sans-serif;font-weight:800}
+.erro404 .cod{font-family:"Baloo 2",Poppins,Inter,sans-serif;font-weight:800;color:#062a5e}
 @media(max-width:900px){
  .hero-cidades h1{font-size:clamp(46px,13vw,72px)}
  .page-h,.page-head{min-height:205px;padding-top:30px;padding-bottom:28px}

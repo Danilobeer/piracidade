@@ -31,3 +31,16 @@ html[data-pira="videos"] .video-card .meta{color:#44586e;font-size:13.5px}
 html[data-pira="videos"] .bloco{margin-top:34px}
 @media(max-width:1024px){html[data-pira="videos"] .videos-hero{grid-template-columns:1fr}html[data-pira="videos"] .videos{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){html[data-pira="videos"] .wrap{padding:0 16px}html[data-pira="videos"] .videos{grid-template-columns:1fr}html[data-pira="videos"] .mais-vistos li{grid-template-columns:104px 24px 1fr}html[data-pira="videos"] .video-destaque h1{font-size:25px}}
+
+/* Revisao final vs PDF */
+.mast-row{min-height:140px!important}
+.mast .logo img,.mast img.logo{height:118px!important;width:auto!important;max-width:300px}
+footer,.pira-footer-ex13{border-radius:0!important}
+.pf-base{padding-bottom:28px!important}
+.btn-anuncie,.btn-assine,.tag{background:#0b6fa3!important;color:#fff!important}
+.cat.cultura{background:#1e7a44!important}
+nav.main{flex-wrap:wrap}nav.main a{white-space:normal!important}
+.destaque h2{font-size:clamp(26px,3.4vw,40px);line-height:1.12;color:#062a5e}
+.trio,.grid-not,.cidades-grid>*{min-width:0}
+@media(max-width:900px){.mast-row{min-height:104px!important}.mast .logo img,.mast img.logo{height:86px!important}}
+@media(max-width:680px){.grid-prazos{grid-template-columns:1fr!important}}

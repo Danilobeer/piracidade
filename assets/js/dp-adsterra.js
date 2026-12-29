@@ -142,6 +142,7 @@
   return 140;
  }
  function anuncioHome(){
+  if(/piracidade\.com\.br$/.test(location.hostname)||document.getElementById('pira-exato'))return; /* PiraCidade tem slots proprios: logica da home DPCorp (pathname '/') duplicava o banner Muse abaixo do rodape (Danilo 29/12/2026) */
   /* Home: espaco vazio abaixo do card Demonstracao, ao lado das Ultimas.
      Zona 300x250 propria (link diferente). So desktop (layout 2 colunas). */
   if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
@@ -164,6 +165,7 @@
 
 
  function anuncioHomeMeio(){
+  if(/piracidade\.com\.br$/.test(location.hostname)||document.getElementById('pira-exato'))return; /* PiraCidade tem slots proprios: logica da home DPCorp (pathname '/') duplicava o banner Muse abaixo do rodape (Danilo 29/12/2026) */
   /* Home (Danilo 25/12): mais propaganda discreta no meio da pagina —
      300x250 rotulado no meio de baixo, apos as Ultimas do
      portal (Danilo 25/12: os 3 primeiros banners descem). Celular: 300px cabe em
@@ -189,6 +191,7 @@
  }
 
  function anuncioHomeVazio(){
+  if(/piracidade\.com\.br$/.test(location.hostname)||document.getElementById('pira-exato'))return; /* PiraCidade tem slots proprios: logica da home DPCorp (pathname '/') duplicava o banner Muse abaixo do rodape (Danilo 29/12/2026) */
   /* Home (Danilo 25/12): propaganda no espaco vazio de baixo, entre
      o bloco do grupo e a prateleira descida (antes do rodape).
      Faixa discreta rotulada 2x300x250; celular: so 1 unidade, sem
@@ -472,7 +475,7 @@
     if(!l.querySelector('.dp-ad-extra')){extra(l,300);extra(l,300);}
    });
   }
-  if((path==='/'||path==='/index.html')&&!document.querySelector('[data-slot^="home-lateral"]')){
+  if((path==='/'||path==='/index.html')&&!/piracidade\.com\.br$/.test(location.hostname)&&!document.getElementById('pira-exato')&&!document.querySelector('[data-slot^="home-lateral"]')){
    var st=document.createElement('style');
    st.textContent='.dp-side-extra{position:fixed;top:734px;width:160px;height:200px;'
     +'display:none;z-index:5;border:1px dashed #2a3a66;border-radius:10px;'

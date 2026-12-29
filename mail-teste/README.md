@@ -1,4 +1,4 @@
-# PiraCidade Mail — app multiplataforma (teste em subdomínio)
+# PLIM — app multiplataforma (teste em subdomínio)
 
 **Endereço de teste planejado:** https://teste.piracidade.com.br
 (servidor pequeno grátis: GitHub Pages; DNS do subdomínio na Umbler)

@@ -1,15 +1,15 @@
 {
-  "name": "PiraCidade Mail",
-  "short_name": "PiraMail",
+  "name": "PLIM",
+  "short_name": "PLIM",
   "lang": "pt-BR",
   "dir": "ltr",
-  "description": "App de e-mail do PiraCidade (teste) — Android, iPhone e PC.",
+  "description": "PLIM — chegou, você viu · by DPCorp. App de e-mail (teste): Android, iPhone e PC. Exemplos marcados; nada sigiloso.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#071a3a",
-  "theme_color": "#071a3a",
+  "background_color": "#07031a",
+  "theme_color": "#07031a",
   "categories": [
     "productivity",
     "news"

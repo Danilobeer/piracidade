@@ -53,6 +53,6 @@ if(q){var conta=document.querySelector('#conta,.conta');
 /* Rodapé institucional quando a página não tem */
 if(!document.querySelector('footer')&&!/404/.test(location.pathname)){
  var f=document.createElement('footer');f.className='pira-loja3-footer';
- f.innerHTML='<div class="wrap"><a href="/"><img src="/assets/piracidade-logo.webp" alt="PiraCidade"></a><nav><a href="/noticias.html">Notícias</a><a href="/cidades.html">Cidades</a><a href="/esporte.html">Esporte</a><a href="/sobre.html">Sobre</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></nav><span>© 2026 PiraCidade — Piracicaba e região.</span></div>';
+ f.innerHTML='<div class="wrap"><a href="/"><img src="/assets/piracidade-logo.svg" alt="PiraCidade"></a><nav><a href="/noticias.html">Notícias</a><a href="/cidades.html">Cidades</a><a href="/esporte.html">Esporte</a><a href="/sobre.html">Sobre</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></nav><span>© 2026 PiraCidade — Piracicaba e região.</span></div>';
  document.body.appendChild(f);}
 })();

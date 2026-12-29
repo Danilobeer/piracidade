@@ -223,15 +223,53 @@ main{display:flex;flex-direction:column}
 .video-card.foto:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(3,22,51,.92))}
 .video-card.foto>*{position:relative;z-index:1}
 .arquivo-btn{display:block;width:max-content;max-width:100%;margin:26px auto 0;background:var(--blue);color:#fff;font-weight:800;border-radius:999px;padding:14px 32px;min-height:48px}
+
+/* ===== Banner do topo igual ao PDF (Exemplo 17 Cultura / barra azul Exemplo 12) ===== */
+body{background:#fff}
+.topbar{background:#021633;color:#dbe9f7;font-size:13px}
+.topbar .wrap{min-height:34px;gap:14px;flex-wrap:nowrap}
+.topbar .sep{opacity:.45}
+.topbar .redes{display:flex;gap:16px;align-items:center}
+.topbar .redes a{color:#fff;font-weight:800;font-size:14px}
+.topbar .btn-assine{border:1.5px solid #7fb6dd;border-radius:999px;padding:3px 16px;color:#fff;font-weight:700;background:transparent}
+header.mast{background:linear-gradient(180deg,#04295c 0%,#021a3d 100%);position:relative}
+header.mast:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#37c978,#19a7e0 55%,#0b6fa3)}
+.mast-row{min-height:150px;padding:8px 0 12px;gap:24px}
+.mast .logo{height:124px}
+nav.main{justify-content:flex-end;gap:2px;flex-wrap:nowrap}
+nav.main a{font-size:14px;font-weight:800;letter-spacing:.03em;padding:10px 10px;border-bottom:0;border-radius:999px;white-space:nowrap;min-height:44px}
+nav.main a:hover{background:rgba(25,167,224,.22);text-decoration:none}
+nav.main a[aria-current]{background:linear-gradient(90deg,#129bd8,#19b6e8);color:#fff;box-shadow:0 4px 14px rgba(18,155,216,.45)}
+.mast-actions{gap:14px}
+.icon-btn{border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#fff}
+.btn-anuncie{background:linear-gradient(90deg,#0b7fd4,#129bd8);border-radius:999px;padding:12px 22px;font-weight:800;white-space:nowrap}
+.page-h{display:block;margin:22px 0 20px}
+.page-h .crumb{margin:0 0 6px;font-size:14px}
+.page-h .crumb a{color:var(--blue);font-weight:600}
+.page-h-row{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
+.page-h h1{font-size:64px;font-weight:850;letter-spacing:-.02em;line-height:1.02;color:#07203f;position:relative;padding-bottom:14px}
+.page-h h1:before{content:none}
+.page-h h1:after{content:"";position:absolute;left:2px;bottom:0;width:74px;height:6px;border-radius:3px;background:linear-gradient(90deg,#37c978,#19a7e0)}
+.page-h-desc{border-left:1.5px solid #c9d6e2;padding-left:26px;max-width:520px}
+.page-h-desc p{color:#33475c;font-size:17px;margin:0}
+.page-h .busca-esp{margin-top:12px}
+.page-h .busca-esp input{min-width:230px;padding:9px 14px;min-height:42px}
+.tabs a[aria-current]{color:#35c2f2;font-weight:900}
+@media(max-width:1180px){nav.main a{font-size:13px;padding:9px 8px}.mast .logo{height:112px}.mast-row{min-height:132px}}
+@media(max-width:680px){
+ .topbar .redes{display:none}.topbar .wrap{gap:8px;font-size:12px}
+ .mast-row{min-height:108px;padding:6px 0 10px}.mast .logo{height:88px}
+ .btn-anuncie{padding:10px 16px}
+ .page-h{margin:16px 0 14px}.page-h-row{gap:12px}
+ .page-h h1{font-size:42px;padding-bottom:10px}
+ .page-h-desc{border-left:0;padding-left:0}.page-h-desc p{font-size:15px}
+}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=1"></head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
-<span>📍 <b>Piracicaba, SP</b></span><span id="data-hoje"></span>
-<span><b>1.001</b> notícias no arquivo · Piracicaba + 24 cidades</span>
-<a href="arquivo.html?q=clima">🌡 Clima na região</a>
+<span>📍 <b>Piracicaba, SP</b></span><span class="sep">|</span><span id="data-hoje"></span>
 <span class="sp"></span>
-<span class="redes"><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads</a></span>
-<form class="top-search" action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"><button type="submit">Buscar</button></form>
+<span class="redes"><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook do PiraCidade">f</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Instagram do PiraCidade">◎</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener" aria-label="YouTube do PiraCidade">▶</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener" aria-label="Threads do PiraCidade">@</a></span>
 <a class="btn-assine" href="#assinar">Assine</a>
 </div></div>
 
@@ -240,14 +278,16 @@ main{display:flex;flex-direction:column}
 <button class="hamb" id="hamb" aria-label="Abrir menu" aria-controls="gaveta" aria-expanded="false">☰</button>
 <a href="index.html" aria-label="PiraCidade — início"><img class="logo" src="assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a>
 <nav class="main" aria-label="Editorias">
+<a href="index.html">Início</a>
 <a href="noticias.html">Notícias</a>
 <a href="cidades.html">Cidades</a>
-<a href="esporte.html" aria-current="page">Esporte</a>
+<a href="esporte.html">Esporte</a>
 <a href="cultura.html">Cultura</a>
+<a href="economia.html">Economia</a>
 <a href="videos.html">Vídeos</a>
-<a href="radar-de-prazos.html">Serviço</a>
 <a href="eventos.html">Eventos</a>
-<a href="contato.html">Contato</a>
+<a href="policia.html" aria-current="page">Polícia</a>
+<a href="radar-de-prazos.html">Serviço</a>
 </nav>
 <div class="mast-actions">
 <button class="icon-btn" id="btn-busca" aria-label="Buscar notícias" aria-controls="busca" aria-expanded="false">⌕</button>
@@ -267,9 +307,7 @@ main{display:flex;flex-direction:column}
 
 
 <main class="wrap" id="conteudo">
-<div class="page-h"><div><h1>Polícia</h1><p>Ocorrências policiais e segurança pública de Piracicaba e região. 81 notícias de polícia no arquivo.</p></div>
-<div><p class="crumb"><a href="index.html">Início</a> › <b>Polícia</b></p>
-<form class="busca-esp" action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar em Polícia…" aria-label="Buscar em Polícia"><button type="submit">⌕</button></form></div></div>
+<div class="page-h"><p class="crumb"><a href="index.html">Início</a> › <b>Polícia</b></p><div class="page-h-row"><h1>Polícia</h1><div class="page-h-desc"><p>Ocorrências policiais e segurança pública de Piracicaba e região. 81 notícias de polícia no arquivo.</p><form class="busca-esp" action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar em Polícia…" aria-label="Buscar em Polícia"><button type="submit">⌕</button></form></div></div></div>
 <div class="hero-grid">
 <article class="destaque"><div class="foto"><img data-tema="moto-estrada.webp" alt="" fetchpriority="high"><span class="tag">Destaque</span></div>
 <div class="corpo"><h1><a href="materia.html?id=limeira-motociclista-sem-cnh-foge-pm-bate-grade-2026-12-28">Limeira — Motociclista sem CNH foge da PM, bate em grade e é detido no Jardim Aeroporto</a></h1>

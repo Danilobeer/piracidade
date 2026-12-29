@@ -68,3 +68,11 @@ h1,h2,.cod,.logo-txt{font-family:Poppins,Inter,system-ui,sans-serif}
  .page-h>div:first-child,.page-head .tit{max-width:calc(100% - 78px)}
  .clube-faixa{padding-top:28px}
 }
+/* Incorpora PR25/26: editorias page-h-row e hero-pag institucionais/clubes */
+.page-h-row{max-width:min(900px,calc(100% - 200px));position:relative;z-index:1}
+.page-h h1{padding-bottom:0}
+.page-h h1::after{position:static;width:min(320px,82%)}
+.page-h-desc p{margin:0}
+.hero-pag .wrap{position:relative;z-index:1}
+@media(max-width:900px){.page-h-row{max-width:calc(100% - 104px)}}
+@media(max-width:560px){.page-h-row{max-width:calc(100% - 78px)}}

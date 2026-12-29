@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-pira="cidades">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -48,13 +48,10 @@ nav.main a[aria-current]{border-bottom-color:var(--cyan)}
 .drawer.open{display:block}
 .drawer a{display:block;padding:13px 20px;font-weight:800;color:var(--navy);min-height:48px}
 /* ===== Hero Cidades — Exemplo 14 ===== */
-.hero-cidades{position:relative;background:radial-gradient(circle at 88% 18%,rgba(25,167,224,.28) 0 18%,transparent 19%),radial-gradient(circle at 102% 88%,rgba(46,158,91,.55) 0 22%,transparent 23%),radial-gradient(circle at 96% 72%,rgba(11,111,163,.38) 0 26%,transparent 27%),linear-gradient(105deg,#eaf5fd 0%,#f8fcff 52%,#e8f6ee 100%);overflow:hidden}
-.hero-cidades:before{content:"";position:absolute;left:-30px;top:28%;width:150px;height:220px;background-image:radial-gradient(rgba(25,167,224,.55) 2.2px,transparent 2.6px);background-size:14px 14px;opacity:.55;pointer-events:none}
-.hero-cidades:after{content:"";position:absolute;right:-120px;bottom:-150px;width:560px;height:340px;border-radius:50%;background:linear-gradient(120deg,rgba(25,167,224,.0),rgba(25,167,224,.42) 45%,rgba(46,158,91,.62));transform:rotate(-14deg);pointer-events:none}
-.hero-grid{position:relative;z-index:1}
+.hero-cidades{background:linear-gradient(105deg,#eef6fd 0%,#f7fbff 55%,#e3f2e9 100%);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:end;padding:44px 20px 0}
 .pill{display:inline-block;background:var(--blue);color:#fff;font-weight:900;font-size:12.5px;letter-spacing:.1em;padding:7px 16px;border-radius:999px;text-transform:uppercase}
-.hero-cidades h1{font-family:Arial,Helvetica,system-ui,sans-serif;font-weight:900;font-size:clamp(72px,10vw,138px);line-height:.95;margin:14px 0 8px;color:#03224d;letter-spacing:-.045em}
+.hero-cidades h1{font-size:clamp(64px,9vw,124px);line-height:1;margin:14px 0 6px;color:var(--navy);letter-spacing:-.02em}
 .swoosh{height:10px;max-width:560px;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--green));margin:0 0 20px}
 .hero-sub{font-size:20px;color:#33475e;max-width:600px;margin:0 0 26px}
 .selos{display:flex;gap:34px;flex-wrap:wrap;margin-bottom:22px}
@@ -65,9 +62,9 @@ nav.main a[aria-current]{border-bottom-color:var(--cyan)}
 .migalha{font-size:14.5px;color:var(--mut);margin:0 0 30px}
 .migalha a{font-weight:600}.migalha b{color:var(--blue)}
 .hero-mascote{position:relative;display:flex;justify-content:flex-end;align-items:flex-end;min-height:340px}
-.hero-mascote img{height:430px;width:auto;max-width:100%;filter:drop-shadow(0 14px 18px rgba(4,30,66,.22))}
+.hero-mascote img{height:360px;width:auto;max-width:100%}
 .balao{position:absolute;top:6px;left:0;background:#fff;color:var(--navy);border-radius:18px;padding:16px 20px;max-width:270px;box-shadow:0 8px 28px rgba(4,30,66,.16);z-index:2}
-.balao b{display:block;font-family:Arial,Helvetica,system-ui,sans-serif;font-weight:900;font-size:26px;line-height:1.12;letter-spacing:-.02em}
+.balao b{display:block;font-size:21px;line-height:1.2}
 .balao b span{color:var(--blue)}
 .balao p{margin:8px 0 0;font-size:14.5px;color:#33475e}
 /* ===== Publicidade marcada (anúncios da casa) ===== */
@@ -153,8 +150,7 @@ footer form{display:flex;gap:8px}footer input{flex:1;min-width:0;font:inherit;pa
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<link rel="stylesheet" href="assets/piracidade-final.css?v=1">
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=1"></head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
@@ -207,14 +203,14 @@ footer form{display:flex;gap:8px}footer input{flex:1;min-width:0;font:inherit;pa
 <div class="swoosh" aria-hidden="true"></div>
 <p class="hero-sub">Acompanhe as principais notícias, eventos e novidades de Piracicaba e de toda a nossa região em um só lugar.</p>
 <div class="selos">
-<div class="selo"><span class="ic" aria-hidden="true">📰</span><div><b>Notícias atualizadas</b><span>todos os dias</span></div></div>
-<div class="selo"><span class="ic" aria-hidden="true">👥</span><div><b>Cidades da região</b><span>cobertura completa</span></div></div>
-<div class="selo"><span class="ic" aria-hidden="true">🕐</span><div><b>Informação de qualidade</b><span>para você</span></div></div>
+<div class="selo"><span class="ic" aria-hidden="true">📰</span><div><b><span data-total>1.001</span> notícias</b><span>no arquivo do portal</span></div></div>
+<div class="selo"><span class="ic" aria-hidden="true">👥</span><div><b>25 cidades</b><span>Piracicaba + 24 da região</span></div></div>
+<div class="selo"><span class="ic" aria-hidden="true">🕐</span><div><b>Informação de qualidade</b><span>para você, todos os dias</span></div></div>
 </div>
 <p class="migalha"><a href="index.html">⌂ Início</a> › <b>Cidades</b></p>
 </div>
 <div class="hero-mascote">
-<div class="balao"><b>Olá! Eu sou a <span>Capivara Repórter!</span></b><p>Aqui você fica por dentro de tudo que acontece nas cidades da nossa região!</p></div>
+<div class="balao"><b>Olá! Eu sou o Seu Pira, a <span>capivara repórter!</span></b><p>Aqui você fica por dentro de tudo que acontece nas cidades da nossa região!</p></div>
 <img src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade">
 </div>
 </div></section>

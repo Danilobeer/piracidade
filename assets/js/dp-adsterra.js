@@ -596,9 +596,24 @@
     +'</div>';
   },6000);
  }
+ function dedupBanner(){
+  /* Danilo 29/12/2026: banner ainda duplicado — trava dura: UM banner
+     Muse visivel por pagina (fora do modal) e UM slot 728; extras
+     (home-meio/lateral/fallback/cache) sao removidos. */
+  var muses=document.querySelectorAll('.dp-muse-unit');
+  var kept=false;
+  muses.forEach(function(m){
+   if(m.closest('#modal'))return;
+   if(!kept){kept=true;return;}
+   var box=m.closest('.dp-ad-home-meio,.dp-ad-banner-970,.ad.banner,.ad-970')||m;
+   box.remove();
+  });
+  var slots=document.querySelectorAll('[data-dp-ad="970x90"],.dp-ad-banner-970');
+  slots.forEach(function(el,i){if(i>0)el.remove();});
+ }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
-  if(preencherNovos())return;
+  if(preencherNovos()){dedupBanner();setTimeout(dedupBanner,6500);return;}
   /* Restricao familiar (Danilo 25/12): Editora/livraria infantil e Games —
      sem anuncio de baixo, pois a zona nao restringe criativo por pagina (so
      adult ads off na conta); ficam so as laterais. Zona familiar de verdade
@@ -631,7 +646,7 @@
   anuncioPiraCidade();
   anuncioModalPiraCidade();
   anuncioNovelinhas();
-  anuncioAppsJogos();
+  anuncioAppsJogos();dedupBanner();setTimeout(dedupBanner,6500);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();fallbackNativo();});else{run();fallbackNativo();}
 })();

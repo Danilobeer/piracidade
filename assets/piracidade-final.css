@@ -1,0 +1,56 @@
+/* PiraCidade — camada final de igualação ao PDF (29/12/2026)
+   Fonte display arredondada/pesada dos títulos do PDF + camada final da home
+   (Ex.11/12/13/20/23) aplicada às 53 páginas. Carregada por último. */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap');
+:root{--pira-display:'Baloo 2',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:#fff}
+h1,h2.sec-h,.sec-h,.maislidas h2,.page-h h1,.page-head h1,.hero-pag h1,.hero-cidades h1,.clube-faixa h1,footer h3,.pf-grid h3{font-family:var(--pira-display);font-weight:800;letter-spacing:0}
+/* Cabeçalho igual ao da home igualada */
+.topbar{background:#031633}.topbar .wrap{min-height:40px;gap:14px}
+header.mast{background:linear-gradient(180deg,#072c5e,#041e42)}
+.mast-row{min-height:118px;gap:34px}.mast .logo{height:100px}
+nav.main{justify-content:center;gap:6px}
+nav.main a{font-size:14.5px;padding:12px 11px}
+/* Rodapé Ex.13 sem raio/faixa morta */
+footer.pira-footer-ex13,footer{border-radius:0}
+.pf-base{padding:16px 20px 24px}
+/* Títulos de seção e anúncios como na home */
+.sec-h,.maislidas h2{font-size:29px;text-transform:none;letter-spacing:0;border-left:5px solid #0b84c6;padding-left:14px;margin-bottom:20px}
+.sec-h a{font-size:14.5px}
+.ad{margin:26px auto}
+.ad-970 .slot{max-width:970px;min-height:90px}.ad-728 .slot{max-width:728px;min-height:90px}
+/* Banner de título (editorias/institucionais/esporte/clubes) como no PDF */
+.page-h,.page-head,.hero-pag{background:linear-gradient(105deg,#eef6fd 0%,#f7fbff 60%,#eef6fd 100%);border:1px solid #dbe9f5;border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero-pag{border-radius:0;border-left:0;border-right:0}
+.page-h h1,.page-head h1,.hero-pag h1{color:#03224d;line-height:1.02}
+.hero-pag .escudo{width:110px;height:110px;object-fit:contain;flex:none;background:#fff;border-radius:14px;padding:8px;box-shadow:0 4px 16px rgba(4,30,66,.12)}
+/* Editorias: overlay escuro com texto claro (manchete legível) */
+html:not([data-pira="index"]) .destaque .corpo h1,html:not([data-pira="index"]) .destaque .corpo h2{color:#fff}
+html:not([data-pira="index"]) .destaque .corpo p{color:#e3eef8}
+html:not([data-pira="index"]) .destaque .corpo .meta{color:#cfe3f5}
+/* Cidades: fundo claro uniforme atrás da capivara */
+.hero-cidades{background:#f2f8fd}
+.hero-cidades h1{font-family:var(--pira-display)}
+/* Capivara visível no mobile (esporte/clubes/matéria) sem cobrir texto */
+@media(max-width:900px){
+ .clube-faixa .seu-pira{display:block;height:120px}
+ .hero-cap{max-height:190px;width:auto}
+}
+@media(max-width:680px){
+ .mast-row{min-height:92px}.mast .logo{height:78px}
+ .sec-h{font-size:23px}
+ .pf-base{padding-bottom:96px}
+ .page-h,.page-head{padding:20px 18px}
+ /* Cidades mobile: título, capivara e balão sem cobrir */
+ .hero-cidades h1{font-size:clamp(40px,13vw,56px)}
+ .hero-mascote{min-height:0;flex-direction:column;align-items:center;gap:10px}
+ .hero-mascote img{height:210px}
+ .hero-cidades .balao{position:static;max-width:100%;margin:0 auto}
+ /* Matéria: anúncio mobile no padrão das demais */
+ html[data-pira="materia"] .ad-728 .slot{max-width:300px;min-height:250px;margin:0 auto}
+ html[data-pira="materia"] .ad{margin:22px auto}
+ .ad-970 .slot,.ad-728 .slot{max-width:100%;min-height:104px}
+ .clube-faixa .seu-pira{height:104px;margin-left:0}
+ .hero-pag .escudo{width:84px;height:84px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

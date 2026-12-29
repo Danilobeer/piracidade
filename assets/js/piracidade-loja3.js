@@ -3,9 +3,6 @@
    menu sem corte, sem splash, barra inferior só no mobile, título sem duplicação,
    busca honesta, publicidade rotulada sem criativo de terceiros em
    inglês/alarmista nem link vazio, rodapé institucional quando falta.
-   v5: foco visível em fundo claro e escuro (contorno duplo amarelo+navy),
-   contraste do rótulo Publicidade, skip link, scroll-padding, aria-current
-   e alvos de 44px nos elementos injetados (relatório de acessibilidade).
    v4: cards de notícia (home e demais páginas) ligam para a página real
    /materia.html?id=<slug> em vez de âncora/modal na home; contadores de
    notícias vêm da fonte única /assets/piracidade-dados.js
@@ -26,20 +23,12 @@ var css=document.createElement('style');css.id='pira-loja3-v5';css.textContent=[
 'iframe[src*="adsterra"],iframe[src*="bauval"],iframe[src*="highperformanceformat"],.dp-ad,.dp-native-ad{display:none!important}',
 'a[href="//"],a[href=""]{pointer-events:none!important}',
 '.pira-loja3-ad{max-width:1080px;margin:18px auto;padding:0 16px}',
-'.pira-loja3-ad small{display:block;font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:1;color:inherit;margin-bottom:6px}',
-'.pira-loja3-ad a,.pira-loja3-footer a{display:inline-flex;align-items:center;min-height:44px;padding-top:6px;padding-bottom:6px;box-sizing:border-box}',
-'.pira-loja3-ad>a{display:block}',
+'.pira-loja3-ad small{display:block;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px}',
 '.pira-loja3-ad a{display:block;border:1px solid #ffffff33;border-radius:14px;padding:16px;text-decoration:none;background:#0a1e4a;color:#fff}',
 '.pira-loja3-footer{background:#04102f;color:#dbeafe;padding:28px 16px;margin-top:36px}',
 '.pira-loja3-footer .wrap{max-width:1080px;margin:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center}',
 '.pira-loja3-footer img{height:56px;width:auto}.pira-loja3-footer a{color:#7dd3fc;margin-right:14px}',
-'html{scroll-padding-top:96px;scroll-padding-bottom:96px}',
-':focus-visible{outline:3px solid #facc15!important;outline-offset:2px;box-shadow:0 0 0 5px #04102f!important}',
-'[style*="#0e7fb8" i]{color:#0b6fa3!important}',
-'.pira-loja3-skip{position:absolute;left:12px;top:-60px;z-index:9999;background:#04102f;color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;font:700 16px system-ui;text-decoration:underline}',
-'.pira-loja3-skip:focus{top:0}',
-'@media(max-width:680px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.bottombar{padding-bottom:env(safe-area-inset-bottom)}}',
-'a[aria-current="page"]{font-weight:800;text-decoration:underline;text-underline-offset:3px}',
+':focus-visible{outline:3px solid #facc15;outline-offset:2px}',
 '@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}'
 ].join('\n');document.head.appendChild(css);
 function fixText(t){return t
@@ -99,6 +88,10 @@ function slugify(s){return String(s==null?'':(Array.isArray(s)?s.join(' '):s))
 function campoContem(valor,chave){
  var v='-'+slugify(valor)+'-';return v.indexOf('-'+chave+'-')>-1;}
 function contar(campo,chaves){
+ var C=window.PIRACIDADE_CONTADORES;
+ if(C){var mapa=(campo==='cidades'?C.cidades:C.editorias)||{};
+  if(campo!=='cidades'&&mapa[pagina]!=null)return mapa[pagina];
+  var soma=0;chaves.forEach(function(k){soma+=mapa[k]||0;});return soma;}
  var acervo=window.PIRACIDADE_ACERVO||[],n=0;
  acervo.forEach(function(x){
   for(var i=0;i<chaves.length;i++)if(campoContem(x[campo],chaves[i])){n++;break;}});
@@ -114,9 +107,9 @@ function candidatos(){
       /notícia/i.test(e.parentElement.textContent)))lista.push(e);});
  return lista;}
 function aplicarContadores(){
- var acervo=window.PIRACIDADE_ACERVO;
- if(!acervo||!acervo.length)return;
- var total=window.PIRACIDADE_TOTAL||acervo.length;
+ var C=window.PIRACIDADE_CONTADORES,acervo=window.PIRACIDADE_ACERVO;
+ if(!C&&(!acervo||!acervo.length))return;
+ var total=(C&&C.total)||window.PIRACIDADE_TOTAL||acervo.length;
  candidatos().forEach(function(e){
   var t=e.textContent,n=null,m;
   var cardCidade=e.closest&&e.closest('a.card[href$=".html"]');
@@ -145,11 +138,12 @@ function aplicarContadores(){
   e.dataset.loja3Conta='1';});}
 var dadosPedidos=false;
 function garantirDados(){
- if(window.PIRACIDADE_ACERVO&&window.PIRACIDADE_ACERVO.length){aplicarContadores();return;}
+ if(window.PIRACIDADE_CONTADORES||(window.PIRACIDADE_ACERVO&&window.PIRACIDADE_ACERVO.length)){aplicarContadores();return;}
  if(dadosPedidos||!candidatos().length)return;
  dadosPedidos=true;
  var s=document.createElement('script');
- s.src='/assets/piracidade-dados.js';s.defer=true;
+ /* Fase 1 performance: contador usa arquivo leve (~1 KB), nao os 910 KB do acervo. */
+ s.src='/assets/piracidade-contadores.js';s.defer=true;
  s.onload=aplicarContadores;
  document.head.appendChild(s);}
 /* Busca honesta: filtra TODOS os cards de notícia da página */
@@ -163,50 +157,23 @@ if(q&&!/arquivo\.html$/.test(location.pathname)){var conta=document.querySelecto
   else if(vazio)vazio.remove();
   if(conta&&termo)conta.textContent=n===0?'Nenhum resultado':('Mostrando '+n+' resultado(s) para “'+q.value.trim()+'”');
   if(conta&&!termo)conta.textContent=cards.length+' notícias nesta página';});}
-
-/* ---- Acessibilidade: skip link, aria-current, escudo por teclado ---- */
-(function(){
- var main=document.querySelector('main,#conteudo,[role="main"]');
- if(main&&!document.querySelector('.pira-loja3-skip,a[href="#conteudo"]')){
-  if(!main.id)main.id='conteudo';
-  if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
-  var skip=document.createElement('a');skip.className='pira-loja3-skip';
-  skip.href='#'+main.id;skip.textContent='Pular para o conteúdo';
-  document.body.insertBefore(skip,document.body.firstChild);}
- var atual=location.pathname.replace(/\/$/,'/index.html');
- document.querySelectorAll('header nav a[href],.nav a[href],.bottombar a[href],.pira-loja3-footer a[href]').forEach(function(a){
-  try{if(new URL(a.href).pathname.replace(/\/$/,'/index.html')===atual)a.setAttribute('aria-current','page');}catch(e){}});
- document.querySelectorAll('img[role="button"][tabindex]').forEach(function(img){
-  img.addEventListener('keydown',function(ev){
-   if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();img.click();}});});
- /* Hambúrguer: aria-controls + Esc fecha e devolve o foco */
- var btn=document.querySelector('button[aria-expanded],button[aria-label*="menu" i],.hamburger,.menu-btn,.btn-menu');
- var nav=document.querySelector('header nav,.nav,nav');
- if(btn&&nav){
-  if(!nav.id)nav.id='menu-principal';
-  btn.setAttribute('aria-controls',nav.id);
-  if(!btn.hasAttribute('aria-expanded'))btn.setAttribute('aria-expanded','false');
-  btn.addEventListener('click',function(){setTimeout(function(){
-   var aberto=btn.getAttribute('aria-expanded')==='true'||nav.classList.contains('open')||nav.classList.contains('aberto');
-   btn.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');},0);});
-  document.addEventListener('keydown',function(ev){
-   if(ev.key!=='Escape')return;
-   if(btn.getAttribute('aria-expanded')==='true'||nav.classList.contains('open')||nav.classList.contains('aberto')){
-    btn.click();btn.focus();}});}
- /* Faixa de cidades: aria-label só é anunciado com papel de região/nav */
- document.querySelectorAll('div[aria-label*="cidade" i],div[aria-label*="Cidades"]').forEach(function(e){
-  if(!e.getAttribute('role'))e.setAttribute('role','region');});
-})();
 /* Rodapé institucional quando a página não tem */
 if(!document.querySelector('footer')&&!/404/.test(location.pathname)){
  var f=document.createElement('footer');f.className='pira-loja3-footer';
  f.innerHTML='<div class="wrap"><a href="/"><img src="/assets/piracidade-logo.svg" alt="PiraCidade"></a><nav><a href="/noticias.html">Notícias</a><a href="/cidades.html">Cidades</a><a href="/esporte.html">Esporte</a><a href="/sobre.html">Sobre</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></nav><span>© 2026 PiraCidade — Piracicaba e região.</span></div>';
  document.body.appendChild(f);}
-ligarCards();garantirDados();
+/* Fase 1 performance: imagens fora da dobra em lazy/async; hero prioritario. */
+function imagensLeves(){
+ var hero=document.querySelector('.hero img,header img');
+ if(hero&&!hero.getAttribute('fetchpriority'))hero.setAttribute('fetchpriority','high');
+ document.querySelectorAll('img:not([loading])').forEach(function(img){
+  if(img===hero||img.closest('header'))return;
+  img.setAttribute('loading','lazy');img.setAttribute('decoding','async');});}
+ligarCards();garantirDados();imagensLeves();
 /* Cards/contadores renderizados depois (home dinâmica) também ligam. */
 var pendente=null;
 new MutationObserver(function(){
  if(pendente)return;
- pendente=setTimeout(function(){pendente=null;ligarCards();garantirDados();},150);
+ pendente=setTimeout(function(){pendente=null;ligarCards();garantirDados();imagensLeves();},150);
 }).observe(document.documentElement,{childList:true,subtree:true});
 })();

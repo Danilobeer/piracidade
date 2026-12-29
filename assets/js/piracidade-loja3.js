@@ -1,13 +1,18 @@
-/* PiraCidade — camada corretiva loja3 v3 (29/12/2026)
+/* PiraCidade — camada corretiva loja3 v4 (29/12/2026)
    Aplica o padrão aprovado a TODAS as páginas em uso sem apagar conteúdo real:
    menu sem corte, sem splash, barra inferior só no mobile, título sem duplicação,
-   busca honesta, contadores coerentes, publicidade rotulada sem criativo de
-   terceiros em inglês/alarmista nem link vazio, rodapé institucional quando falta.
+   busca honesta, publicidade rotulada sem criativo de terceiros em
+   inglês/alarmista nem link vazio, rodapé institucional quando falta.
+   v4: cards de notícia (home e demais páginas) ligam para a página real
+   /materia.html?id=<slug> em vez de âncora/modal na home; contadores de
+   notícias vêm da fonte única /assets/piracidade-dados.js
+   (window.PIRACIDADE_ACERVO / PIRACIDADE_TOTAL = 1002), com total geral e
+   recorte por cidade/editoria calculados do mesmo acervo.
    ATENÇÃO (receita): iframes de terceiros/Adsterra ficam ocultos nesta branch;
    só publicidade da casa em português, rotulada, com destino real. Reativar
    terceiros exige aprovação do Danilo antes do merge. */
 (function(){'use strict';if(window.__piraLoja3)return;window.__piraLoja3=1;
-var css=document.createElement('style');css.id='pira-loja3-v3';css.textContent=[
+var css=document.createElement('style');css.id='pira-loja3-v4';css.textContent=[
 '#intro,.intro-overlay,.splash,#pira-open{display:none!important}',
 '@media(min-width:681px){.bottombar{display:none!important}}',
 'header nav,header .nav,.nav,.chips,.topbar nav{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;max-width:100%}',
@@ -28,21 +33,111 @@ var css=document.createElement('style');css.id='pira-loja3-v3';css.textContent=[
 ].join('\n');document.head.appendChild(css);
 function fixText(t){return t
  .replace(/Piracicaba \+ 24 cidades da região da região/g,'Piracicaba + 24 cidades da região')
- .replace(/das Piracicaba \+ 24 cidades/g,'de Piracicaba + 24 cidades')
- .replace(/\(total no acervo:\s*\d+\)/g,'')
- .replace(/972 notícias publicadas/g,'notícias da região')
- .replace(/972 notícias/g,'notícias da região');}
+ .replace(/das Piracicaba \+ 24 cidades/g,'de Piracicaba + 24 cidades');}
 document.title=fixText(document.title);
 document.querySelectorAll('h1,h2,.muted,.conta,#conta,[class*="conta"]').forEach(function(e){
  if(e.children.length===0)e.textContent=fixText(e.textContent);});
-document.querySelectorAll('b').forEach(function(e){if(e.textContent.trim()==='972'){e.textContent='25';var s=e.parentElement&&e.parentElement.querySelector('span');if(s&&/notícia/i.test(s.textContent))s.textContent='cidades da cobertura';}});
 document.querySelectorAll('a[href="//"],a[href=""]').forEach(function(a){
  if(/anuncie/i.test(a.textContent)){a.setAttribute('href','/contato.html#anuncie');a.style.pointerEvents='';}
  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');}});
 document.querySelectorAll('.ad-label,[class*="ad-label"]').forEach(function(e){e.style.overflow='visible';e.style.whiteSpace='normal';});
+/* ---- Cards -> matéria real -------------------------------------------
+   Card real: <a class="card noticia" href="/#<slug>"> (modal na home).
+   Vira /materia.html?id=<slug>, que lê o mesmo slug de
+   assets/piracidade-dados.js. Cards de cidade (href="limeira.html")
+   e âncoras de seção (#manchetes, #inicio...) não são tocados. */
+var SLUG=/^[a-z0-9]+(?:-[a-z0-9]+){3,}$/;
+function slugDeHref(href){
+ var m=String(href||'').match(/(?:^|\/)#([a-z0-9][a-z0-9-]*)$/i);
+ return(m&&SLUG.test(m[1]))?m[1]:null;}
+function ligarCards(){
+ document.querySelectorAll('a.card.noticia[href],a[href^="/#"],a[href^="#"]').forEach(function(a){
+  if(a.dataset.loja3Materia)return;
+  var slug=slugDeHref(a.getAttribute('href'));
+  if(!slug)return;
+  a.setAttribute('href','/materia.html?id='+encodeURIComponent(slug));
+  a.dataset.loja3Materia='1';});}
+/* O modal antigo intercepta o clique nos cards; na captura, a navegação
+   para a matéria real vence (respeitando ctrl/cmd/shift e botão do meio). */
+document.addEventListener('click',function(ev){
+ if(ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+ var a=ev.target.closest&&ev.target.closest('a[data-loja3-materia]');
+ if(!a)return;
+ ev.preventDefault();ev.stopPropagation();
+ window.location.assign(a.href);},true);
+/* ---- Contadores: fonte única assets/piracidade-dados.js -------------- */
+var CIDADES=['aguas-de-sao-pedro','analandia','araras','capivari','charqueada',
+ 'conchal','cordeiropolis','corumbatai','elias-fausto','engenheiro-coelho',
+ 'ipeuna','iracemapolis','leme','limeira','mombuca','piracicaba',
+ 'pirassununga','rafard','rio-claro','rio-das-pedras','saltinho',
+ 'santa-cruz-da-conceicao','santa-gertrudes','santa-maria-da-serra','sao-pedro'];
+var EDITORIAS={agricultura:['agricultura'],cultura:['cultura'],
+ economia:['economia'],educacao:['educacao'],emprego:['emprego'],
+ esporte:['esporte'],eventos:['eventos'],policia:['policia','seguranca-publica'],
+ saude:['saude'],transito:['transito'],videos:['videos','video']};
+var pagina=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+function slugify(s){return String(s==null?'':(Array.isArray(s)?s.join(' '):s))
+ .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function campoContem(valor,chave){
+ var v='-'+slugify(valor)+'-';return v.indexOf('-'+chave+'-')>-1;}
+function contar(campo,chaves){
+ var acervo=window.PIRACIDADE_ACERVO||[],n=0;
+ acervo.forEach(function(x){
+  for(var i=0;i<chaves.length;i++)if(campoContem(x[campo],chaves[i])){n++;break;}});
+ return n;}
+var RE_CONTA=/(\d[\d.]*)\s*notícia(?:\(s\)|s)?\b/i;
+function candidatos(){
+ var lista=[];
+ document.querySelectorAll('.muted,.meta,.conta,#conta,[class*="conta"],p,.num-card b').forEach(function(e){
+  if(e.dataset.loja3Conta||(e.children.length&&e.tagName!=='P'))return;
+  var t=e.textContent||'';
+  if(RE_CONTA.test(t)||/Mostrando\s+\d+\s+de\s+\d+/i.test(t)||
+     (e.tagName==='B'&&/^\s*\d[\d.]*\s*$/.test(t)&&e.parentElement&&
+      /notícia/i.test(e.parentElement.textContent)))lista.push(e);});
+ return lista;}
+function aplicarContadores(){
+ var acervo=window.PIRACIDADE_ACERVO;
+ if(!acervo||!acervo.length)return;
+ var total=window.PIRACIDADE_TOTAL||acervo.length;
+ candidatos().forEach(function(e){
+  var t=e.textContent,n=null,m;
+  var cardCidade=e.closest&&e.closest('a.card[href$=".html"]');
+  if(cardCidade){
+   var slugCidade=(cardCidade.getAttribute('href')||'').split('/').pop().replace(/\.html$/,'');
+   if(CIDADES.indexOf(slugCidade)>-1)n=contar('cidades',[slugCidade]);
+  }else if(/desta cidade/i.test(t)&&CIDADES.indexOf(pagina)>-1){
+   n=contar('cidades',[pagina]);
+  }else if(EDITORIAS[pagina]&&/publicadas/i.test(t)){
+   n=contar('cat',EDITORIAS[pagina]);
+  }else if((m=t.match(/Mostrando\s+(\d+)\s+de\s+(\d+)/i))){
+   e.textContent=t.replace(/de\s+\d+/i,'de '+total);
+   e.dataset.loja3Conta='1';return;
+  }else if(RE_CONTA.test(t)||e.tagName==='B'){
+   n=total;
+  }
+  /* Recorte zerado = formato de campo não reconhecido: não inventa 0,
+     mantém o texto original para conferência. */
+  if(n===null||n===0)return;
+  if(e.children.length){
+   var walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),node;
+   while((node=walker.nextNode())){
+    if(/\d[\d.]*\s*notícia/i.test(node.nodeValue)){
+     node.nodeValue=node.nodeValue.replace(/\d[\d.]*/,String(n));break;}}
+  }else e.textContent=t.replace(/\d[\d.]*/,String(n));
+  e.dataset.loja3Conta='1';});}
+var dadosPedidos=false;
+function garantirDados(){
+ if(window.PIRACIDADE_ACERVO&&window.PIRACIDADE_ACERVO.length){aplicarContadores();return;}
+ if(dadosPedidos||!candidatos().length)return;
+ dadosPedidos=true;
+ var s=document.createElement('script');
+ s.src='/assets/piracidade-dados.js';s.defer=true;
+ s.onload=aplicarContadores;
+ document.head.appendChild(s);}
 /* Busca honesta: filtra TODOS os cards de notícia da página */
 var q=document.querySelector('#q,input[type="search"]');
-if(q){var conta=document.querySelector('#conta,.conta');
+if(q&&!/arquivo\.html$/.test(location.pathname)){var conta=document.querySelector('#conta,.conta');
  q.addEventListener('input',function(){var termo=q.value.trim().toLowerCase();var cards=[].slice.call(document.querySelectorAll('.card.noticia'));
   var n=0;cards.forEach(function(c){var ok=!termo||c.textContent.toLowerCase().indexOf(termo)>-1;c.style.display=ok?'':'none';if(ok)n++;});
   var vazio=document.getElementById('pira-loja3-vazio');
@@ -55,4 +150,11 @@ if(!document.querySelector('footer')&&!/404/.test(location.pathname)){
  var f=document.createElement('footer');f.className='pira-loja3-footer';
  f.innerHTML='<div class="wrap"><a href="/"><img src="/assets/piracidade-logo.svg" alt="PiraCidade"></a><nav><a href="/noticias.html">Notícias</a><a href="/cidades.html">Cidades</a><a href="/esporte.html">Esporte</a><a href="/sobre.html">Sobre</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></nav><span>© 2026 PiraCidade — Piracicaba e região.</span></div>';
  document.body.appendChild(f);}
+ligarCards();garantirDados();
+/* Cards/contadores renderizados depois (home dinâmica) também ligam. */
+var pendente=null;
+new MutationObserver(function(){
+ if(pendente)return;
+ pendente=setTimeout(function(){pendente=null;ligarCards();garantirDados();},150);
+}).observe(document.documentElement,{childList:true,subtree:true});
 })();

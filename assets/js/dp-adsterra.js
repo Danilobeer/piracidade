@@ -920,4 +920,4 @@
 })();
 
 /* loja3 v3: carrega a camada corretiva em todas as páginas que já incluem este arquivo */
-(function(){if(window.__piraLoja3||document.querySelector('script[src*="piracidade-loja3"]'))return;var s=document.createElement('script');s.src='/assets/js/piracidade-loja3.js?v=1';s.defer=true;document.head.appendChild(s);})();
+(function(){if(window.__piraLoja3||document.querySelector('script[src*="piracidade-loja3"]'))return;var s=document.createElement('script');s.src='/assets/js/piracidade-loja3.js?v=4';s.defer=true;document.head.appendChild(s);})();

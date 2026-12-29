@@ -1,10 +1,10 @@
-/* PLIM — service worker v3.1 (teste): offline, atualização com aviso na página.
+/* TLIN — service worker v3.1 (teste): offline, atualização com aviso na página.
    Tolerante a ícone ausente: cada arquivo entra no cache sozinho, com catch.
    A integração GitHub só publica texto, então os PNG podem retornar 404 no
    teste online — isso NUNCA pode derrubar a instalação do service worker
    (era o defeito do cache.addAll: um 404 rejeitava tudo). No pacote local,
    onde os PNG existem, eles são cacheados normalmente. */
-const CACHE = "plim-v3.1";
+const CACHE = "tlin-v3.1";
 /* núcleo em texto (sempre publicado) + PNG opcionais (pacote local) */
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./logo.svg",
   "./icons/logo.svg", "./icons/icon-192.svg", "./icons/icon-512.svg",

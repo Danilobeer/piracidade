@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PLIM — app de teste</title>
-<meta name="description" content="PLIM (teste): app de e-mail multiplataforma — Android, iPhone e PC. Piloto com exemplos; nada sigiloso.">
+<title>TLIN — app de teste</title>
+<meta name="description" content="TLIN (teste): app de e-mail multiplataforma — Android, iPhone e PC. Piloto com exemplos; nada sigiloso.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07031a"><meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PLIM">
+<meta name="apple-mobile-web-app-title" content="TLIN">
 <style>
 :root{--bg:#eef3fb;--panel:#fff;--panel2:#f4f7fd;--ink:#12233f;--mut:#5b6b84;--line:#dbe4f2;--navy:#0a2a6b;--navy2:#071a3a;--gold:#f5b301;--teal:#0aa6a6;--red:#d64545;--green:#1f9d63;--chip:#e8effc;--shadow:0 10px 30px #0a2a6b22}
 body.dark{--bg:#081426;--panel:#0e2142;--panel2:#0a1a36;--ink:#eaf2ff;--mut:#9db1cf;--line:#ffffff22;--chip:#16305e;--shadow:0 10px 30px #0008}
@@ -109,33 +109,33 @@ body.dark .pilot{background:#3a2f05;color:#ffe69c}
  .backbtn{display:inline-block}.search{max-width:none}.logo small{display:none}.readin{padding:18px}
 }
 
-/* PLIM — identidade futurista: vidro/neon coral→magenta→violeta */
-:root{--bg:#f4f1ff;--panel:#ffffff;--panel2:#f8f5ff;--ink:#1d0f38;--mut:#51436f;--line:#e7def8;--navy:#7c3aed;--navy2:#160a2e;--gold:#ff4d6d;--teal:#e91e63;--chip:#f3e9ff;--shadow:0 12px 34px #7c3aed2e;--plim:linear-gradient(120deg,#ff9a5c,#ff4d3d 34%,#e91e63 68%,#7c3aed)}
+/* TLIN — identidade futurista: vidro/neon coral→magenta→violeta */
+:root{--bg:#f4f1ff;--panel:#ffffff;--panel2:#f8f5ff;--ink:#1d0f38;--mut:#51436f;--line:#e7def8;--navy:#7c3aed;--navy2:#160a2e;--gold:#ff4d6d;--teal:#e91e63;--chip:#f3e9ff;--shadow:0 12px 34px #7c3aed2e;--tlin:linear-gradient(120deg,#ff9a5c,#ff4d3d 34%,#e91e63 68%,#7c3aed)}
 body.dark{--bg:#07031a;--panel:#150b31;--panel2:#0d0622;--ink:#f5f1ff;--mut:#cdbcf2;--line:#ffffff24;--chip:#2b1760;--shadow:0 12px 34px #000a}
 body{background:radial-gradient(900px 420px at 85% -10%,#e91e6333,transparent 60%),radial-gradient(800px 400px at -10% 0,#7c3aed33,transparent 60%),var(--bg)}
 .top{height:64px;background:radial-gradient(560px 160px at 18% 0,#ff4d3d55,transparent 65%),radial-gradient(620px 180px at 82% 0,#7c3aed66,transparent 65%),linear-gradient(90deg,#07031a,#160a2e 55%,#2a0a3e);border-bottom:1px solid #ff4d6d66;box-shadow:0 8px 30px #e91e6340}
 .logo .mark{width:46px;height:46px;filter:drop-shadow(0 0 12px #ff4d6d99)}.logo .marksvg{width:46px;height:46px}
 .wordmark{font-size:23px;font-weight:900;letter-spacing:.01em;line-height:1}.wordmark .idot{color:#ff5a3c;text-shadow:0 0 10px #ff4d6d}.wordmark small{color:#b9c6ff;opacity:1;font-size:10.5px;margin-top:3px;letter-spacing:.02em}
 .search{background:#ffffff14;border-color:#ffffff2e;backdrop-filter:blur(8px)}.search:focus-within{border-color:#ff4d6d;box-shadow:0 0 0 3px #ff4d6d33}
-.installbtn,.compose{background:var(--plim);color:#fff;box-shadow:0 8px 24px #e91e6366}
-.avatar{background:var(--plim);box-shadow:0 0 14px #e91e6388}
+.installbtn,.compose{background:var(--tlin);color:#fff;box-shadow:0 8px 24px #e91e6366}
+.avatar{background:var(--tlin);box-shadow:0 0 14px #e91e6388}
 .pilot{background:linear-gradient(90deg,#fff1f2,#f5f0ff);color:#5b2140;border-bottom:1px solid #f3c6ff}
 body.dark .pilot{background:linear-gradient(90deg,#2a0a2e,#1c0b3d);color:#ffd7e6}
 .layout{height:calc(100vh - 100px)}
-.folder.on,.chip.on,.btn.primary{background:var(--plim);color:#fff;border-color:transparent;box-shadow:0 6px 18px #e91e634d}
-.folder .n{background:var(--plim);color:#fff}.folder.on .n{background:#fff;color:#c2185b}
+.folder.on,.chip.on,.btn.primary{background:var(--tlin);color:#fff;border-color:transparent;box-shadow:0 6px 18px #e91e634d}
+.folder .n{background:var(--tlin);color:#fff}.folder.on .n{background:#fff;color:#c2185b}
 .msg.sel{background:var(--chip);box-shadow:inset 3px 0 0 #ff4d6d}.undot{background:#ff4d6d;box-shadow:0 0 8px #ff4d6d}.star.on{color:#ff4d6d}
-.bar i{background:var(--plim)}.callout{border-left-color:#e91e63}
-.btn.gold{background:var(--plim);color:#fff;border-color:transparent}
+.bar i{background:var(--tlin)}.callout{border-left-color:#e91e63}
+.btn.gold{background:var(--tlin);color:#fff;border-color:transparent}
 .win{border:1px solid #e91e6355}.win header{background:linear-gradient(90deg,#160a2e,#3b0a4e)}
 .toast{background:#1d0f38;border:1px solid #ff4d6d88;box-shadow:0 12px 34px #e91e6355}
-.switch.on{background:var(--plim)}
+.switch.on{background:var(--tlin)}
 .acct{border-color:#e7def8}body.dark .acct{border-color:#ffffff24}
 .tool:hover,.folder:hover,.label:hover{box-shadow:inset 0 0 0 1px #e91e6333}
 @media(max-width:820px){.layout{height:auto}.side.open{inset:64px auto 0 0}.read.open{inset:64px 0 0}}
 @media(max-width:640px){.wordmark{font-size:19px}.wordmark small{display:none}.logo .mark,.logo .marksvg{width:38px;height:38px}.search{flex:1;min-width:44px;padding:7px 10px}.installbtn{padding:8px 10px}.iconbtn{width:34px;height:34px;flex:none}.avatar{width:34px;height:34px;flex:none}}
 
-/* PLIM — acessibilidade, foco, contraste, movimento e desempenho */
+/* TLIN — acessibilidade, foco, contraste, movimento e desempenho */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;left:12px;top:-60px;z-index:200;background:#160a2e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;transition:top .2s}
 .skip:focus{top:12px}
@@ -156,7 +156,7 @@ body.dark .pilot{background:linear-gradient(90deg,#2a0a2e,#1c0b3d);color:#ffd7e6
 <a class="skip" href="#msgs">Pular para a lista de e-mails</a>
 <header class="top">
  <button class="iconbtn" id="menuBtn" onclick="toggleSide()" aria-label="Abrir menu de pastas" aria-expanded="false" aria-controls="side">☰</button>
- <div class="logo"><span class="mark"><svg class="marksvg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PLIM">
+ <div class="logo"><span class="mark"><svg class="marksvg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TLIN">
 <defs>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset=".38" stop-color="#ff4d3d"/><stop offset=".72" stop-color="#e91e63"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
 <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".6" stop-color="#f43f5e"/><stop offset="1" stop-color="#a21caf"/></linearGradient>
@@ -180,7 +180,7 @@ body.dark .pilot{background:linear-gradient(90deg,#2a0a2e,#1c0b3d);color:#ffd7e6
 <g fill="#fff"><path d="M392 96a34 34 0 0 1 34 34c0 22 7 30 13 37H345c6-7 13-15 13-37a34 34 0 0 1 34-34z"/><circle cx="392" cy="182" r="11"/><circle cx="392" cy="92" r="7"/></g>
 </g>
 </svg>
-</span><span class="wordmark">PL<span class="idot">i</span>M<small>chegou, você viu · by DPCorp</small></span></div>
+</span><span class="wordmark">TL<span class="idot">i</span>N<small>chegou, você viu · by DPCorp</small></span></div>
  <div class="search" role="search"><span aria-hidden="true">🔎</span><label class="sr-only" for="q">Buscar e-mails</label><input id="q" type="search" autocomplete="off" placeholder="Buscar e-mail, remetente, assunto…  (ex.: release, prefeitura, anexo)" oninput="queueRender()"></div>
  <button class="installbtn" id="installBtn" onclick="installApp()" title="Instalar como aplicativo">⬇ <span>Instalar app</span></button>
  <button class="iconbtn" title="Atualizar" aria-label="Atualizar caixa de entrada" onclick="toast('Caixa atualizada — piloto local, exemplos marcados')">⟳</button>
@@ -188,7 +188,7 @@ body.dark .pilot{background:linear-gradient(90deg,#2a0a2e,#1c0b3d);color:#ffd7e6
  <button class="iconbtn" title="Configurações e segurança" aria-label="Abrir configurações" aria-haspopup="dialog" onclick="drawer(true)">⚙️</button>
  <div class="avatar" title="Redação PiraCidade" role="img" aria-label="Conta: Redação PiraCidade">P</div>
 </header>
-<div class="updbar" id="updbar" role="alert"><span>✨ Nova versão do PLIM disponível.</span><button onclick="applyUpdate()">Atualizar agora</button><button class="ghost" onclick="document.getElementById('updbar').classList.remove('show')">Depois</button></div>
+<div class="updbar" id="updbar" role="alert"><span>✨ Nova versão do TLIN disponível.</span><button onclick="applyUpdate()">Atualizar agora</button><button class="ghost" onclick="document.getElementById('updbar').classList.remove('show')">Depois</button></div>
 <div class="pilot" role="note">🧪 <b>Teste em subdomínio</b> — app instalável (Android, iPhone e PC). Tela de como você vai ver e gerenciar os e-mails. Mensagens abaixo são <b>exemplos</b>; nada foi contratado, DNS principal intacto, nada sigiloso aqui.</div>
 
 <div class="layout">
@@ -292,13 +292,13 @@ let msgs=[
 ];
 const COLORS=["#0a2a6b","#0aa6a6","#7c5cff","#d64545","#1f9d63","#b7791f"];
 const $=id=>document.getElementById(id);
-/* PLIM — persistência local (chaves plim-*; migra as antigas mail*) */
-const PLIM_LEGACY={"plim-dark":"mailDark","plim-draft":"mailDraft","plim-rules":"mailRules","plim-blocked":"mailBlocked"};
+/* TLIN — persistência local (chaves tlin-*; migra as antigas plim-*) */
+const TLIN_LEGACY={"tlin-dark":"plim-dark","tlin-draft":"plim-draft","tlin-drafts":"plim-drafts","tlin-labels":"plim-labels","tlin-prefs":"plim-prefs","tlin-rules":"plim-rules","tlin-blocked":"plim-blocked"};
 const store={
  get(k,d){try{let v=localStorage.getItem(k);
-   if(v===null&&PLIM_LEGACY[k]){v=localStorage.getItem(PLIM_LEGACY[k]);
-     if(v!==null){localStorage.setItem(k,v);localStorage.removeItem(PLIM_LEGACY[k])}}
-   if(v===null||v==="")return d;try{const p=JSON.parse(v);return k==="plim-dark"?!!p:p}catch(e){return v==="1"?true:d}}catch(e){return d}},
+   if(v===null&&TLIN_LEGACY[k]){v=localStorage.getItem(TLIN_LEGACY[k]);
+     if(v!==null){localStorage.setItem(k,v);localStorage.removeItem(TLIN_LEGACY[k])}}
+   if(v===null||v==="")return d;try{const p=JSON.parse(v);return k==="tlin-dark"?!!p:p}catch(e){return v==="1"?true:d}}catch(e){return d}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
  del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let _qr=null;function queueRender(){clearTimeout(_qr);_qr=setTimeout(render,120)}
@@ -306,10 +306,10 @@ function toggleSide(){const o=document.querySelector(".side").classList.toggle("
  $("menuBtn").setAttribute("aria-expanded",o);$("menuBtn").setAttribute("aria-label",o?"Fechar menu de pastas":"Abrir menu de pastas")}
 function syncSwitches(){document.querySelectorAll(".switch").forEach(b=>b.setAttribute("aria-checked",b.classList.contains("on")))}
 function togglePref(b){b.classList.toggle("on");b.setAttribute("aria-checked",b.classList.contains("on"));
- const p=store.get("plim-prefs",{});p[b.dataset.pref]=b.classList.contains("on");store.set("plim-prefs",p)}
+ const p=store.get("tlin-prefs",{});p[b.dataset.pref]=b.classList.contains("on");store.set("tlin-prefs",p)}
 function toggleCompact(b){const on=document.body.classList.toggle("compact");
  document.querySelectorAll("#swCompact0,#swCompact").forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
- const p=store.get("plim-prefs",{});p.compact=on;store.set("plim-prefs",p);toast(on?"Lista compacta ligada":"Lista compacta desligada")}
+ const p=store.get("tlin-prefs",{});p.compact=on;store.set("tlin-prefs",p);toast(on?"Lista compacta ligada":"Lista compacta desligada")}
 function initials(n){return n.replace(/[^A-Za-zÀ-ú ]/g,"").split(" ").filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"@"}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3400)}
 function counts(){const c={};FOLDERS.forEach(([k])=>c[k]=0);msgs.forEach(m=>{if(m.f==="inbox"&&m.unread)c.inbox++;if(m.star&&m.f!=="trash")c.star++;if(m.f==="drafts")c.drafts++;if(m.f==="spam")c.spam++});return c}
@@ -397,8 +397,8 @@ function drawer(o){const d=$("drawer");d.classList.toggle("open",o);d.setAttribu
 function applyDark(on){document.body.classList.toggle("dark",on);
  $("swDark").classList.toggle("on",on);$("swDark").setAttribute("aria-checked",on);
  const b=$("darkBtn");if(b)b.setAttribute("aria-pressed",on)}
-function toggleDark(){const on=!document.body.classList.contains("dark");applyDark(on);store.set("plim-dark",on)}
-applyDark(store.get("plim-dark",null)??matchMedia("(prefers-color-scheme: dark)").matches)
+function toggleDark(){const on=!document.body.classList.contains("dark");applyDark(on);store.set("tlin-dark",on)}
+applyDark(store.get("tlin-dark",null)??matchMedia("(prefers-color-scheme: dark)").matches)
 $("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeCompose()});
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key==="Escape")document.activeElement.blur();return}
@@ -424,12 +424,12 @@ body.compact .msg{padding:7px 14px}body.compact .msg .prev{display:none}
 .toast button{background:var(--gold);color:#231a00;font-weight:800;border-radius:8px;padding:3px 12px;margin-left:12px}
 .sumbox{background:linear-gradient(135deg,var(--panel2),var(--chip));border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;line-height:1.6}
 </style>
-<div class="modal" id="advModal"><div class="box" id="advBox" role="dialog" aria-modal="true" aria-label="Janela do PLIM"></div></div>
+<div class="modal" id="advModal"><div class="box" id="advBox" role="dialog" aria-modal="true" aria-label="Janela do TLIN"></div></div>
 <script>
 /* ===== Funções avançadas (piloto local) ===== */
 FOLDERS.splice(5,0,["snoozed","⏰","Adiados"],["scheduled","🕐","Agendados"]);
-let selected=new Set(),blocked=new Set(store.get("plim-blocked",[]));
-let rules=store.get("plim-rules",[]);
+let selected=new Set(),blocked=new Set(store.get("tlin-blocked",[]));
+let rules=store.get("tlin-rules",[]);
 const _visible=visible;
 visible=function(){const q=$("q").value.trim().toLowerCase();
  const ops={};const rest=q.replace(/(\w+):("[^"]+"|\S+)/g,(m,k,v)=>{ops[k]=v.replace(/"/g,"");return ""}).trim();
@@ -460,8 +460,8 @@ function wake(id){const m=msgs.find(x=>x.id===id);m.f="inbox";m.snooze="";m.unre
 function toggleImp(id){const m=id?msgs.find(x=>x.id===id):cur();if(m){m.imp=m.imp?0:1;render();toast(m.imp?"❗ Marcado como importante":"Importância removida")}}
 function followUp(){const m=cur();if(!m)return;m.follow=m.follow?"":"em 2 dias";render();
  toast(m.follow?"🔔 Lembrete: se não responderem, aviso em 2 dias":"Lembrete removido")}
-function blockSender(){const m=cur();if(!m)return;blocked.add(m.email);store.set("plim-blocked",[...blocked]);
- const old=m.f;m.f="spam";render();toastUndo("🚫 "+m.email+" bloqueado — próximos vão ao spam",()=>{blocked.delete(m.email);store.set("plim-blocked",[...blocked]);m.f=old})}
+function blockSender(){const m=cur();if(!m)return;blocked.add(m.email);store.set("tlin-blocked",[...blocked]);
+ const old=m.f;m.f="spam";render();toastUndo("🚫 "+m.email+" bloqueado — próximos vão ao spam",()=>{blocked.delete(m.email);store.set("tlin-blocked",[...blocked]);m.f=old})}
 function applyLabel(){const m=cur();if(!m)return;const names=LABELS.map(l=>l[0]).join(", ");
  const v=prompt("Etiqueta ("+names+") — ou digite uma nova:",m.label||"");if(v===null)return;
  const name=v.trim();if(!name)return;
@@ -556,19 +556,19 @@ $("cTpl").onchange=e=>{const t=TEMPLATES[e.target.value];if(t&&e.target.value){
  $("cBody").value=t+sig;autosave()}};
 let _as=null;
 function autosave(){clearTimeout(_as);_as=setTimeout(()=>{
- store.set("plim-draft",{to:$("cTo").value,cc:$("cCc").value,from:$("cFrom").value,subj:$("cSubj").value,body:$("cBody").value,at:Date.now()});
+ store.set("tlin-draft",{to:$("cTo").value,cc:$("cCc").value,from:$("cFrom").value,subj:$("cSubj").value,body:$("cBody").value,at:Date.now()});
  $("cCount").textContent=$("cBody").value.trim()?$("cBody").value.trim().split(/\s+/).length+" palavras · salvo ✓":""},300)}
 ["cTo","cCc","cSubj","cBody"].forEach(id=>$(id).addEventListener("input",autosave));$("cFrom").addEventListener("change",autosave);
 const _send=sendMail;
 sendMail=function(){const when=$("cWhen").value;
- if(!when){_send();store.del("plim-draft");return}
+ if(!when){_send();store.del("tlin-draft");return}
  const to=$("cTo").value.trim();if(!to)return toast("Informe o destinatário para agendar");
  msgs.unshift({id:Date.now(),f:"scheduled",from:"Para: "+to,email:$("cFrom").value,
   subj:$("cSubj").value||"(sem assunto)",prev:$("cBody").value.slice(0,90),time:when,when:when,
   unread:0,star:0,label:"",att:[],body:[$("cBody").value.replace(/\n/g,"<br>")]});
- closeCompose();folder="scheduled";chip="todos";store.del("plim-draft");render();
+ closeCompose();folder="scheduled";chip="todos";store.del("tlin-draft");render();
  toast("🕐 Agendado para "+when+" — dá para cancelar em Agendados")};
-{const d=store.get("plim-draft",null);
+{const d=store.get("tlin-draft",null);
  if(d&&(d.to||d.subj||d.body)){$("cTo").value=d.to||"";$("cCc").value=d.cc||"";
   if(d.from)$("cFrom").value=d.from;$("cSubj").value=d.subj||"";$("cBody").value=d.body||"";
   $("draftNote").textContent="Rascunho recuperado ✓"}}
@@ -585,7 +585,7 @@ $("drawer").insertAdjacentHTML("beforeend",
  "<div class='row2'><span>Notificações do navegador<br><small>Aviso de e-mail novo/urgente</small></span><button class='tool' onclick='askNotify()'>Ativar</button></div>"+
  "<div class='row2'><span>Desfazer envio (10s)<br><small>Segura antes de sair de verdade</small></span><button class='switch on' role='switch' aria-checked='true' aria-label='Desfazer envio em 10 segundos' data-pref='desfazerEnvio' onclick='togglePref(this)'><i></i></button></div>"+
  "<div class='row2'><span>Confirmação de leitura<br><small>Só quando você marcar no envio</small></span><span>●</span></div>"+
- "<p style='font-size:13px;line-height:1.7'>Rascunhos, etiquetas, regras e preferências ficam salvos <b>neste aparelho</b> (localStorage <span class='kbd'>plim-*</span>) — nada sigiloso, exemplos marcados.</p>");
+ "<p style='font-size:13px;line-height:1.7'>Rascunhos, etiquetas, regras e preferências ficam salvos <b>neste aparelho</b> (localStorage <span class='kbd'>tlin-*</span>) — nada sigiloso, exemplos marcados.</p>");
 function renderRules(){$("rList").innerHTML=rules.length?rules.map((r,i)=>
  "<div class='row2'><span>“"+r.find+"” → "+r.act+"</span><button class='tool' onclick='delRule("+i+")'>Excluir</button></div>").join("")
  :"<small>Nenhuma regra ainda.</small>"}
@@ -593,25 +593,25 @@ function applyRule(r){let n=0;msgs.forEach(m=>{if((m.from+m.email+m.subj).toLowe
  if(r.act.startsWith("label:"))m.label=r.act.slice(6);if(r.act==="archive"&&m.f==="inbox")m.f="archive";
  if(r.act==="star")m.star=1;if(r.act==="spam")m.f="spam";n++}});return n}
 function addRule(){const f=$("rFind").value.trim();if(!f)return toast("Digite o que procurar");
- const r={find:f,act:$("rDo").value};rules.push(r);store.set("plim-rules",rules);
+ const r={find:f,act:$("rDo").value};rules.push(r);store.set("tlin-rules",rules);
  const n=applyRule(r);renderRules();render();toast("⚙ Regra criada e aplicada a "+n+" e-mail(s)")}
-function delRule(i){rules.splice(i,1);store.set("plim-rules",rules);renderRules()}
+function delRule(i){rules.splice(i,1);store.set("tlin-rules",rules);renderRules()}
 function askNotify(){if(!("Notification" in window))return toast("Navegador sem notificações");
  Notification.requestPermission().then(p=>toast(p==="granted"?"🔔 Notificações ativadas":"Notificações não autorizadas"))}
 renderRules();
-/* PLIM — persistência: rascunhos salvos, etiquetas (custom + aplicadas), regras */
+/* TLIN — persistência: rascunhos salvos, etiquetas (custom + aplicadas), regras */
 function persistLocal(){
- store.set("plim-drafts",msgs.filter(m=>m.f==="drafts"&&m.id>1000));
- store.set("plim-labels",{custom:LABELS.slice(5),
+ store.set("tlin-drafts",msgs.filter(m=>m.f==="drafts"&&m.id>1000));
+ store.set("tlin-labels",{custom:LABELS.slice(5),
   applied:Object.fromEntries(msgs.filter(m=>m.label).map(m=>[m.id,m.label]))})}
-{const saved=store.get("plim-drafts",[]);
+{const saved=store.get("tlin-drafts",[]);
  saved.forEach(d=>{if(d&&d.id&&!msgs.some(m=>m.id===d.id))msgs.unshift(d)});
- const lab=store.get("plim-labels",{custom:[],applied:{}});
+ const lab=store.get("tlin-labels",{custom:[],applied:{}});
  (lab.custom||[]).forEach(l=>{if(!LABELS.some(x=>x[0]===l[0]))LABELS.push(l)});
  Object.entries(lab.applied||{}).forEach(([id,name])=>{
   const m=msgs.find(x=>String(x.id)===id);if(m)m.label=name});
  rules.forEach(r=>applyRule(r));
- const prefs=store.get("plim-prefs",{});
+ const prefs=store.get("tlin-prefs",{});
  document.querySelectorAll("[data-pref]").forEach(b=>{
   if(b.dataset.pref in prefs)b.classList.toggle("on",!!prefs[b.dataset.pref])});
  if(prefs.compact){document.body.classList.add("compact");
@@ -626,20 +626,20 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.isC
  if(k==="j"&&v[i+1])openMsg(v[i+1].id);if(k==="k"&&v[i-1])openMsg(v[i-1].id);
  if(k==="s"&&sel)toggleStar(sel);if(k==="u")act("unread");if(k==="#")act("trash")});
 render();
-function plimHash(){const h=location.hash;
+function tlinHash(){const h=location.hash;
  if(h==="#escrever")openCompose();
  else if(h==="#entrada"){folder="inbox";chip="todos";render()}
  else if(h==="#rascunhos"){folder="drafts";chip="todos";render()}
  else if(h==="#noturno")applyDark(true)}
-window.addEventListener("hashchange",plimHash);plimHash();
+window.addEventListener("hashchange",tlinHash);tlinHash();
 </script>
 
 <script>
-/* PLIM — app multiplataforma (PWA) */
+/* TLIN — app multiplataforma (PWA) */
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
  const b=document.getElementById("installBtn");if(b)b.style.display="flex"});
-window.addEventListener("appinstalled",()=>{deferredInstall=null;toast("✅ PLIM instalado neste aparelho")});
+window.addEventListener("appinstalled",()=>{deferredInstall=null;toast("✅ TLIN instalado neste aparelho")});
 function installApp(){
  if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(()=>deferredInstall=null);return}
  const ua=navigator.userAgent||"";

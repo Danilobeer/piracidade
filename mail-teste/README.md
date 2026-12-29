@@ -1,4 +1,4 @@
-# PLIM — app multiplataforma (teste em subdomínio)
+# TLIN — app multiplataforma (teste em subdomínio)
 
 **Endereço de teste planejado:** https://teste.piracidade.com.br
 (servidor pequeno grátis: GitHub Pages; DNS do subdomínio na Umbler)
@@ -28,7 +28,7 @@ e-mail**; o logo oficial do portal (sapucaia + Ponte Pênsil) não muda.
 - DNS principal e MX do ImprovMX **não** são mexidos pelo subdomínio de teste:
   só entra um CNAME novo `teste` → `danilobeer.github.io`.
 
-## PLIM v3 publicado no teste (28/12/2026)
+## TLIN v3 publicado no teste (28/12/2026)
 Melhorias nos arquivos locais (`app/` e `hospedagem-teste/`, idênticos) e
 publicadas em https://piracidade.com.br/mail-teste/ (só arquivos de texto
 em Danilobeer/piracidade, pasta `mail-teste/`). A integração GitHub só
@@ -45,12 +45,12 @@ opcional: Danilo subir os PNG pela web do GitHub (icons/*.png e
 screenshots/*.png do pacote) para o ícone/screenshot ricos também online.
 Portal "Em breve" sem download, DNS/MX intactos, exemplos marcados, nada
 sigiloso.
-- **Persistência neste aparelho** (localStorage `plim-*`, migra chaves antigas
-  `mail*`): rascunho em edição (`plim-draft`, autosave com debounce),
-  rascunhos salvos (`plim-drafts`), etiquetas novas + aplicadas
-  (`plim-labels`), regras automáticas reaplicadas ao abrir (`plim-rules`),
-  bloqueados (`plim-blocked`), modo noturno (`plim-dark`) e preferências
-  (`plim-prefs`: compacta, 2FA, automações).
+- **Persistência neste aparelho** (localStorage `tlin-*`, migra chaves antigas
+  `mail*`): rascunho em edição (`tlin-draft`, autosave com debounce),
+  rascunhos salvos (`tlin-drafts`), etiquetas novas + aplicadas
+  (`tlin-labels`), regras automáticas reaplicadas ao abrir (`tlin-rules`),
+  bloqueados (`tlin-blocked`), modo noturno (`tlin-dark`) e preferências
+  (`tlin-prefs`: compacta, 2FA, automações).
 - **Atalhos** (documentados em Configurações › Atalhos de teclado):
   `C` escrever · `R` responder · `J`/`K` navegar · `Enter` abrir focado ·
   `S` estrela · `U` não lido · `E` arquivar · `L` etiquetar · `#` lixeira ·
@@ -61,9 +61,9 @@ sigiloso.
   e `forced-colors` respeitados, alvos de toque ≥ 36px.
 - **Desempenho**: ícone Apple saiu do HTML embutido (~51 KB) para arquivo
   cacheável; busca com debounce; `content-visibility` na lista.
-- **PWA v3.1**: service worker `plim-v3.1` tolerante a ícone ausente
+- **PWA v3.1**: service worker `tlin-v3.1` tolerante a ícone ausente
   (cache individual com catch; página rede-primeiro, ícones
   cache-primeiro), nova versão espera e a página mostra faixa
-  "Nova versão do PLIM disponível — Atualizar agora"; manifest com `id`,
+  "Nova versão do TLIN disponível — Atualizar agora"; manifest com `id`,
   screenshots, atalho Rascunhos e `launch_handler`; atalhos `#escrever`,
   `#entrada` e `#rascunhos` funcionam de verdade.

@@ -1,10 +1,10 @@
 {
-  "name": "PLIM",
-  "short_name": "PLIM",
+  "name": "TLIN",
+  "short_name": "TLIN",
   "id": "./",
   "lang": "pt-BR",
   "dir": "ltr",
-  "description": "PLIM — chegou, você viu · by DPCorp. App de e-mail (teste): Android, iPhone e PC. Exemplos marcados; nada sigiloso.",
+  "description": "TLIN — chegou, você viu · by DPCorp. App de e-mail (teste): Android, iPhone e PC. Exemplos marcados; nada sigiloso.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -78,14 +78,14 @@
       "sizes": "1440x900",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "PLIM no computador (exemplos marcados)"
+      "label": "TLIN no computador (exemplos marcados)"
     },
     {
       "src": "screenshots/celular.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "PLIM no celular (exemplos marcados)"
+      "label": "TLIN no celular (exemplos marcados)"
     }
   ],
   "shortcuts": [

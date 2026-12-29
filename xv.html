@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-pira="xv">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net; frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XV de Piracicaba — aba exclusiva PiraCidade</title>
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="PiraCidade"><meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://piracidade.com.br/xv.html"><meta property="og:title" content="XV de Piracicaba — PiraCidade">
 <meta property="og:description" content="Página exclusiva do XV de Piracicaba no PiraCidade: notícias, próximos jogos e a história do clube, que manda seus jogos no Barão da Serra Negra.">
-<meta property="og:image" content="https://piracidade.com.br/assets/piracidade-logo.svg">
+<meta property="og:image" content="https://piracidade.com.br/assets/piracidade-capa.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/svg+xml"><meta property="og:image:alt" content="PiraCidade — A cidade em destaque">
 <style>
 :root{--navy:#041e42;--navy2:#072c5e;--blue:#0b6fa3;--cyan:#19a7e0;--ink:#10233c;--mut:#5a6b7a;--line:#dbe5ee;--bg:#f4f7fa;--gold:#f5b921;--green:#2e9e5b}
 *{box-sizing:border-box}html{scroll-padding-top:150px}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -261,7 +261,7 @@ main{display:flex;flex-direction:column}
 @media(max-width:680px){.hero-pag h1{font-size:40px}.hero-pag .escudo{width:84px;height:84px}}
 </style>
 <link rel="stylesheet" href="assets/piracidade-final.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=3"><meta name="twitter:card" content="summary_large_image"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
@@ -277,7 +277,7 @@ main{display:flex;flex-direction:column}
 <header class="mast"><div class="wrap">
 <div class="mast-row">
 <button class="hamb" id="hamb" aria-label="Abrir menu" aria-controls="gaveta" aria-expanded="false">☰</button>
-<a href="index.html" aria-label="PiraCidade — início"><img loading="lazy" decoding="async" class="logo" src="assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a>
+<a href="index.html" aria-label="PiraCidade — início"><img loading="eager" fetchpriority="high" decoding="async" class="logo" src="assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque" width="640" height="473"></a>
 <nav class="main" aria-label="Editorias">
 <a href="noticias.html">Notícias</a>
 <a href="cidades.html">Cidades</a>
@@ -322,7 +322,7 @@ main{display:flex;flex-direction:column}
 <p>A estreia será fora de casa, no Estádio José Liberatti, em Osasco. Antes, o XV faz jogos-treino de pré-temporada — veja a agenda na seção de jogos.</p><p class="meta">16/01/2027 · Paulistão A2 · Piracicaba</p></div></a>
 </article>
 
-<div class="ad ad-970"><small>Publicidade</small><a class="slot" href="contato.html#anuncie"><b>Anuncie no PiraCidade</b><span>Sua marca para Piracicaba e 24 cidades da região — fale com a gente ›</span></a></div>
+<div class="ad ad-970" data-slot="house-1" role="complementary" aria-label="Publicidade"><small>Publicidade</small><a class="slot" href="contato.html#anuncie"><b>Anuncie no PiraCidade</b><span>Sua marca para Piracicaba e 24 cidades da região — fale com a gente ›</span></a></div>
 
 <section class="bloco" id="noticias" aria-labelledby="h-noticias">
 <h2 class="sec-h" id="h-noticias">Notícias do XV de Piracicaba <a href="esporte.html">Esporte ›</a></h2>
@@ -336,7 +336,7 @@ main{display:flex;flex-direction:column}
 <ul class="jogos"><li><span class="data">30/12/2026 · quarta, 10h</span><span class="confronto">XV × Rio Claro</span><span class="detalhe">Jogo-treino · Barão da Serra Negra (a princípio)</span></li><li><span class="data">05/01/2027 · terça, 11h</span><span class="confronto">XV × XV de Jaú</span><span class="detalhe">Jogo-treino · Piracicaba</span></li><li><span class="data">09/01/2027 · sábado, 10h</span><span class="confronto">XV × Paulista</span><span class="detalhe">Jogo-treino · Piracicaba</span></li><li><span class="data">16/01/2027 · sábado, 15h</span><span class="confronto">Osasco Sporting × XV</span><span class="detalhe">Paulistão A2 · estreia · José Liberatti, Osasco</span></li><li><span class="data">23/01/2027 · sábado, 17h</span><span class="confronto">XV × Santo André</span><span class="detalhe">Paulistão A2 · Barão da Serra Negra, Piracicaba</span></li></ul>
 </section>
 
-<div class="ad ad-728"><small>Publicidade</small><a class="slot" href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener"><b>Siga o PiraCidade no Instagram</b><span>@piracidadeoficial — notícias da cidade todos os dias ›</span></a></div>
+<div class="ad ad-728" data-slot="house-2" role="complementary" aria-label="Publicidade"><small>Publicidade</small><a class="slot" href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener"><b>Siga o PiraCidade no Instagram</b><span>@piracidadeoficial — notícias da cidade todos os dias ›</span></a></div>
 
 <section class="bloco" id="historia" aria-labelledby="h-historia">
 <h2 class="sec-h" id="h-historia">História</h2>
@@ -359,7 +359,7 @@ main{display:flex;flex-direction:column}
 <div class="outros"><a href="xv.html" class="atual" aria-current="page">XV de Piracicaba<small>Piracicaba · Paulistão A2 2027</small></a><a href="inter-de-limeira.html">Inter de Limeira<small>Limeira · Paulistão A2</small></a><a href="capivariano.html">Capivariano<small>Capivari · Paulistão A1</small></a><a href="uniao-sao-joao.html">União São João<small>Araras · Paulistão A3</small></a><a href="velo-clube.html">Velo Clube<small>Rio Claro · Paulistão A2</small></a></div>
 </section>
 </main>
-<footer class="pira-footer-ex13"><div class="pf-grid wrap"><div><a href="/"><img loading="lazy" decoding="async" class="pf-logo" src="/assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a><p>O portal que valoriza Piracicaba e mantém você bem informado todos os dias.</p><p class="pf-redes"><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener" aria-label="Threads">@</a></p></div><div><h3>Navegação</h3><ul><li><a href="/">Início</a></li><li><a href="/noticias.html">Notícias</a></li><li><a href="/piracicaba.html">Cidade</a></li><li><a href="/esporte.html">Esporte</a></li><li><a href="/cultura.html">Cultura</a></li></ul></div><div><h3>Editorias</h3><ul><li><a href="/noticias.html">Geral</a></li><li><a href="/economia.html">Economia</a></li><li><a href="/educacao.html">Educação</a></li><li><a href="/saude.html">Saúde</a></li><li><a href="/videos.html">Vídeos</a></li></ul></div><div><h3>Institucional</h3><ul><li><a href="/sobre.html">Quem somos</a></li><li><a href="/contato.html#anuncie">Anuncie</a></li><li><a href="/contato.html">Trabalhe conosco</a></li><li><a href="/privacidade.html">Política de privacidade</a></li><li><a href="/contato.html">Fale conosco</a></li></ul></div><div><h3>Receba as notícias</h3><p>Cadastre seu e-mail e fique por dentro de tudo.</p><form id="news-form"><input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button type="submit">Assinar</button></form><p class="res" id="news-res" aria-live="polite"></p></div></div><div class="pf-base">© <span id="ano"></span> PiraCidade — A cidade em destaque. Todos os direitos reservados. &nbsp;|&nbsp; 📍 Piracicaba — SP</div></footer>
+<footer class="pira-footer-ex13"><div class="pf-grid wrap"><div><a href="/"><img loading="eager" fetchpriority="high" decoding="async" class="pf-logo" src="/assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque" width="640" height="473"></a><p>O portal que valoriza Piracicaba e mantém você bem informado todos os dias.</p><p class="pf-redes"><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener" aria-label="Threads">@</a></p></div><div><h3>Navegação</h3><ul><li><a href="/">Início</a></li><li><a href="/noticias.html">Notícias</a></li><li><a href="/piracicaba.html">Cidade</a></li><li><a href="/esporte.html">Esporte</a></li><li><a href="/cultura.html">Cultura</a></li></ul></div><div><h3>Editorias</h3><ul><li><a href="/noticias.html">Geral</a></li><li><a href="/economia.html">Economia</a></li><li><a href="/educacao.html">Educação</a></li><li><a href="/saude.html">Saúde</a></li><li><a href="/videos.html">Vídeos</a></li></ul></div><div><h3>Institucional</h3><ul><li><a href="/sobre.html">Quem somos</a></li><li><a href="/contato.html#anuncie">Anuncie</a></li><li><a href="/contato.html">Trabalhe conosco</a></li><li><a href="/privacidade.html">Política de privacidade</a></li><li><a href="/contato.html">Fale conosco</a></li></ul></div><div><h3>Receba as notícias</h3><p>Cadastre seu e-mail e fique por dentro de tudo.</p><form id="news-form"><input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button type="submit">Assinar</button></form><p class="res" id="news-res" aria-live="polite"></p></div></div><div class="pf-base">© <span id="ano"></span> PiraCidade — A cidade em destaque. Todos os direitos reservados. &nbsp;|&nbsp; 📍 Piracicaba — SP</div></footer>
 
 <nav class="bottombar" aria-label="Navegação rápida">
 <a href="index.html"><b>⌂</b>Início</a>

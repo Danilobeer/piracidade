@@ -44,3 +44,9 @@ nav.main{flex-wrap:wrap}nav.main a{white-space:normal!important}
 .trio,.grid-not,.cidades-grid>*{min-width:0}
 @media(max-width:900px){.mast-row{min-height:104px!important}.mast .logo img,.mast img.logo{height:86px!important}}
 @media(max-width:680px){.grid-prazos{grid-template-columns:1fr!important}}
+
+/* correcoes-2026-12-29: H1 unico (destaque vira H2), label acessivel, busca sempre acessivel */
+.destaque .corpo h2{font-size:clamp(24px,3.4vw,38px);line-height:1.12;margin:8px 0}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.searchbar.open{display:block!important}
+img.logo,img.pf-logo{height:auto}

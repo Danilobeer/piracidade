@@ -48,7 +48,35 @@ nav.main a[aria-current]{border-bottom-color:var(--cyan)}
 
 .ad-970 .slot{max-width:970px;min-height:110px}.ad-728 .slot{max-width:728px;min-height:110px}
 /* ===== Destaque + capivara + mais lidas ===== */
-.hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:26px;margin-top:8px}
+.hero-grid{display:grid;grid-template-columns:3fr 1fr;gap:22px;margin-top:8px}
+.ticker{background:#fff;border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;gap:16px;align-items:center;min-height:46px;overflow:hidden}
+.ticker .rot{background:#d92d20;color:#fff;font-weight:900;font-size:12.5px;letter-spacing:.05em;padding:7px 14px;border-radius:6px;white-space:nowrap}
+.ticker .itens{display:flex;gap:26px;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}
+.ticker .itens a{overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.ticker .vermais{margin-left:auto;color:var(--blue);font-weight:800;white-space:nowrap}
+.rail{display:flex;flex-direction:column;gap:16px}
+.rail-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(4,30,66,.07)}
+.rail-card .foto{aspect-ratio:16/7.5;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--blue))}
+.rail-card .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.rail-card .corpo{padding:11px 14px 13px}.rail-card h3{font-size:15px;line-height:1.3;margin:6px 0 4px}
+.destaque{position:relative}
+.destaque .foto{aspect-ratio:16/9.2!important}
+.destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.93) 42%);color:#fff;padding:70px 30px 26px}
+.destaque h1{color:#fff;max-width:72%}.destaque p{color:#e3eef8;max-width:68%}.destaque .meta{color:#cfe3f5}.destaque .meta b{color:#fff}
+.hero-capivara{position:absolute;right:18px;bottom:0;height:62%;width:auto;z-index:3;pointer-events:none}
+.hero-balao{position:absolute;right:24px;bottom:34%;z-index:4;background:rgba(255,255,255,.96);color:var(--navy);border-radius:14px;padding:14px 16px;max-width:230px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.hero-balao small{color:var(--blue);font-weight:800}.hero-balao b{display:block;font-size:19px;line-height:1.2;margin:2px 0 10px}
+.hero-balao a{background:var(--cyan);color:#fff;font-weight:800;border-radius:8px;padding:10px 14px;display:inline-block}
+.suacidade{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:20px}
+.suacidade .card.big .foto{aspect-ratio:16/10}
+.servdia{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;border-radius:16px;padding:22px}
+.servdia h2{color:#fff;border:0;padding:0}.servdia ul{list-style:none;margin:0;padding:0}
+.servdia li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.18);font-weight:700}
+.servdia li a{color:#fff}.servdia .btn{display:block;text-align:center;background:var(--cyan);color:#fff;font-weight:900;border-radius:9px;padding:13px;margin-top:16px}
+.servdia p{color:#cfe3f5;font-size:13px}
+.btn-assine{background:var(--cyan);color:#fff!important;font-weight:900;border-radius:999px;padding:8px 18px}
+
 .destaque{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(4,30,66,.08)}
 .destaque .foto{position:relative;aspect-ratio:16/8.2;background:linear-gradient(135deg,var(--navy2),var(--blue))}
 .destaque .foto img{width:100%;height:100%;object-fit:cover;display:block}
@@ -100,7 +128,7 @@ section.bloco{margin:34px 0}
 .chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 .chips a b{color:var(--blue);margin-left:6px}
 /* ===== Rodapé único ===== */
-footer{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#d7e9f7;margin-top:44px}
+footer{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#d7e9f7;margin-top:44px;border-radius:36px 36px 0 0}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:28px;padding:40px 0 28px}
 footer .logo{height:84px;width:auto}
 footer h3{color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
@@ -109,6 +137,13 @@ footer ul{list-style:none;margin:0;padding:0}footer li{margin:7px 0}footer a{col
 .news button{background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer;min-height:48px}
 .foot-base{border-top:1px solid rgba(255,255,255,.18);padding:16px 0 90px;font-size:13.5px;text-align:center}
 .bottombar{display:none}
+.pf-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:28px;padding-top:40px;padding-bottom:28px}
+.pf-logo{height:84px;width:auto;display:block}
+.pf-redes{display:flex;gap:14px;font-weight:800}
+.pf-base{border-top:1px solid rgba(255,255,255,.18);padding:16px 20px 90px;font-size:13.5px;text-align:center}
+footer form{display:flex;gap:8px}footer input{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:999px;border:0;min-height:48px}footer button{background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer;min-height:48px}
+@media(max-width:900px){.pf-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.pf-grid{grid-template-columns:1fr}}
 
 main{display:flex;flex-direction:column}
 .top-search{display:flex;align-items:center;gap:8px}
@@ -146,11 +181,8 @@ main{display:flex;flex-direction:column}
  .ad-topo{order:3}
  .side-col{order:4;display:flex;flex-direction:column;gap:0}
  .ad-meio{order:5}
- #sec-regiao{order:6}
+ #sec-suacidade{order:6}
  .ad-ultimo{order:7}
- #sec-trio{order:8}
- #sec-videos{order:9}
- #sec-clubes{order:10}
  .tabs{mask-image:linear-gradient(90deg,#000 88%,transparent)}
  .videos{grid-template-columns:1fr}
  .top-search{display:none}
@@ -169,6 +201,8 @@ main{display:flex;flex-direction:column}
  .bottombar a b{display:block;font-size:19px;line-height:1.15}
  .bottombar a[aria-current]{color:var(--blue)}
 }
+@media(max-width:900px){.suacidade{grid-template-columns:1fr 1fr}.ticker .itens a:nth-child(n+2){display:none}}
+@media(max-width:680px){.rail{display:none}.hero-capivara{height:46%}.hero-balao{display:none}.destaque h1,.destaque p{max-width:100%}.suacidade{grid-template-columns:1fr}.ticker .rot{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -181,7 +215,7 @@ main{display:flex;flex-direction:column}
 <span class="sp"></span>
 <span class="redes"><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads</a></span>
 <form class="top-search" action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"><button type="submit">Buscar</button></form>
-<a href="contato.html">Entrar em contato</a>
+<a class="btn-assine" href="#assinar">Assine</a>
 </div></div>
 
 <header class="mast"><div class="wrap">
@@ -189,16 +223,14 @@ main{display:flex;flex-direction:column}
 <button class="hamb" id="hamb" aria-label="Abrir menu" aria-controls="gaveta" aria-expanded="false">☰</button>
 <a href="index.html" aria-label="PiraCidade — início"><img class="logo" src="assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a>
 <nav class="main" aria-label="Editorias">
-<a href="index.html" aria-current="page">Início</a>
 <a href="noticias.html">Notícias</a>
-<a href="piracicaba.html">Cidade</a>
-<a href="cidades.html">Região</a>
-<a href="cultura.html">Cultura</a>
+<a href="cidades.html">Cidades</a>
 <a href="esporte.html">Esporte</a>
-<a href="economia.html">Economia</a>
-<a href="saude.html">Saúde</a>
+<a href="cultura.html">Cultura</a>
 <a href="videos.html">Vídeos</a>
+<a href="radar-de-prazos.html">Serviço</a>
 <a href="eventos.html">Eventos</a>
+<a href="contato.html">Contato</a>
 </nav>
 <div class="mast-actions">
 <button class="icon-btn" id="btn-busca" aria-label="Buscar notícias" aria-controls="busca" aria-expanded="false">⌕</button>
@@ -214,6 +246,7 @@ main{display:flex;flex-direction:column}
 </nav>
 </header>
 
+<div class="ticker"><div class="wrap"><span class="rot">🔴 AGORA NA REGIÃO</span><div class="itens" id="ticker-itens"></div><a class="vermais" href="arquivo.html">Ver mais ›</a></div></div>
 <div class="searchbar" id="busca"><div class="wrap">
 <form action="arquivo.html" method="get" role="search">
 <input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias" id="busca-input">
@@ -225,17 +258,7 @@ main{display:flex;flex-direction:column}
 
 <div class="hero-grid">
 <article class="destaque" id="destaque"><div class="corpo"><p class="meta">Carregando a manchete…</p></div></article>
-<div class="side-col">
-<aside class="capivara">
-<div class="balao">Olá!<br>Seja bem-vindo<br>ao PiraCidade!</div>
-<p class="kicker">A capivara repórter</p>
-<h2>Traz as notícias da cidade pra você!</h2>
-<p>Acompanhe todos os dias os principais fatos de Piracicaba e da região, com bom humor e informação.</p>
-<a class="btn" href="sobre.html">Conheça a Capivara ›</a>
-<img src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade" loading="lazy">
-</aside>
-<aside class="maislidas"><h2>Em destaque <a href="arquivo.html">Ver todas ›</a></h2><ol id="mais-lidas"></ol></aside>
-</div>
+<div class="rail" id="rail"></div>
 </div>
 
 <section class="bloco" id="sec-ultimas" aria-labelledby="h-ultimas">
@@ -245,51 +268,23 @@ main{display:flex;flex-direction:column}
 
 <div class="ad ad-728 ad-meio"><small>Publicidade</small><a class="slot" href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener"><b>Siga o PiraCidade no Instagram</b><span>@piracidadeoficial — notícias da cidade todos os dias ›</span></a></div>
 
-<section class="bloco" id="sec-regiao" aria-labelledby="h-regiao">
-<h2 class="sec-h" id="h-regiao">Da região <a href="cidades.html">Todas as cidades ›</a></h2>
-<div class="cards" id="regiao"></div>
+<section class="bloco" id="sec-suacidade" aria-labelledby="h-suacidade">
+<h2 class="sec-h" id="h-suacidade">Sua Cidade <a href="piracicaba.html">Ver mais ›</a></h2>
+<div class="suacidade">
+<div id="sc-big"></div><div id="sc-1"></div><div id="sc-2"></div>
+<aside class="servdia"><h2 class="sec-h">Serviço do Dia</h2>
+<ul id="servico"></ul>
+<a class="btn" href="radar-de-prazos.html">Acessar serviços ›</a>
+<p>Prazos, vagas, saúde e utilidade pública de Piracicaba e região, atualizados pela redação.</p></aside>
+</div>
 <button class="mais-btn" id="mais-noticias" type="button">Mais notícias ⌄</button>
 <div class="cards" id="mais-lista" style="margin-top:20px"></div>
 </section>
 
-<section class="bloco trio" id="sec-trio">
-<div class="painel"><h2 class="sec-h">Serviço e prazos</h2><ul id="servico"></ul>
-<p style="margin:14px 0 0"><a href="radar-de-prazos.html"><b>Radar de prazos ›</b></a> · <a href="giro-de-domingo.html"><b>Giro de domingo ›</b></a></p></div>
-<div class="painel enquete"><h2 class="sec-h">Enquete</h2>
-<p style="margin-top:0"><b>O que você quer ver mais no PiraCidade?</b></p>
-<div id="enquete-opcoes"></div>
-<button id="enquete-votar" type="button">Votar</button>
-<p class="res" id="enquete-res" aria-live="polite"></p></div>
-<div class="painel"><h2 class="sec-h">Sua cidade</h2><div class="chips" id="cidades-chips"></div></div>
-</section>
-
-
-<section class="bloco" id="sec-videos" aria-labelledby="h-videos">
-<h2 class="sec-h" id="h-videos">Vídeos <a href="videos.html">Todos os vídeos ›</a></h2>
-<div class="videos">
-<a class="video-card" href="https://youtube.com/shorts/bE1BaXopXzc" target="_blank" rel="noopener"><span class="play">▶</span><h3>São Pedro — Fogos com barulho dão multa de R$ 1.657,75 no Réveillon</h3><span>27/12/2026 · Reel narrado do PiraCidade</span></a>
-<a class="video-card" href="https://youtube.com/shorts/6i2jDwuAjm4" target="_blank" rel="noopener"><span class="play">▶</span><h3>Motocicleta furtada é localizada pela Polícia Militar em Limeira e suspeito é preso</h3><span>26/12/2026 · Reel narrado do PiraCidade</span></a>
-<a class="video-card" href="https://www.youtube.com/shorts/xSxMkC7b4qY" target="_blank" rel="noopener"><span class="play">▶</span><h3>Mulher é presa por tráfico de drogas em Leme durante a Operação Impacto</h3><span>26/12/2026 · Reel narrado do PiraCidade</span></a>
-<a class="video-card" href="https://youtube.com/shorts/PyqwZ3yk1wg" target="_blank" rel="noopener"><span class="play">▶</span><h3>Instituto de Piracicaba pode captar R$ 1,05 milhão para restauro da Usina Santa Bárbara</h3><span>26/12/2026 · Reel narrado do PiraCidade</span></a>
-</div></section>
-<section class="bloco" id="sec-clubes" aria-labelledby="h-clubes">
-<h2 class="sec-h" id="h-clubes">Clubes da região</h2>
-<div class="clubes">
-<a href="xv.html">XV de Piracicaba<small>Piracicaba · notícias e próximos jogos ›</small></a><a href="inter-de-limeira.html">Inter de Limeira<small>Limeira · notícias e próximos jogos ›</small></a><a href="capivariano.html">Capivariano<small>Capivari · notícias e próximos jogos ›</small></a><a href="uniao-sao-joao.html">União São João<small>Araras · notícias e próximos jogos ›</small></a><a href="velo-clube.html">Velo Clube<small>Rio Claro · notícias e próximos jogos ›</small></a>
-</div></section>
-
 <div class="ad ad-970 ad-ultimo"><small>Publicidade</small><a class="slot" href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener"><b>PiraCidade no YouTube</b><span>Vídeos e reels narrados da região — assista ›</span></a></div>
-<noscript><h2>Manchetes</h2><ul><li><a href="materia.html?id=piracicaba-alerta-vermelho-onda-calor-quarta-30-2026-12-29">Piracicaba e região — Alerta vermelho de onda de calor continua na quarta-feira (30), com máxima de 39°C</a> — 29/12/2026</li><li><a href="materia.html?id=limeira-motociclista-sem-cnh-foge-pm-bate-grade-2026-12-28">Limeira — Motociclista sem CNH foge da PM, bate em grade e é detido no Jardim Aeroporto</a> — 28/12/2026</li><li><a href="materia.html?id=limeira-motociclista-ferido-colisao-lauro-correa-2026-12-28">Limeira — Motociclista fica ferido em colisão com carro na Avenida Lauro Corrêa da Silva</a> — 28/12/2026</li><li><a href="materia.html?id=rio-claro-bloco-simpatia-alegria-carnaval-2027-2026-12-28">Rio Claro — Bloco Simpatia e Alegria confirma desfile no Carnaval 2027; ingresso já está à venda</a> — 28/12/2026</li><li><a href="materia.html?id=leme-saecil-quedas-energia-risco-falta-agua-2026-12-28">Leme — Quedas de energia danificam captação e SAECIL alerta para risco de falta d'água; economize a caixa</a> — 28/12/2026</li><li><a href="materia.html?id=rafard-saque-calamidade-fgts-liberado">Rafard — Saque calamidade do FGTS liberado; pedidos até 24 de março de 2027 pelo celular</a> — 28/12/2026</li><li><a href="materia.html?id=rio-claro-vida-longa-28-casas-gratuitas-idosos-2026-12-28">Rio Claro — Condomínio Vila Sérgio Carnevale entrega 28 casas gratuitas e mobiliadas para idosos; morador não paga água nem luz</a> — 28/12/2026</li><li><a href="materia.html?id=limeira-inter-vence-tres-testes-mira-a2">Limeira — Inter vence três testes e mira a A2; estreia é dia 16 no Limeirão contra o Ituano</a> — 28/12/2026</li></ul><p><a href="arquivo.html">Arquivo de notícias</a></p></noscript>
-</main>
-
-<footer><div class="wrap">
-<div class="foot-grid">
-<div><img class="logo" src="assets/piracidade-logo.svg" alt="PiraCidade"><p>A cidade em destaque.<br>Piracicaba + 24 cidades da região.</p></div>
-<div><h3>Navegação</h3><ul><li><a href="index.html">Início</a></li><li><a href="noticias.html">Notícias</a></li><li><a href="piracicaba.html">Piracicaba</a></li><li><a href="cidades.html">Cidades</a></li><li><a href="videos.html">Vídeos</a></li><li><a href="arquivo.html">Arquivo</a></li></ul></div>
-<div><h3>Institucional</h3><ul><li><a href="sobre.html">Quem somos</a></li><li><a href="contato.html#anuncie">Anuncie</a></li><li><a href="contato.html">Contato</a></li><li><a href="privacidade.html">Política de privacidade</a></li><li><a href="termos.html">Termos de uso</a></li></ul></div>
-<div><h3>Redes sociais</h3><ul><li><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Instagram @piracidadeoficial</a></li><li><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads</a></li><li><a href="https://www.linkedin.com/company/piracidade/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="cultura.html">Cultura</a></li><li><a href="esporte.html">Esporte</a></li></ul></div>
-<div class="news"><h3>Receba as notícias</h3><p>Quer receber as notícias? Envie um e-mail com o assunto “Assinar” e a gente cadastra você.</p>
-<form id="news-form"><input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button type="submit">Assinar</button></form><p class="res" id="news-res" aria-live="polite"></p></div>
+<noscript><h2>Manchetes</h2><ul><li><a href="materia.html?id=piracicaba-alerta-vermelho-onda-calor-quarta-30-2026-12-29">Piracicaba e região — Alerta vermelho de onda de calor continua na quarta-feira (30), com máxima de 39°C</a> — 29/12/2026</li><li><a href="materia.html?id=limeira-motociclista-sem-cnh-foge-pm-bate-grade-2026-12-28">Limeira — Motociclista sem CNH foge da PM, bate em grade e é detido no Jardim Aeroporto</a> — 28/12/2026</li><li><a href="materia.html?id=limeira-motociclista-ferido-colisao-lauro-correa-2026-12-28">Limeira — Motociclista fica ferido em colisão com carro na Avenida Lauro Corrêa da Silva</a> — 28/12/2026</li><li><a href="materia.html?id=rio-claro-bloco-simpatia-alegria-carnaval-2027-2026-12-28">Rio Claro — Bloco Simpatia e Alegria confirma desfile no Carnaval 2027; ingresso já está à venda</a> — 28/12/2026</li><li><a href="materia.html?id=leme-saecil-quedas-energia-risco-falta-agua-2026-12-28">Leme — Quedas de energia danificam captação e SAECIL alerta para risco de f<footer class="pira-footer-ex13"><div class="pf-grid wrap"><div><a href="/"><img class="pf-logo" src="/assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a><p>O portal que valoriza Piracicaba e mantém você bem informado todos os dias.</p><p class="pf-redes"><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener" aria-label="Threads">@</a></p></div><div><h3>Navegação</h3><ul><li><a href="/">Início</a></li><li><a href="/noticias.html">Notícias</a></li><li><a href="/piracicaba.html">Cidade</a></li><li><a href="/esporte.html">Esporte</a></li><li><a href="/cultura.html">Cultura</a></li></ul></div><div><h3>Editorias</h3><ul><li><a href="/noticias.html">Geral</a></li><li><a href="/economia.html">Economia</a></li><li><a href="/educacao.html">Educação</a></li><li><a href="/saude.html">Saúde</a></li><li><a href="/videos.html">Vídeos</a></li></ul></div><div><h3>Institucional</h3><ul><li><a href="/sobre.html">Quem somos</a></li><li><a href="/contato.html#anuncie">Anuncie</a></li><li><a href="/contato.html">Trabalhe conosco</a></li><li><a href="/privacidade.html">Política de privacidade</a></li><li><a href="/contato.html">Fale conosco</a></li></ul></div><div><h3>Receba as notícias</h3><p>Cadastre seu e-mail e fique por dentro de tudo.</p><form id="news-form"><input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button type="submit">Assinar</button></form></div></div><div class="pf-base">© <span id="ano"></span> PiraCidade — A cidade em destaque. Todos os direitos reservados. &nbsp;|&nbsp; 📍 Piracicaba — SP</div></footer>opener">Threads</a></li><li><a href="https://www.linkedin.com/company/piracidade/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="cultura.html">Cultura</a></li><li><a href="esporte.html">Esporte</a></li></ul></div>
+<div class="news" id="assinar"><h3>Receba as principais notícias</h3><p>Cadastre seu e-mail e fique por dentro de tudo.</p>
+<form id="news-form"><input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button type="submit">Cadastrar</button></form><p class="res" id="news-res" aria-live="polite"></p></div>
 </div>
 <div class="foot-base">© <span id="ano"></span> PiraCidade — A cidade em destaque · Piracicaba/SP · Todos os direitos reservados.</div>
 </div></footer>
@@ -333,36 +328,27 @@ if(nf)nf.onsubmit=function(e){e.preventDefault();var em=nf.email.value;
 if(!A.length)return;
 /* destaque = manchete mais recente */
 var d=A[0];
-document.getElementById('destaque').innerHTML='<a href="'+link(d)+'"><div class="foto">'+(foto(d)?'<img src="'+foto(d)+'" alt="" fetchpriority="high">':'')+'<span class="tag">Destaque</span><span class="tag cidade-tag">📍 '+esc(cidade(d))+' · SP</span></div><div class="corpo"><h1>'+esc(d.title)+'</h1><p>'+esc(resumo(d))+'</p><p class="meta"><b>Redação PiraCidade</b> · '+esc(rel(d.date))+' ('+esc(d.date)+') · '+esc(CAT[d.cat]||d.cat)+' · '+d.leitura+' min de leitura</p></div></a>';
-/* mais lidas: seleção editorial das recentes de Piracicaba/região */
-var ml=[],vist={};A.slice(9).forEach(function(n){if(ml.length<4&&!vist[n.cidades]){vist[n.cidades]=1;ml.push(n)}});
-document.getElementById('mais-lidas').innerHTML=ml.map(function(n,i){return '<li><span class="n">'+(i+1)+'</span>'+(foto(n)?'<img class="thumb" src="'+foto(n)+'" alt="" loading="lazy">':'')+'<div><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+' · '+n.leitura+' min</span></div></li>'}).join('');
+document.getElementById('destaque').innerHTML='<a href="'+link(d)+'"><div class="foto">'+(foto(d)?'<img src="'+foto(d)+'" alt="" fetchpriority="high">':'')+'<span class="tag">'+esc(CAT[d.cat]||d.cat)+'</span><span class="tag cidade-tag">📍 '+esc(cidade(d))+' · SP</span></div><img class="hero-capivara" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"><div class="corpo"><h1>'+esc(d.title)+'</h1><p>'+esc(resumo(d))+'</p><p class="meta">Por <b>Redação PiraCidade</b> · '+esc(rel(d.date))+' ('+esc(d.date)+') · '+d.leitura+' min de leitura</p></div></a><div class="hero-balao"><small>Piracicaba de todos nós</small><b>Capivara repórter traz as notícias da cidade</b><a href="sobre.html">Acompanhe aqui ›</a></div>';
+/* trilho direito: 3 notícias (Exemplo 11) */
+document.getElementById('rail').innerHTML=A.slice(1,4).map(function(n){return '<article class="rail-card"><a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true" style="display:block">'+(foto(n)?'<img src="'+foto(n)+'" alt="" loading="lazy">':'')+'</a><div class="corpo"><span class="cat '+esc(n.cat)+'">'+esc(CAT[n.cat]||n.cat)+'</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></article>'}).join('');
+/* faixa Agora na região */
+document.getElementById('ticker-itens').innerHTML=A.slice(0,3).map(function(n){return '<a href="'+link(n)+'">• '+esc(n.title)+'</a>'}).join('');
 function card(n){return '<article class="card"><a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true">'+(foto(n)?'<img src="'+foto(n)+'" alt="" loading="lazy" decoding="async">':'')+'</a><div class="corpo"><span class="cat '+esc(n.cat)+'">'+esc(CAT[n.cat]||n.cat)+'</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><p>'+esc(resumo(n))+'</p><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+' · '+n.leitura+' min de leitura</span></div></article>'}
-document.getElementById('ultimas').innerHTML=A.slice(1,5).map(card).join('');
-var reg=A.slice(5).filter(function(n){return String(n.cidades).indexOf('piracicaba')!==0}).slice(0,4);
-document.getElementById('regiao').innerHTML=reg.map(card).join('');
+document.getElementById('ultimas').innerHTML=A.slice(4,8).map(card).join('');
 /* mais notícias */
-var pos=9,btn=document.getElementById('mais-noticias');
+var pos=8,btn=document.getElementById('mais-noticias');
 btn.onclick=function(){var lote=A.slice(pos,pos+8);pos+=lote.length;
  document.getElementById('mais-lista').innerHTML+=lote.map(card).join('');
  if(pos>=A.length)btn.style.display='none';};
+/* Sua Cidade: Piracicaba grande + 2 (Exemplo 11) */
+var sc=A.filter(function(n){return String(n.cidades).indexOf('piracicaba')===0}).slice(1,4);
+if(sc[0])document.getElementById('sc-big').innerHTML=card(sc[0]).replace('class="card"','class="card big"');
+if(sc[1])document.getElementById('sc-1').innerHTML=card(sc[1]);
+if(sc[2])document.getElementById('sc-2').innerHTML=card(sc[2]);
 /* serviço do dia */
-var serv=A.filter(function(n){return['servico','clima','transito','saude','emprego'].indexOf(n.cat)>-1}).slice(0,5);
+var serv=A.filter(function(n){return['servico','clima','transito','saude','emprego'].indexOf(n.cat)>-1}).slice(0,4);
 
-document.getElementById('servico').innerHTML=serv.map(function(n){return '<li><span class="cat '+esc(n.cat)+'">'+esc(CAT[n.cat]||n.cat)+'</span><h3 style="margin-top:5px"><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></li>'}).join('');
-/* cidades com contador real */
-var cc=C.cidades||{};
-document.getElementById('cidades-chips').innerHTML=Object.keys(CID).map(function(s){return '<a href="'+s+'.html">'+CID[s]+(cc[s]?'<b>'+cc[s]+'</b>':'')+'</a>'}).join('');
-/* enquete local (voto neste aparelho, sem total inventado) */
-var ops=['Cidade e bairros','Esporte e clubes','Cultura e eventos','Serviço e prazos'];
-var box=document.getElementById('enquete-opcoes');
-box.innerHTML=ops.map(function(o,i){return '<label><input type="radio" name="enq" value="'+i+'"> '+o+'</label>'}).join('');
-function mostraEnq(){var v=null;try{v=localStorage.getItem('pira-enquete')}catch(e){}
- if(v!==null&&ops[v])document.getElementById('enquete-res').innerHTML='Você votou em <b>“'+ops[v]+'”</b>. Obrigado! O resultado geral aparece quando a votação tiver contagem no servidor — por enquanto seu voto fica guardado neste aparelho, sem percentual inventado.'}
-document.getElementById('enquete-votar').onclick=function(){var s=box.querySelector('input:checked');
- if(!s){document.getElementById('enquete-res').textContent='Escolha uma opção para votar.';return}
- try{localStorage.setItem('pira-enquete',s.value)}catch(e){} mostraEnq()};
-mostraEnq();
+document.getElementById('servico').innerHTML=serv.map(function(n){return '<li>▸ <a href="'+link(n)+'">'+esc(n.title)+'</a><br><small>'+esc(rel(n.date))+' · '+esc(cidade(n))+'</small></li>'}).join('');
 });
 </script>
 </body>

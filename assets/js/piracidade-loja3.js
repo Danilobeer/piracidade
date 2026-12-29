@@ -1,4 +1,4 @@
-/* PiraCidade — camada corretiva loja3 v6 (29/12/2026)
+/* PiraCidade — camada corretiva loja3 v7 (29/12/2026)
    Aplica o padrão aprovado a TODAS as páginas em uso sem apagar conteúdo real:
    menu sem corte, sem splash, barra inferior só no mobile, título sem duplicação,
    busca honesta, publicidade rotulada sem criativo de terceiros em
@@ -14,7 +14,7 @@
    só publicidade da casa em português, rotulada, com destino real. Reativar
    terceiros exige aprovação do Danilo antes do merge. */
 (function(){'use strict';if(window.__piraLoja3)return;window.__piraLoja3=1;
-var css=document.createElement('style');css.id='pira-loja3-v6';css.textContent=[
+var css=document.createElement('style');css.id='pira-loja3-v7';css.textContent=[
 '#intro,.intro-overlay,.splash,#pira-open{display:none!important}',
 '@media(min-width:681px){.bottombar{display:none!important}}',
 'header nav,header .nav,.nav,.chips,.topbar nav{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;max-width:100%}',
@@ -39,7 +39,8 @@ var css=document.createElement('style');css.id='pira-loja3-v6';css.textContent=[
 '.pira-loja3-skip:focus{top:0}',
 '@media(max-width:680px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.bottombar{padding-bottom:env(safe-area-inset-bottom)}}',
 'a[aria-current="page"]{font-weight:800;text-decoration:underline;text-underline-offset:3px}',
-'@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}'
+'@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}',
+'.pira-footer-ex13{background:linear-gradient(180deg,#072c5e,#041e42);color:#d7e9f7;margin-top:44px;border-radius:36px 36px 0 0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}','.pira-footer-ex13 .pf-grid{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:28px;padding:40px 20px 28px}','.pira-footer-ex13 img.pf-logo{height:84px;width:auto;display:block}','.pira-footer-ex13 h3{color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}','.pira-footer-ex13 ul{list-style:none;margin:0;padding:0}.pira-footer-ex13 li{margin:4px 0}','.pira-footer-ex13 a{color:#d7e9f7;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}','.pira-footer-ex13 a:hover{text-decoration:underline}','.pira-footer-ex13 .pf-redes{display:flex;gap:12px;font-weight:800}','.pira-footer-ex13 form{display:flex;gap:8px}.pira-footer-ex13 input{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:999px;border:0;min-height:48px}','.pira-footer-ex13 button{background:#19a7e0;color:#fff;border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer;min-height:48px}','.pira-footer-ex13 .pf-base{border-top:1px solid rgba(255,255,255,.18);padding:16px 20px 90px;font-size:13.5px;text-align:center}','@media(max-width:900px){.pira-footer-ex13 .pf-grid{grid-template-columns:1fr 1fr}}','@media(max-width:680px){.pira-footer-ex13 .pf-grid{grid-template-columns:1fr}}'
 ].join('\n');document.head.appendChild(css);
 function fixText(t){return t
  .replace(/Piracicaba \+ 24 cidades da região da região/g,'Piracicaba + 24 cidades da região')
@@ -200,11 +201,14 @@ if(q&&!/arquivo\.html$/.test(location.pathname)){var conta=document.querySelecto
  document.querySelectorAll('div[aria-label*="cidade" i],div[aria-label*="Cidades"]').forEach(function(e){
   if(!e.getAttribute('role'))e.setAttribute('role','region');});
 })();
-/* Rodapé institucional quando a página não tem */
-if(!document.querySelector('footer')&&!/404/.test(location.pathname)){
- var f=document.createElement('footer');f.className='pira-loja3-footer';
- f.innerHTML='<div class="wrap"><a href="/"><img src="/assets/piracidade-logo.svg" alt="PiraCidade"></a><nav><a href="/noticias.html">Notícias</a><a href="/cidades.html">Cidades</a><a href="/esporte.html">Esporte</a><a href="/sobre.html">Sobre</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></nav><span>© 2026 PiraCidade — Piracicaba e região.</span></div>';
- document.body.appendChild(f);}
+/* Rodapé padrão Exemplo 13 em TODAS as páginas (pedido do usuário 29/12/2026) */
+(function(){if(document.querySelector('.pira-footer-ex13'))return;
+ document.querySelectorAll('footer').forEach(function(e){e.remove();});
+ var f=document.createElement('footer');f.className='pira-footer-ex13';
+ f.innerHTML='<div class="pf-grid"><div><a href="/"><img class="pf-logo" src="/assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a><p>O portal que valoriza Piracicaba e mantém você bem informado todos os dias.</p><p class="pf-redes"><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener" aria-label="Threads">@</a></p></div><div><h3>Navegação</h3><ul><li><a href="/">Início</a></li><li><a href="/noticias.html">Notícias</a></li><li><a href="/piracicaba.html">Cidade</a></li><li><a href="/esporte.html">Esporte</a></li><li><a href="/cultura.html">Cultura</a></li></ul></div><div><h3>Editorias</h3><ul><li><a href="/noticias.html">Geral</a></li><li><a href="/economia.html">Economia</a></li><li><a href="/educacao.html">Educação</a></li><li><a href="/saude.html">Saúde</a></li><li><a href="/videos.html">Vídeos</a></li></ul></div><div><h3>Institucional</h3><ul><li><a href="/sobre.html">Quem somos</a></li><li><a href="/contato.html#anuncie">Anuncie</a></li><li><a href="/contato.html">Trabalhe conosco</a></li><li><a href="/privacidade.html">Política de privacidade</a></li><li><a href="/contato.html">Fale conosco</a></li></ul></div><div><h3>Receba as notícias</h3><p>Cadastre seu e-mail e fique por dentro de tudo.</p><form class="pf-news"><input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button type="submit">Assinar</button></form></div></div><div class="pf-base">© <span class="pf-ano"></span> PiraCidade — A cidade em destaque. Todos os direitos reservados. &nbsp;|&nbsp; 📍 Piracicaba — SP</div>';
+ f.querySelector('.pf-ano').textContent=new Date().getFullYear();
+ var nf=f.querySelector('.pf-news');nf.onsubmit=function(e){e.preventDefault();location.href='mailto:grupodpcore@gmail.com?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+nf.email.value);};
+ document.body.appendChild(f);})();
 /* Fase 1 performance: imagens fora da dobra em lazy/async; hero prioritario. */
 function imagensLeves(){
  var hero=document.querySelector('.hero img,header img');

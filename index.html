@@ -65,6 +65,7 @@ nav.main a[aria-current]{border-bottom-color:var(--cyan)}
 .destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.93) 42%);color:#fff;padding:70px 30px 26px}
 .destaque h1{color:#fff;max-width:72%}.destaque p{color:#e3eef8;max-width:68%}.destaque .meta{color:#cfe3f5}.destaque .meta b{color:#fff}
 .hero-capivara{position:absolute;right:18px;bottom:0;height:62%;width:auto;z-index:3;pointer-events:none}
+.destaque .foto img.hero-capivara{width:auto;height:78%;object-fit:contain}
 .hero-balao{position:absolute;right:24px;bottom:34%;z-index:4;background:rgba(255,255,255,.96);color:var(--navy);border-radius:14px;padding:14px 16px;max-width:230px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .hero-balao small{color:var(--blue);font-weight:800}.hero-balao b{display:block;font-size:19px;line-height:1.2;margin:2px 0 10px}
 .hero-balao a{background:var(--cyan);color:#fff;font-weight:800;border-radius:8px;padding:10px 14px;display:inline-block}
@@ -174,11 +175,11 @@ main{display:flex;flex-direction:column}
  .tabs a{color:#fff;font-weight:800;font-size:13px;text-transform:uppercase;padding:12px 12px;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
  .tabs a[aria-current]{border-bottom-color:var(--cyan)}
  .wrap{padding:0 14px}
- .ad-970 .slot,.ad-728 .slot{max-width:300px;min-height:250px}
+ .ad-970 .slot,.ad-728 .slot{max-width:100%;min-height:104px}
  .hero-grid{display:contents}
- .destaque{order:1;margin-top:14px}
- #sec-ultimas{order:2}
- .ad-topo{order:3}
+ .ad-topo{order:1;margin:14px auto 2px}
+ .destaque{order:2;margin-top:14px}
+ #sec-ultimas{order:3}
  .side-col{order:4;display:flex;flex-direction:column;gap:0}
  .ad-meio{order:5}
  #sec-suacidade{order:6}
@@ -187,9 +188,11 @@ main{display:flex;flex-direction:column}
  .videos{grid-template-columns:1fr}
  .top-search{display:none}
  .destaque{position:relative}
- .destaque .foto{aspect-ratio:16/11}
- .destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.92) 38%);color:#fff;padding:52px 18px 18px}
- .destaque h1{font-size:24px;color:#fff}.destaque p{color:#e3eef8;font-size:14.5px}.destaque .meta{color:#cfe3f5}
+ .destaque .foto{aspect-ratio:16/10}
+ .destaque .foto .tag{z-index:5}
+ .destaque .foto .tag.cidade-tag{top:50px;left:16px;right:auto}
+ .destaque .corpo{position:static;background:linear-gradient(180deg,#072c5e,#031633);color:#fff;padding:16px 18px 18px}
+ .destaque h1{font-size:24px;color:#fff;max-width:100%}.destaque p{color:#e3eef8;font-size:14.5px;max-width:100%}.destaque .meta{color:#cfe3f5;max-width:100%}
  .capivara h2{font-size:24px}.capivara p{font-size:14.5px}
  .cards{grid-template-columns:1fr;gap:12px}
  .card{flex-direction:row;align-items:stretch}
@@ -202,7 +205,83 @@ main{display:flex;flex-direction:column}
  .bottombar a[aria-current]{color:var(--blue)}
 }
 @media(max-width:900px){.suacidade{grid-template-columns:1fr 1fr}.ticker .itens a:nth-child(n+2){display:none}}
-@media(max-width:680px){.rail{display:none}.hero-capivara{height:46%}.hero-balao{display:none}.destaque h1,.destaque p{max-width:100%}.suacidade{grid-template-columns:1fr}.ticker .rot{font-size:11px}}
+@media(max-width:680px){.rail{display:none}.destaque .foto img.hero-capivara{height:76%;right:6px;bottom:0;z-index:6;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}.hero-balao{display:none}.destaque h1,.destaque p{max-width:100%}.suacidade{grid-template-columns:1fr}.ticker .rot{font-size:11px}}
+
+/* ===== Igualacao ao acordo: Exemplo 11 (home) + barra azul Exemplo 12 + rodapé Exemplo 13 + anúncios Exemplo 20 + mobile Exemplo 23 ===== */
+body{background:#fff}
+.topbar{background:#031633}.topbar .wrap{min-height:40px;gap:14px}
+.redes{gap:12px;font-size:13px}
+header.mast{background:linear-gradient(180deg,#072c5e,#041e42)}
+.mast-row{min-height:118px;gap:34px}.mast .logo{height:100px}
+nav.main{justify-content:center;gap:6px}
+nav.main a{font-size:14.5px;padding:12px 11px}
+.ticker{background:#eef4fb;border-bottom:0}
+.ticker .wrap{min-height:52px}
+.ticker .rot{background:#e42313;border-radius:7px;padding:9px 16px;font-size:13px}
+.ticker .itens{font-size:14.5px;color:#24384f}
+.hero-grid{grid-template-columns:minmax(0,1fr) 300px;gap:26px;margin-top:22px;align-items:start}
+.destaque{min-height:580px;border-radius:18px}
+.destaque .foto{position:absolute;inset:0;aspect-ratio:auto!important;height:100%}
+.destaque .foto img{width:100%;height:100%;object-fit:cover}
+.destaque .corpo{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(180deg,transparent,rgba(255,255,255,.88) 34%,#fff 62%);color:var(--ink);padding:120px 34px 28px}
+.destaque h1{color:var(--navy);font-size:42px;line-height:1.12;max-width:64%;margin:10px 0}
+.destaque p{color:#33475e;max-width:60%;font-size:17px}
+.destaque .meta{color:#5a6b7a}.destaque .meta b{color:var(--blue)}
+.destaque .tag{position:static;display:inline-block;background:#0b84c6}
+.destaque .tag.cidade-tag{position:absolute;top:18px;right:18px;left:auto;background:rgba(4,30,66,.78)}
+.destaque .foto img.hero-capivara{position:absolute;right:26px;bottom:138px;height:66%;width:auto;object-fit:contain;z-index:3;filter:drop-shadow(0 10px 18px rgba(4,30,66,.25))}
+.hero-balao{right:30px;bottom:24px;width:258px;max-width:258px;z-index:4;border-radius:16px;padding:16px 18px}
+.hero-balao b{font-size:21px}
+.hero-balao a{background:#0b84c6;border-radius:999px;padding:11px 20px}
+.rail{gap:22px}
+.rail-card{background:transparent;box-shadow:none;border-radius:0}
+.rail-card .foto{border-radius:12px;aspect-ratio:16/8.4}
+.rail-card .corpo{padding:10px 2px 0}
+.rail-card h3{font-size:16.5px;color:var(--navy)}
+section.bloco{margin:40px 0}
+.sec-h,.maislidas h2{font-size:29px;text-transform:none;letter-spacing:0;border-left:5px solid #0b84c6;padding-left:14px;margin-bottom:20px}
+.sec-h a{font-size:14.5px}
+.cards{gap:22px}
+.card{border-radius:14px;box-shadow:0 3px 16px rgba(4,30,66,.09)}
+.card .foto{aspect-ratio:16/9}
+.card h3{color:var(--navy);font-size:17px}
+.ad{margin:26px auto}
+.ad-970 .slot{max-width:970px;min-height:90px}.ad-728 .slot{max-width:728px;min-height:90px}
+.suacidade{grid-template-columns:1.55fr 1fr 1fr 1.15fr;gap:22px;align-items:stretch}
+.suacidade .card.big{position:relative;min-height:340px}
+.suacidade .card.big .foto{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.suacidade .card.big .foto img{width:100%;height:100%;object-fit:cover}
+.suacidade .card.big .corpo{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(180deg,transparent,rgba(3,22,51,.92) 55%);color:#fff;padding:70px 22px 20px}
+.suacidade .card.big h3{color:#fff;font-size:24px;line-height:1.2}
+.suacidade .card.big p{display:none}
+.suacidade .card.big .meta{color:#d7e9f7}
+.servdia{border-radius:16px;padding:24px}
+.servdia h2.sec-h{color:#fff;font-size:24px;border:0;padding:0}
+.servdia li{font-size:14.5px;line-height:1.4}
+footer{border-radius:0;margin-top:48px}
+.pf-base{padding:16px 20px 24px}
+@media(max-width:1100px){.destaque h1{font-size:34px;max-width:70%}.hero-balao{width:225px}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.rail{display:none}}
+@media(max-width:680px){
+ .mast-row{min-height:92px}.mast .logo{height:78px}
+ .ticker .wrap{min-height:44px}.ticker .vermais{display:none}
+ main{display:flex;flex-direction:column}
+ .destaque{order:1;min-height:0;margin-top:14px}
+ #sec-ultimas{order:2}.ad-topo{order:3}.ad-meio{order:4}#sec-suacidade{order:5}.ad-ultimo{order:6}
+ .destaque .foto{position:relative;inset:auto;aspect-ratio:16/10!important;height:auto}
+ .destaque .foto img.hero-capivara{display:none}
+ .hero-balao{display:none}
+ .destaque .corpo{position:static;background:linear-gradient(180deg,#072c5e,#031633);color:#fff;padding:16px 18px 18px}
+ .destaque h1{font-size:24px;color:#fff;max-width:100%}
+ .destaque p{color:#e3eef8;font-size:14.5px;max-width:100%}
+ .destaque .meta{color:#cfe3f5}
+ .destaque .tag.cidade-tag{top:14px;right:14px}
+ .sec-h{font-size:23px}
+ .ad-970 .slot,.ad-728 .slot{max-width:300px;min-height:250px}
+ .suacidade{grid-template-columns:1fr}
+ .suacidade .card.big{min-height:280px}
+ .pf-base{padding-bottom:96px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -210,7 +289,6 @@ main{display:flex;flex-direction:column}
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
 <span>📍 <b>Piracicaba, SP</b></span><span id="data-hoje"></span>
-<span><b>1.001</b> notícias no arquivo · Piracicaba + 24 cidades</span>
 <a href="arquivo.html?q=clima">🌡 Clima na região</a>
 <span class="sp"></span>
 <span class="redes"><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads</a></span>
@@ -223,18 +301,17 @@ main{display:flex;flex-direction:column}
 <button class="hamb" id="hamb" aria-label="Abrir menu" aria-controls="gaveta" aria-expanded="false">☰</button>
 <a href="index.html" aria-label="PiraCidade — início"><img class="logo" src="assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a>
 <nav class="main" aria-label="Editorias">
+<a href="index.html" aria-current="page">Início</a>
 <a href="noticias.html">Notícias</a>
-<a href="cidades.html">Cidades</a>
-<a href="esporte.html">Esporte</a>
+<a href="piracicaba.html">Cidade</a>
 <a href="cultura.html">Cultura</a>
+<a href="esporte.html">Esporte</a>
 <a href="videos.html">Vídeos</a>
 <a href="radar-de-prazos.html">Serviço</a>
-<a href="eventos.html">Eventos</a>
 <a href="contato.html">Contato</a>
 </nav>
 <div class="mast-actions">
 <button class="icon-btn" id="btn-busca" aria-label="Buscar notícias" aria-controls="busca" aria-expanded="false">⌕</button>
-<a class="btn-anuncie" href="contato.html#anuncie">● Anuncie</a>
 </div>
 </div>
 </div>
@@ -262,8 +339,10 @@ main{display:flex;flex-direction:column}
 </div>
 
 <section class="bloco" id="sec-ultimas" aria-labelledby="h-ultimas">
-<h2 class="sec-h" id="h-ultimas">Últimas notícias <a href="arquivo.html">Ver todas ›</a></h2>
+<h2 class="sec-h" id="h-ultimas">Últimas Notícias <a href="arquivo.html">Ver todas as notícias ›</a></h2>
 <div class="cards" id="ultimas"></div>
+<button class="mais-btn" id="mais-noticias" type="button">Mais notícias ⌄</button>
+<div class="cards" id="mais-lista" style="margin-top:20px"></div>
 </section>
 
 <div class="ad ad-728 ad-meio"><small>Publicidade</small><a class="slot" href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener"><b>Siga o PiraCidade no Instagram</b><span>@piracidadeoficial — notícias da cidade todos os dias ›</span></a></div>
@@ -277,8 +356,6 @@ main{display:flex;flex-direction:column}
 <a class="btn" href="radar-de-prazos.html">Acessar serviços ›</a>
 <p>Prazos, vagas, saúde e utilidade pública de Piracicaba e região, atualizados pela redação.</p></aside>
 </div>
-<button class="mais-btn" id="mais-noticias" type="button">Mais notícias ⌄</button>
-<div class="cards" id="mais-lista" style="margin-top:20px"></div>
 </section>
 
 <div class="ad ad-970 ad-ultimo"><small>Publicidade</small><a class="slot" href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener"><b>PiraCidade no YouTube</b><span>Vídeos e reels narrados da região — assista ›</span></a></div>
@@ -325,7 +402,7 @@ if(nf)nf.onsubmit=function(e){e.preventDefault();var em=nf.email.value;
 if(!A.length){document.getElementById('destaque').innerHTML='<div class="corpo"><h1>Últimas notícias</h1><p><a href="arquivo.html">Abrir o arquivo de notícias ›</a></p></div>';return;}
 /* destaque = manchete mais recente */
 var d=A[0];
-document.getElementById('destaque').innerHTML='<a href="'+link(d)+'"><div class="foto">'+(foto(d)?'<img src="'+foto(d)+'" alt="" fetchpriority="high">':'')+'<span class="tag">'+esc(CAT[d.cat]||d.cat)+'</span><span class="tag cidade-tag">📍 '+esc(cidade(d))+' · SP</span></div><img class="hero-capivara" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"><div class="corpo"><h1>'+esc(d.title)+'</h1><p>'+esc(resumo(d))+'</p><p class="meta">Por <b>Redação PiraCidade</b> · '+esc(rel(d.date))+' ('+esc(d.date)+') · '+d.leitura+' min de leitura</p></div></a><div class="hero-balao"><small>Piracicaba de todos nós</small><b>Capivara repórter traz as notícias da cidade</b><a href="sobre.html">Acompanhe aqui ›</a></div>';
+document.getElementById('destaque').innerHTML='<a href="'+link(d)+'"><div class="foto">'+(foto(d)?'<img src="'+foto(d)+'" alt="" fetchpriority="high">':'')+'<span class="tag cidade-tag">📍 '+esc(cidade(d))+' · SP</span><img class="hero-capivara" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"></div><div class="corpo"><span class="tag">'+esc(CAT[d.cat]||d.cat)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(resumo(d))+'</p><p class="meta">Por <b>Redação PiraCidade</b> · '+esc(rel(d.date))+' ('+esc(d.date)+') · '+d.leitura+' min de leitura</p></div></a><div class="hero-balao"><small>Piracicaba de todos nós</small><b>Capivara repórter traz as notícias da cidade</b><a href="sobre.html">Acompanhe aqui ›</a></div>';
 /* trilho direito: 3 notícias (Exemplo 11) */
 document.getElementById('rail').innerHTML=A.slice(1,4).map(function(n){return '<article class="rail-card"><a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true" style="display:block">'+(foto(n)?'<img src="'+foto(n)+'" alt="" loading="lazy">':'')+'</a><div class="corpo"><span class="cat '+esc(n.cat)+'">'+esc(CAT[n.cat]||n.cat)+'</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></article>'}).join('');
 /* faixa Agora na região */

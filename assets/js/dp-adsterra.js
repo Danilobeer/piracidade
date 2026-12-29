@@ -650,3 +650,103 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();fallbackNativo();});else{run();fallbackNativo();}
 })();
+
+/* PiraCidade — correcoes auditoria Salvaltion 29/12/2026 (global, so PiraCidade) */
+(function(){
+ if(window.__piraAuditoria)return;window.__piraAuditoria=1;
+ var host=location.hostname;
+ if(!/piracidade\.com\.br$/.test(host)&&!document.getElementById('pira-exato'))return;
+ function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+ ready(function(){
+  var css=document.createElement('style');css.id='pira-auditoria-css';css.textContent=[
+   '.topbar{white-space:normal!important;line-height:1.7}',
+   '#pira-exato header{height:auto!important;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:6px}',
+   '#pira-exato nav{overflow-x:auto;max-width:100%;scrollbar-width:thin;padding-bottom:4px;-webkit-overflow-scrolling:touch}',
+   '#pira-exato nav a:focus-visible,#pira-exato a:focus-visible,button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}',
+   '#pira-exato .search{min-width:0!important;flex:0 1 150px;overflow:hidden;text-overflow:ellipsis}',
+   '#pira-exato .chips{overflow-x:auto!important;-webkit-overflow-scrolling:touch}',
+   '#pira-exato .meta{font-size:13px!important;color:#dbeafe!important}',
+   '#pira-exato .chips .lab{color:#bfdbfe!important}',
+   '@media(min-width:1025px){.bottombar{display:none!important}}',
+   '@media(max-width:640px){#pira-exato header{gap:10px}#pira-exato nav{order:3;width:100%;margin-left:0}#pira-exato .search{display:none}.topbar a{margin:0 6px}}',
+   '.pira-vazio{padding:28px 16px;text-align:center;color:#dbeafe;font-size:16px}',
+   '[class*="modal"]{max-width:min(760px,96vw)!important}',
+   '[class*="modal"] p,[class*="modal"] h1,[class*="modal"] h2{padding-right:28px}'
+  ].join('\n');document.head.appendChild(css);
+  /* rota antiga #/noticia/<slug> -> #<slug> */
+  var m=location.hash.match(/^#\/noticia\/([A-Za-z0-9_-]+)/);
+  if(m)location.hash='#'+m[1];
+  /* textos/titulos errados + padronizacao 25 cidades */
+  document.querySelectorAll('h1,h2,h3,.muted,.sub,p,span,div').forEach(function(e){
+   if(e.children.length)return;var t=e.textContent;
+   var n=t.replace('Cultura por cidade','Notícias por cidade')
+          .replace(/(\d+) notícia\(s\) de notícias/g,'$1 notícias')
+          .replace(/(\d+) notícia\(s\)/g,'$1 notícias')
+          .replace(/(\d+) item\(ns\)/g,'$1 itens');
+   if(n!==t)e.textContent=n;
+  });
+  if(/24 cidades da RMP/.test(document.title))document.title=document.title.replace('das 24 cidades da RMP','de Piracicaba e das outras 24 cidades da RMP');
+  /* Ver todas: nao prometer arquivo na home; aponta p/ noticias e rotula limite */
+  document.querySelectorAll('a').forEach(function(a){
+   var t=(a.textContent||'').trim();
+   if(/^Ver todas/.test(t)){
+     var href=a.getAttribute('href')||'';
+     if(href==='/'||href===''||href==='index.html'||/piracidade\.com\.br\/?$/.test(href))a.setAttribute('href','/noticias.html');
+     if(location.pathname==='/noticias.html'){a.textContent='Arquivo na página inicial →';a.setAttribute('href','/#noticias');}
+   }
+   if(!a.getAttribute('aria-label')&&!(a.textContent||'').trim())a.setAttribute('aria-label','Publicidade');
+   if((a.getAttribute('href')||'')==='//')a.removeAttribute('href');
+  });
+  /* contador: explicar limite carregado vs total do topo */
+  var topTxt=document.body.textContent.match(/(\d{2,4}) notícias/);
+  var total=topTxt?parseInt(topTxt[1],10):0;
+  document.querySelectorAll('.pira-conta').forEach(function(c){
+   var mm=c.textContent.match(/Mostrando (\d+) de (\d+)/);
+   if(mm&&total>parseInt(mm[2],10))c.textContent='Mostrando '+mm[1]+' de '+mm[2]+' carregadas nesta página (total no acervo: '+total+')';
+  });
+  /* busca: contador + estado vazio + esconder mostrar mais */
+  var q=document.getElementById('q');
+  if(q){
+   var vazio=document.createElement('p');vazio.className='pira-vazio';vazio.style.display='none';
+   vazio.textContent='Nenhuma notícia encontrada para essa busca. Limpe o campo para ver a lista completa.';
+   var grid=document.getElementById('grid')||document.querySelector('.grid');
+   if(grid)grid.after(vazio);
+   q.addEventListener('input',function(){
+    setTimeout(function(){
+     var cards=[].slice.call(document.querySelectorAll('#grid .noticia, .grid .noticia'));
+     var vis=cards.filter(function(c){return c.style.display!=='none'});
+     var conta=document.querySelector('.pira-conta'),btn=document.querySelector('.pira-mais');
+     if(q.value.trim()){
+       if(conta)conta.textContent=vis.length?('Mostrando '+vis.length+' resultado(s) da busca'):'';
+       if(btn)btn.style.display='none';
+       vazio.style.display=vis.length?'none':'';
+     }else{vazio.style.display='none';if(btn)btn.style.display='';}
+    },0);
+   });
+  }
+  /* destaque repetido na lista seguinte: esconder duplicado exato de href na 2a ocorrencia fora de mais-lidas */
+  var seen={};
+  document.querySelectorAll('.card.noticia').forEach(function(c){
+   var k=c.getAttribute('href');if(!k)return;
+   if(seen[k]&&!c.closest('.rank'))c.style.display='none';else seen[k]=1;
+  });
+  /* widget laranja fixo cortado cobrindo texto: esconder fixo pequeno laranja sem rotulo */
+  setTimeout(function(){
+   document.querySelectorAll('body>*').forEach(function(e){
+    var s=getComputedStyle(e),r=e.getBoundingClientRect();
+    if(s.position==='fixed'&&r.width>0&&r.width<90&&r.height<60&&r.bottom>innerHeight-90&&r.left<40){
+      var bg=s.backgroundColor;if(/rgb\(2[0-9]{2},\s*(9[0-9]|1[0-4][0-9]),/.test(bg))e.style.display='none';
+    }
+   });
+   /* anuncios laterais nunca sobre rodape: limitar altura/z-index */
+   document.querySelectorAll('.rail,.ad-rail').forEach(function(e){e.style.zIndex='1';e.style.pointerEvents='auto'});
+   var f=document.querySelector('footer');if(f){f.style.position='relative';f.style.zIndex='6';}
+  },800);
+  /* modal noticia: titulo da aba acompanha manchete aberta */
+  var tituloOriginal=document.title;
+  new MutationObserver(function(){
+   var h=document.querySelector('[class*="modal"] h1,[class*="modal"] h2,.materia h1');
+   document.title=h&&h.textContent.trim()?(h.textContent.trim()+' | PiraCidade'):tituloOriginal;
+  }).observe(document.body,{childList:true,subtree:true});
+ });
+})();

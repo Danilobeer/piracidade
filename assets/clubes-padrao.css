@@ -1,0 +1,34 @@
+/* PiraCidade — clubes: padrão único PDF (barra azul maior Ex.12 + rodapé Ex.13 via camada v7) */
+:root{--navy:#041e42;--navy2:#072c5e;--blue:#0b6fa3;--cyan:#19a7e0;--ink:#10233c;--mut:#5a6b7a;--line:#dbe5ee;--bg:#f4f7fa}
+body{background:var(--bg)!important;color:var(--ink)!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.wrap{max-width:1280px!important}
+/* Barra azul MAIOR, logo dentro (Exemplo 12) */
+.topbar{background:linear-gradient(180deg,var(--navy2),var(--navy))!important;border-bottom:0!important;color:#fff}
+.topbar .wrap{display:flex;align-items:center;gap:20px;min-height:124px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.topbar img[src*="piracidade-logo"]{height:104px!important;width:auto;object-fit:contain}
+.topbar nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.topbar nav a,.topbar a{color:#fff!important;font-weight:800;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:10px 9px;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}
+.topbar nav a:hover{border-bottom-color:var(--cyan)}
+/* Faixa do clube no padrão do portal (cor do clube só acento) */
+.hero{background:linear-gradient(135deg,var(--navy2),var(--navy))!important;color:#fff;min-height:0!important}
+.hero .flag,.hero .ghost{display:none!important}
+.hero-in{padding:44px 0 48px!important;max-width:820px}
+.hero .wrap{padding-top:44px;padding-bottom:48px}
+.hero h1{font-size:clamp(38px,5.5vw,64px)!important}
+.hero p{color:#d7e9f7!important}
+.mascot,.hero-mascot{height:min(340px,80%)!important;right:26px!important;bottom:0}
+.stripes{height:6px!important;background:var(--cyan)!important}
+.btn{background:var(--cyan)!important;color:#fff!important}.btn.ghostb{background:transparent!important;border-color:#fff!important}
+/* Seções/cards claros iguais p/ os 5 */
+section.bloco{padding:36px 0 4px}h2{color:var(--navy);font-size:28px}
+.card,.jogo,.count div,.fixture{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:0 2px 12px rgba(4,30,66,.06)}
+.card p,.jogo .meta,.count span{color:var(--mut)!important}
+.jogo b.data{color:var(--blue)!important}
+main p{line-height:1.65}
+.pira-outros{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0 8px}
+.pira-outros a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 2px 12px rgba(4,30,66,.06)}
+.pira-outros a:hover{border-color:var(--cyan)} .pira-outros b{display:block;font-size:18px;color:var(--navy)} .pira-outros span{color:var(--mut);font-size:14px}
+.pira-outros a[aria-current]{outline:3px solid var(--cyan)}
+footer:not(.pira-footer-ex13){display:none!important}
+@media(max-width:760px){.topbar .wrap{min-height:96px;justify-content:center}.topbar img[src*="piracidade-logo"]{height:80px!important}.topbar nav{margin:0;justify-content:center}.hero-in{padding:30px 0 210px!important}.mascot,.hero-mascot{height:200px!important;right:8px!important}.hero .wrap{padding-bottom:210px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

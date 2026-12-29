@@ -1,0 +1,70 @@
+/* PiraCidade — banner/topo padrão PDF (Exemplos 12/13/14): fonte, fundo com ondas e capivara */
+html,body{overflow-x:clip}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.cod,.logo-txt{font-family:Poppins,Inter,system-ui,sans-serif}
+.mast{background:linear-gradient(180deg,#062a5e 0%,#041f47 78%,#031633 100%);position:relative}
+.mast::after{content:"";position:absolute;right:0;bottom:0;width:46%;height:64px;pointer-events:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 80' preserveAspectRatio='none'%3E%3Cpath d='M0 78 C150 20 300 90 450 38 C520 14 570 22 600 8 L600 80 Z' fill='%230b63ce' fill-opacity='.35'/%3E%3Cpath d='M60 80 C200 34 340 88 480 44 C540 26 580 30 600 22 L600 80 Z' fill='%2318b26b' fill-opacity='.28'/%3E%3Cpath d='M0 70 C160 16 320 76 600 2' fill='none' stroke='%2338bdf8' stroke-opacity='.5' stroke-width='2'/%3E%3C/svg%3E") right bottom/100% 100% no-repeat}
+.mast-row{position:relative;z-index:1}
+.main a{font-family:Poppins,Inter,sans-serif;font-weight:600;letter-spacing:.01em;text-transform:none;font-size:15.5px;border-bottom:0;border-radius:999px;padding:10px 14px}
+.main a:hover{background:rgba(56,189,248,.16)}
+.main a[aria-current="page"]{background:#0b63ce;color:#fff;box-shadow:inset 0 -3px 0 #38bdf8}
+.btn-anuncie,.btn-assine{font-family:Poppins,Inter,sans-serif;font-weight:700;border-radius:999px}
+.topbar{font-family:Inter,system-ui,sans-serif}
+/* Fundo do banner igual ao PDF: claro azulado, pontos à esquerda, ondas azul/verde à direita atrás da capivara */
+.hero-cidades,.hero-pag,.page-h,.page-head,.clube-faixa{
+ background:
+  radial-gradient(circle at 8% 30%,rgba(56,189,248,.20) 0 90px,transparent 91px),
+  radial-gradient(circle at 92% 88%,rgba(24,178,107,.20) 0 150px,transparent 151px),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 420' preserveAspectRatio='none'%3E%3Cpath d='M760 420 C980 250 1120 430 1440 210 L1440 420 Z' fill='%2338bdf8' fill-opacity='.28'/%3E%3Cpath d='M920 420 C1120 300 1260 420 1440 300 L1440 420 Z' fill='%230b63ce' fill-opacity='.30'/%3E%3Cpath d='M1120 420 C1260 340 1360 400 1440 360 L1440 420 Z' fill='%2318b26b' fill-opacity='.38'/%3E%3Cg fill='%230b63ce' fill-opacity='.35'%3E%3Ccircle cx='30' cy='90' r='4'/%3E%3Ccircle cx='60' cy='90' r='4'/%3E%3Ccircle cx='90' cy='90' r='4'/%3E%3Ccircle cx='30' cy='120' r='4'/%3E%3Ccircle cx='60' cy='120' r='4'/%3E%3Ccircle cx='90' cy='120' r='4'/%3E%3Ccircle cx='30' cy='150' r='4'/%3E%3Ccircle cx='60' cy='150' r='4'/%3E%3Ccircle cx='90' cy='150' r='4'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat,
+  linear-gradient(105deg,#e8f3fd 0%,#f7fbff 52%,#e2f3e9 100%);
+ color:#0a2547}
+/* Título do banner: letra do PDF */
+.hero-cidades h1,.hero-pag h1,.page-h h1,.page-head h1,.clube-faixa h1{
+ font-family:Poppins,Inter,system-ui,sans-serif;font-weight:800;color:#062a5e;letter-spacing:-.025em;line-height:1.02}
+.hero-cidades h1{font-size:clamp(58px,8.4vw,118px)}
+.hero-pag h1{font-size:clamp(52px,7vw,88px)}
+.page-h h1,.page-head h1{font-size:clamp(44px,6vw,76px)}
+.clube-faixa h1{font-size:clamp(38px,5vw,62px);color:#062a5e}
+.page-h h1::before,.page-head h1::before{display:none}
+.page-h h1::after,.page-head h1::after,.clube-faixa h1::after{content:"";display:block;width:min(420px,72%);height:12px;margin-top:14px;border-radius:999px;transform:rotate(-1.1deg);background:linear-gradient(90deg,#0b63ce,#38bdf8 55%,#18b26b)}
+.swoosh{height:12px;transform:rotate(-1.1deg);background:linear-gradient(90deg,#0b63ce,#38bdf8 55%,#18b26b)}
+.pill,.clube-faixa .kicker{font-family:Poppins,Inter,sans-serif}
+/* Páginas que só tinham título solto ganham o banner do PDF com a capivara oficial sem fundo */
+.page-h,.page-head{position:relative;width:100vw;margin:0 0 26px calc(50% - 50vw);padding:44px max(20px,calc(50vw - 610px)) 40px;min-height:250px;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;overflow:hidden}
+.page-h>*{position:relative;z-index:1}
+.page-h::after,.page-head::after{content:"";position:absolute;right:max(12px,calc(50vw - 640px));bottom:0;width:190px;height:250px;background:url("mascote-seu-pira-neutro.svg") bottom center/contain no-repeat;filter:drop-shadow(0 10px 16px rgba(4,30,66,.25));pointer-events:none}
+.page-h>div:first-child,.page-head .tit{max-width:min(720px,68%);position:relative;z-index:1}
+.page-h p,.page-head p{font-size:18px;color:#33475e;max-width:600px;margin:14px 0 0}
+.page-h .crumb,.page-head .crumb{position:relative;z-index:1}
+/* Clubes: mesmo banner claro, sem faixa navy antiga */
+.clube-faixa{width:100vw;margin:0 0 24px calc(50% - 50vw);padding:38px max(20px,calc(50vw - 610px)) 30px;border-radius:0;overflow:hidden}
+.clube-faixa p{color:#33475e;font-size:17px}
+.clube-faixa .kicker{display:inline-block;background:#0b63ce;color:#fff;border-radius:999px;padding:7px 16px;letter-spacing:.08em}
+.clube-faixa .escudo{background:#fff;box-shadow:0 8px 24px rgba(4,30,66,.14)}
+.clube-faixa .seu-pira{height:240px;filter:drop-shadow(0 10px 16px rgba(4,30,66,.25))}
+/* Capivara e balão */
+.hero-mascote img,.hero-cap{filter:drop-shadow(0 12px 18px rgba(4,30,66,.25));background:transparent}
+.balao,.hero-balao2{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(4,30,66,.16);font-family:Inter,system-ui,sans-serif}
+.balao b,.hero-balao2 b{font-family:Poppins,Inter,sans-serif;color:#062a5e}
+.balao::after{content:"";position:absolute;right:-12px;top:44%;border:7px solid transparent;border-left:12px solid #fff}
+.hero-sub,.hero-pag .sub{font-size:19px;color:#33475e}
+/* Matéria, home e 404: mesma letra nos títulos */
+.artigo h1{font-family:Poppins,Inter,sans-serif;font-weight:700;color:#062a5e}
+.destaque h1{font-family:Poppins,Inter,sans-serif;font-weight:800}
+.erro404 .cod{font-family:Poppins,Inter,sans-serif;font-weight:800;color:#062a5e}
+@media(max-width:900px){
+ .hero-cidades h1{font-size:clamp(46px,13vw,72px)}
+ .page-h,.page-head{min-height:205px;padding-top:30px;padding-bottom:28px}
+ .page-h::after,.page-head::after{width:118px;height:168px;right:6px;opacity:.96}
+ .page-h>div:first-child,.page-head .tit{max-width:calc(100% - 104px)}
+ .page-h h1,.page-head h1{font-size:clamp(36px,10.5vw,52px)}
+ .page-h p,.page-head p{font-size:15.5px}
+ .clube-faixa .seu-pira{height:170px}
+ .hero-mascote img{height:300px}
+ .balao{max-width:230px}
+}
+@media(max-width:560px){
+ .page-h::after,.page-head::after{width:92px;height:138px}
+ .page-h>div:first-child,.page-head .tit{max-width:calc(100% - 78px)}
+ .clube-faixa{padding-top:28px}
+}

@@ -6,7 +6,7 @@
    v4: cards de notícia (home e demais páginas) ligam para a página real
    /materia.html?id=<slug> em vez de âncora/modal na home; contadores de
    notícias vêm da fonte única /assets/piracidade-dados.js
-   (window.PIRACIDADE_ACERVO / PIRACIDADE_TOTAL = 1002), com total geral e
+   (window.PIRACIDADE_ACERVO / PIRACIDADE_TOTAL = 1001), com total geral e
    recorte por cidade/editoria calculados do mesmo acervo.
    ATENÇÃO (receita): iframes de terceiros/Adsterra ficam ocultos nesta branch;
    só publicidade da casa em português, rotulada, com destino real. Reativar
@@ -46,10 +46,16 @@ document.querySelectorAll('.ad-label,[class*="ad-label"]').forEach(function(e){e
    Vira /materia.html?id=<slug>, que lê o mesmo slug de
    assets/piracidade-dados.js. Cards de cidade (href="limeira.html")
    e âncoras de seção (#manchetes, #inicio...) não são tocados. */
-var SLUG=/^[a-z0-9]+(?:-[a-z0-9]+){3,}$/;
+/* Ids reais curtos (ex.: iracemapolis-servicos, santa-cruz-camping) e com
+   hífen duplo também abrem a matéria; âncoras de seção conhecidas, não. */
+var SLUG=/^[a-z0-9]+(?:-+[a-z0-9]+)+$/;
+var SECOES={'mais-lidas':1,'ultimas-noticias':1,'sua-cidade':1,'servico-do-dia':1,
+ 'proximos-jogos':1,'proximo-jogo':1,'leia-tambem':1,'noticias':1,'cidades':1,
+ 'editorias':1,'clubes':1,'videos':1,'manchetes':1,'inicio':1,'topo':1,
+ 'contato':1,'anuncie':1,'sobre':1,'arquivo':1};
 function slugDeHref(href){
  var m=String(href||'').match(/(?:^|\/)#([a-z0-9][a-z0-9-]*)$/i);
- return(m&&SLUG.test(m[1]))?m[1]:null;}
+ return(m&&SLUG.test(m[1])&&!SECOES[m[1].toLowerCase()])?m[1]:null;}
 function ligarCards(){
  document.querySelectorAll('a.card.noticia[href],a[href^="/#"],a[href^="#"]').forEach(function(a){
   if(a.dataset.loja3Materia)return;
@@ -138,8 +144,9 @@ function garantirDados(){
 /* Busca honesta: filtra TODOS os cards de notícia da página */
 var q=document.querySelector('#q,input[type="search"]');
 if(q&&!/arquivo\.html$/.test(location.pathname)){var conta=document.querySelector('#conta,.conta');
- q.addEventListener('input',function(){var termo=q.value.trim().toLowerCase();var cards=[].slice.call(document.querySelectorAll('.card.noticia'));
-  var n=0;cards.forEach(function(c){var ok=!termo||c.textContent.toLowerCase().indexOf(termo)>-1;c.style.display=ok?'':'none';if(ok)n++;});
+ function semAcento(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+ q.addEventListener('input',function(){var termo=semAcento(q.value.trim());var cards=[].slice.call(document.querySelectorAll('.card.noticia'));
+  var n=0;cards.forEach(function(c){var ok=!termo||semAcento(c.textContent).indexOf(termo)>-1;c.style.display=ok?'':'none';if(ok)n++;});
   var vazio=document.getElementById('pira-loja3-vazio');
   if(termo&&n===0){if(!vazio){vazio=document.createElement('p');vazio.id='pira-loja3-vazio';vazio.textContent='Nenhum resultado para “'+q.value.trim()+'”. Tente outro termo ou veja as últimas notícias.';var g=document.querySelector('#grid,.grid');if(g)g.after(vazio);}}
   else if(vazio)vazio.remove();

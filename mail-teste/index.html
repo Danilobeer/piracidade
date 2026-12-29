@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiraCidade Mail — app de teste</title>
+<meta name="description" content="PiraCidade Mail (teste): app de e-mail multiplataforma — Android, iPhone e PC. Piloto com exemplos; nada sigiloso.">
+<meta name="theme-color" content="#071a3a">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PiraCidade Mail">
+<style>
+:root{--bg:#eef3fb;--panel:#fff;--panel2:#f4f7fd;--ink:#12233f;--mut:#5b6b84;--line:#dbe4f2;--navy:#0a2a6b;--navy2:#071a3a;--gold:#f5b301;--teal:#0aa6a6;--red:#d64545;--green:#1f9d63;--chip:#e8effc;--shadow:0 10px 30px #0a2a6b22}
+body.dark{--bg:#081426;--panel:#0e2142;--panel2:#0a1a36;--ink:#eaf2ff;--mut:#9db1cf;--line:#ffffff22;--chip:#16305e;--shadow:0 10px 30px #0008}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,textarea,select{font:inherit;color:var(--ink)}
+.top{height:60px;display:flex;align-items:center;gap:14px;padding:0 16px;background:linear-gradient(90deg,var(--navy2),var(--navy) 55%,#0b4f6c);color:#fff;position:sticky;top:0;z-index:30}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;white-space:nowrap;letter-spacing:-.01em}.logo .mark{width:42px;height:42px;flex:none;display:grid;place-items:center;filter:drop-shadow(0 6px 14px #0007)}.logo .marksvg{width:42px;height:42px;display:block}.wordmark b{color:var(--gold);letter-spacing:.14em;font-size:.82em}.installbtn{display:flex;align-items:center;gap:7px;background:var(--gold);color:#231a00;font-weight:800;border-radius:999px;padding:9px 15px;white-space:nowrap;box-shadow:0 8px 20px #0005}.installbtn:hover{filter:brightness(1.06)}@media(max-width:640px){.installbtn span{display:none}.installbtn{padding:9px 12px;flex:none}.top{gap:8px;padding:0 10px}.search{min-width:0}.search input{min-width:0}.logo{gap:7px}.wordmark{font-size:14px}}
+.logo small{display:block;font-weight:500;opacity:.75;font-size:11px}
+.search{flex:1;max-width:680px;display:flex;align-items:center;gap:8px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:8px 14px}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff}.search input::placeholder{color:#ffffffb3}
+.iconbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px}.iconbtn:hover{background:#ffffff26}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-weight:800}
+.pilot{background:#fff3cd;color:#664d03;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #ffe69c}
+body.dark .pilot{background:#3a2f05;color:#ffe69c}
+.layout{display:grid;grid-template-columns:248px 400px 1fr;height:calc(100vh - 96px);min-height:520px}
+/* sidebar */
+.side{background:var(--panel2);border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
+.compose{width:100%;background:var(--gold);color:#231a00;font-weight:800;border-radius:14px;padding:13px;margin-bottom:14px;box-shadow:var(--shadow)}
+.compose:hover{filter:brightness(1.05)}
+.acct{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.acct b{font-size:13px}.acct span{display:block;color:var(--mut);font-size:12px;word-break:break-all}
+.folder{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-align:left;font-size:14px}
+.folder:hover{background:var(--chip)}.folder.on{background:var(--navy);color:#fff;font-weight:700}
+.folder .n{margin-left:auto;background:var(--gold);color:#231a00;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px}
+.folder.on .n{background:#fff}
+.side h4{margin:16px 12px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.label{display:flex;align-items:center;gap:9px;padding:6px 12px;font-size:13.5px;width:100%;text-align:left;border-radius:8px}.label:hover{background:var(--chip)}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.storage{margin:16px 12px;font-size:12px;color:var(--mut)}.bar{height:7px;background:var(--chip);border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;width:18%;background:var(--teal)}
+/* list */
+.listcol{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.listbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.listbar .title{font-weight:800;margin-right:auto}
+.tool{padding:7px 10px;border-radius:9px;font-size:13px;border:1px solid var(--line);background:var(--panel2)}.tool:hover{background:var(--chip)}
+.chips{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);overflow:auto}
+.chip{white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--chip);font-size:12.5px}.chip.on{background:var(--navy);color:#fff;font-weight:700}
+.msgs{overflow:auto;flex:1}
+.msg{display:flex;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.msg:hover{background:var(--panel2)}.msg.sel{background:var(--chip);box-shadow:inset 3px 0 0 var(--gold)}
+.msg .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800}
+.msg .body{min-width:0;flex:1}.msg .row{display:flex;gap:8px;align-items:baseline}
+.msg .from{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg.unread .from,.msg.unread .subj{font-weight:800}
+.msg .time{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
+.msg .subj{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;margin:1px 0}
+.msg .prev{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg .tags{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mut)}
+.tag.att{background:#e6f6f0;color:#0d7a4a}body.dark .tag.att{background:#0d3a28;color:#5ee38d}
+.star{font-size:16px;color:#c3cede;padding:2px}.star.on{color:var(--gold)}
+.undot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none;margin-top:7px}
+.empty{padding:48px 24px;text-align:center;color:var(--mut)}
+/* reading */
+.read{background:var(--panel);overflow:auto;min-width:0}
+.readbar{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:5;flex-wrap:wrap}
+.readin{padding:22px 28px;max-width:860px}
+.readin h1{font-size:22px;margin:0 0 14px;line-height:1.3}
+.meta{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.meta .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.meta small{color:var(--mut);display:block}
+.meta .when{margin-left:auto;color:var(--mut);font-size:13px;text-align:right}
+.mailbody{line-height:1.65;font-size:15px}.mailbody p{margin:0 0 14px}
+.callout{background:var(--panel2);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:13px 16px;margin:16px 0}
+.atts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.att{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2);font-size:13px}
+.att b{display:block}.att span{color:var(--mut);font-size:12px}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-weight:700;background:var(--panel2)}.btn:hover{background:var(--chip)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.gold{background:var(--gold);color:#231a00;border-color:var(--gold)}
+.secnote{margin-top:26px;font-size:12.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+/* compose */
+.overlay{position:fixed;inset:0;background:#04122e88;display:none;place-items:end end;z-index:50;padding:18px}
+.overlay.open{display:grid}
+.win{background:var(--panel);width:min(640px,96vw);max-height:92vh;overflow:auto;border-radius:16px;box-shadow:0 24px 60px #0006}
+.win header{display:flex;align-items:center;background:var(--navy2);color:#fff;padding:12px 16px;border-radius:16px 16px 0 0;font-weight:700}
+.win header button{margin-left:auto;color:#fff;font-size:18px}
+.field{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 16px}
+.field label{width:64px;color:var(--mut);font-size:13px}.field input,.field select{flex:1;border:0;outline:0;background:none}
+.win textarea{width:100%;min-height:220px;border:0;outline:0;resize:vertical;padding:16px;background:none;line-height:1.6}
+.win footer{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#12233f;color:#fff;padding:12px 20px;border-radius:12px;z-index:80;transition:.3s;box-shadow:var(--shadow);font-size:14px;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(380px,94vw);background:var(--panel);z-index:60;box-shadow:-16px 0 40px #0004;transform:translateX(105%);transition:.3s;overflow:auto;padding:20px}
+.drawer.open{transform:none}.drawer h2{margin:0 0 4px}.drawer h3{margin:22px 0 8px;font-size:14px}
+.drawer .row2{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.drawer small{color:var(--mut)}
+.switch{width:46px;height:26px;border-radius:99px;background:#c3cede;position:relative;flex:none}.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--teal)}.switch.on i{left:23px}
+.kbd{background:var(--chip);border-radius:5px;padding:1px 7px;font-size:12px;font-family:inherit}
+.backbtn{display:none}
+@media(max-width:1080px){.layout{grid-template-columns:220px 340px 1fr}}
+@media(max-width:820px){
+ .layout{grid-template-columns:1fr;height:auto}
+ .side{display:none}.side.open{display:block;position:fixed;inset:60px auto 0 0;width:264px;z-index:40;box-shadow:var(--shadow)}
+ .listcol{border-right:0}.read{display:none}.read.open{display:block;position:fixed;inset:60px 0 0;background:var(--panel);z-index:35}
+ .backbtn{display:inline-block}.search{max-width:none}.logo small{display:none}.readin{padding:18px}
+}
+</style></head><body>
+<header class="top">
+ <button class="iconbtn" onclick="document.querySelector('.side').classList.toggle('open')" aria-label="Menu">☰</button>
+ <div class="logo"><span class="mark"><svg class="marksvg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PiraCidade Mail">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071a3a"/><stop offset=".58" stop-color="#0a2a6b"/><stop offset="1" stop-color="#0b4f6c"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset="1" stop-color="#f5b301"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#12c2b2"/><stop offset="1" stop-color="#0aa6a6"/></linearGradient>
+</defs>
+<rect  rx="112" fill="url(#bg)"/>
+<circle cx="424" cy="84" r="120" fill="#ffffff" opacity=".06"/>
+<circle cx="70" cy="452" r="150" fill="#12c2b2" opacity=".10"/>
+<path d="M0 402c64-34 118-34 176 0s112 34 176 0 112-34 160-8v118H0z" fill="url(#teal)" opacity=".88"/>
+<path d="M0 438c64-30 118-30 176 0s112 30 176 0 112-30 160-6" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+<g>
+<rect x="92" y="138" width="328" height="236" rx="34" fill="#ffffff"/>
+<path d="M104 166l152 118 152-118" fill="none" stroke="#0a2a6b" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 348l104-92M394 348l-104-92" fill="none" stroke="#dbe4f2" stroke-width="18" stroke-linecap="round"/>
+<path d="M92 172l164 126 164-126v-6a28 28 0 0 0-28-28H120a28 28 0 0 0-28 28z" fill="#e8effc" opacity=".65"/>
+</g>
+<circle cx="404" cy="128" r="42" fill="url(#gold)" stroke="#071a3a" stroke-width="12"/>
+<path d="M386 128l13 13 24-27" fill="none" stroke="#071a3a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span class="wordmark">PiraCidade <b>MAIL</b><small>jornalismo@piracidade.com.br</small></span></div>
+ <div class="search">🔎<input id="q" placeholder="Buscar e-mail, remetente, assunto…  (ex.: release, prefeitura, anexo)" oninput="render()"></div>
+ <button class="installbtn" id="installBtn" onclick="installApp()" title="Instalar como aplicativo">⬇ <span>Instalar app</span></button>
+ <button class="iconbtn" title="Atualizar" onclick="toast('Caixa atualizada — piloto local, exemplos marcados')">⟳</button>
+ <button class="iconbtn" title="Modo noturno" onclick="toggleDark()">🌗</button>
+ <button class="iconbtn" title="Configurações e segurança" onclick="drawer(true)">⚙️</button>
+ <div class="avatar" title="Redação PiraCidade">P</div>
+</header>
+<div class="pilot">🧪 <b>Teste em subdomínio</b> — app instalável (Android, iPhone e PC). Tela de como você vai ver e gerenciar os e-mails. Mensagens abaixo são <b>exemplos</b>; nada foi contratado, DNS principal intacto, nada sigiloso aqui.</div>
+
+<div class="layout">
+ <!-- SIDEBAR -->
+ <aside class="side">
+  <button class="compose" onclick="openCompose()">✏️ Escrever e-mail</button>
+  <button class="acct" onclick="toast('Trocar de caixa: contato, jornalismo, comercial, faleconosco, atendimento')"><b>📰 Jornalismo</b><span>jornalismo@piracidade.com.br ▾</span></button>
+  <nav id="folders"></nav>
+  <h4>Etiquetas</h4>
+  <div id="labels"></div>
+  <div class="storage">Armazenamento do piloto<div class="bar"><i></i></div>1,8 GB de 10 GB (exemplo)</div>
+ </aside>
+
+ <!-- LIST -->
+ <section class="listcol">
+  <div class="listbar"><span class="title" id="listTitle">Caixa de entrada</span>
+   <button class="tool" onclick="bulk('read')">✓ Marcar lidos</button>
+   <button class="tool" onclick="bulk('archive')">🗄 Arquivar</button>
+   <button class="tool" onclick="bulk('trash')">🗑 Excluir</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="msgs" id="msgs"></div>
+ </section>
+
+ <!-- READING -->
+ <main class="read" id="read"></main>
+</div>
+
+<!-- COMPOSE -->
+<div class="overlay" id="overlay"><div class="win" role="dialog" aria-label="Escrever e-mail">
+ <header><span id="composeTitle">Novo e-mail</span><button onclick="closeCompose()" aria-label="Fechar">✕</button></header>
+ <div class="field"><label>De</label><select id="cFrom"><option>jornalismo@piracidade.com.br</option><option>contato@piracidade.com.br</option><option>comercial@piracidade.com.br</option><option>faleconosco@piracidade.com.br</option><option>atendimento@piracidade.com.br</option></select></div>
+ <div class="field"><label>Para</label><input id="cTo" placeholder="destinatario@exemplo.com.br"></div>
+ <div class="field"><label>Cc/Cco</label><input id="cCc" placeholder="opcional"></div>
+ <div class="field"><label>Assunto</label><input id="cSubj" placeholder="Assunto do e-mail"></div>
+ <textarea id="cBody" placeholder="Escreva aqui…&#10;&#10;—&#10;Redação PiraCidade&#10;jornalismo@piracidade.com.br · piracidade.com.br"></textarea>
+ <footer>
+  <button class="btn primary" onclick="sendMail()">Enviar ➤</button>
+  <button class="btn" onclick="toast('Anexar arquivo: no piloto real, até 25 MB por e-mail')">📎 Anexar</button>
+  <button class="btn" onclick="toast('Assinatura PiraCidade já incluída no texto')">🖋 Assinatura</button>
+  <button class="btn" onclick="saveDraft()">Salvar rascunho</button>
+  <span style="color:var(--mut);font-size:12.5px" id="draftNote"></span>
+ </footer>
+</div></div>
+
+<!-- SETTINGS DRAWER -->
+<aside class="drawer" id="drawer">
+ <button class="tool" style="float:right" onclick="drawer(false)">✕ Fechar</button>
+ <h2>Configurações</h2><small>Como fica no piloto real (Stalwart + webmail)</small>
+ <h3>Aparência</h3>
+ <div class="row2"><span>Modo noturno<br><small>Segue o aparelho ou fica fixo</small></span><button class="switch" id="swDark" onclick="toggleDark()"><i></i></button></div>
+ <div class="row2"><span>Lista compacta<br><small>Mais e-mails por tela</small></span><button class="switch" onclick="this.classList.toggle('on');toast('Preferência salva no piloto')"><i></i></button></div>
+ <h3>Caixas do domínio</h3>
+ <div class="row2"><span>contato@<br><small>contato geral</small></span><span>● ativa</span></div>
+ <div class="row2"><span>jornalismo@<br><small>releases e imprensa</small></span><span>● ativa</span></div>
+ <div class="row2"><span>comercial@<br><small>anúncios e parcerias</small></span><span>● ativa</span></div>
+ <div class="row2"><span>faleconosco@ / atendimento@<br><small>leitor</small></span><span>● ativas</span></div>
+ <h3>Segurança</h3>
+ <div class="row2"><span>Verificação em 2 etapas (2FA)<br><small>Obrigatória para administradores</small></span><button class="switch on" onclick="this.classList.toggle('on')"><i></i></button></div>
+ <div class="row2"><span>Antispam + antivírus<br><small>SPF, DKIM, DMARC e listas de bloqueio</small></span><span>● ligado</span></div>
+ <div class="row2"><span>Senhas<br><small>Só no cofre — nunca por e-mail/chat</small></span><span>🔐</span></div>
+ <div class="row2"><span>Backup diário testado<br><small>Restauração ensaiada antes de migrar</small></span><span>● plano</span></div>
+ <h3>Automação (o diferencial)</h3>
+ <div class="row2"><span>Release novo → pauta<br><small>Etiqueta automática “Release” + aviso</small></span><button class="switch on" onclick="this.classList.toggle('on')"><i></i></button></div>
+ <div class="row2"><span>Resposta automática<br><small>“Recebemos, retorno em 1 dia útil”</small></span><button class="switch" onclick="this.classList.toggle('on');toast('Resposta automática '+(this.classList.contains('on')?'ligada':'desligada')+' (piloto)')"><i></i></button></div>
+ <div class="row2"><span>Encaminhar cópia ao Gmail<br><small>Durante a transição, sem perder nada</small></span><button class="switch on" onclick="this.classList.toggle('on')"><i></i></button></div>
+ <h3>Atalhos</h3>
+ <p style="font-size:13.5px;line-height:2"><span class="kbd">C</span> escrever · <span class="kbd">R</span> responder · <span class="kbd">E</span> arquivar · <span class="kbd">/</span> buscar · <span class="kbd">Esc</span> fechar</p>
+ <h3>Estado do piloto</h3>
+ <p style="font-size:13.5px;line-height:1.6">Hoje: ImprovMX encaminha os 5 endereços ao Gmail. Piloto: Stalwart em <b>piloto.piracidade.com.br</b> sem mexer no principal. Subida só com sua decisão: <b>A</b> Oracle grátis + relay · <b>B</b> VPS paga · <b>C</b> manter ImprovMX.</p>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FOLDERS=[["inbox","📥","Caixa de entrada"],["star","⭐","Com estrela"],["sent","➤","Enviados"],["drafts","📝","Rascunhos"],["archive","🗄","Arquivados"],["spam","🚫","Spam"],["trash","🗑","Lixeira"]];
+const LABELS=[["Release","#0aa6a6"],["Prefeitura","#0a2a6b"],["Comercial","#f5b301"],["Leitor","#7c5cff"],["Urgente","#d64545"]];
+let folder="inbox",chip="todos",sel=null;
+let msgs=[
+{id:1,f:"inbox",from:"Comunicação — Prefeitura (exemplo)",email:"comunicacao@exemplo.sp.gov.br",subj:"Release: mutirão de limpeza no rio neste sábado",prev:"A Secretaria informa que o mutirão começa às 8h no Parque da Rua do Porto…",time:"09:42",unread:1,star:1,label:"Release",att:[["release-mutirao.pdf","PDF · 412 KB"],["foto-rio.jpg","Imagem · 1,2 MB"]],body:["Bom dia, redação do PiraCidade.","Segue release sobre o mutirão de limpeza das margens do rio, neste sábado, a partir das 8h, com ponto de encontro no Parque da Rua do Porto. Voluntários devem levar luva e garrafa de água; a Prefeitura fornece sacos e barcos de apoio.","Fotos em alta resolução estão anexadas. Ficamos à disposição para entrevista com a equipe da Secretaria.","Atenciosamente,<br>Assessoria de Comunicação <i>(mensagem de exemplo do piloto)</i>"]},
+{id:2,f:"inbox",from:"Leitora Maria (exemplo)",email:"maria@exemplo.com",subj:"Buraco na avenida perto da escola",prev:"Boa tarde, tem um buraco enorme na avenida, já faz duas semanas…",time:"08:17",unread:1,star:0,label:"Leitor",att:[["foto-buraco.jpg","Imagem · 890 KB"]],body:["Boa tarde!","Tem um buraco enorme na avenida perto da escola do meu filho, já faz duas semanas e ninguém arruma. Mandei a foto anexada.","Vocês conseguem cobrar a Prefeitura? Obrigada! <i>(exemplo)</i>"]},
+{id:3,f:"inbox",from:"Comercial — Loja parceira (exemplo)",email:"contato@lojaparceira.exemplo",subj:"Proposta de banner no portal em janeiro",prev:"Olá, queremos anunciar no PiraCidade durante o mês de janeiro…",time:"ontem",unread:1,star:0,label:"Comercial",att:[],body:["Olá, equipe comercial.","Queremos anunciar um banner no portal durante janeiro. Podem enviar tamanhos, valores e disponibilidade?","Aguardamos retorno. <i>(exemplo)</i>"]},
+{id:4,f:"inbox",from:"Defesa Civil (exemplo)",email:"alertas@exemplo.gov.br",subj:"⚠ Alerta: chuva forte e rajadas de vento hoje à tarde",prev:"Previsão de chuva forte entre 15h e 19h, com risco de alagamento…",time:"ontem",unread:0,star:1,label:"Urgente",att:[],body:["Alerta meteorológico para a região.","Previsão de chuva forte entre 15h e 19h, com rajadas de vento e risco de alagamento em pontos baixos. Evite áreas ribeirinhas e não atravesse ruas alagadas.","Em emergência: 199 (Defesa Civil) ou 193 (Bombeiros). <i>(exemplo)</i>"]},
+{id:5,f:"inbox",from:"Assessoria XV (exemplo)",email:"imprensa@exemplo.com.br",subj:"Coletiva e treino aberto nesta quinta",prev:"O elenco treina aberto à imprensa na quinta, às 10h, no Barão…",time:"seg",unread:0,star:0,label:"Release",att:[["credenciamento.pdf","PDF · 180 KB"]],body:["Boa tarde, imprensa.","Treino aberto e coletiva nesta quinta-feira, às 10h, no estádio. Credenciamento pelo formulário anexado até quarta, 18h.","Contamos com a presença do PiraCidade. <i>(exemplo)</i>"]},
+{id:6,f:"sent",from:"Para: comunicação@exemplo.sp.gov.br",email:"jornalismo@piracidade.com.br",subj:"PiraCidade — apresentação e canal de releases",prev:"Somos o portal PiraCidade, de Piracicaba e região…",time:"seg",unread:0,star:0,label:"Prefeitura",att:[],body:["Olá!","Somos o portal <b>PiraCidade</b> (piracidade.com.br), veículo de Piracicaba e região. Este é nosso canal oficial para releases: <b>jornalismo@piracidade.com.br</b>.","Podem nos incluir na lista de imprensa? Publicamos com crédito e link para a fonte oficial.","Obrigado! Redação PiraCidade <i>(exemplo do e-mail já pronto às prefeituras)</i>"]},
+{id:7,f:"drafts",from:"Rascunho — comercial",email:"comercial@piracidade.com.br",subj:"Tabela de anúncios 2027 (rascunho)",prev:"Segue nossa tabela com banner, publieditorial e redes…",time:"dom",unread:0,star:0,label:"Comercial",att:[],body:["Segue nossa tabela de anúncios… <i>(rascunho de exemplo — continua editável)</i>"]},
+{id:8,f:"spam",from:"Promoção imperdível!!!",email:"premio@desconhecido.exemplo",subj:"Você ganhou um prêmio, clique agora",prev:"Clique no link e informe seus dados para resgatar…",time:"dom",unread:0,star:0,label:"",att:[],body:["Mensagem bloqueada pelo antispam. <b>Nunca clique nem informe senha/cartão.</b> <i>(exemplo de spam retido)</i>"]}
+];
+const COLORS=["#0a2a6b","#0aa6a6","#7c5cff","#d64545","#1f9d63","#b7791f"];
+const $=id=>document.getElementById(id);
+function initials(n){return n.replace(/[^A-Za-zÀ-ú ]/g,"").split(" ").filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"@"}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3400)}
+function counts(){const c={};FOLDERS.forEach(([k])=>c[k]=0);msgs.forEach(m=>{if(m.f==="inbox"&&m.unread)c.inbox++;if(m.star&&m.f!=="trash")c.star++;if(m.f==="drafts")c.drafts++;if(m.f==="spam")c.spam++});return c}
+function renderFolders(){const c=counts();$("folders").innerHTML=FOLDERS.map(([k,ic,n])=>`<button class="folder ${folder===k?"on":""}" onclick="setFolder('${k}')">${ic} ${n}${c[k]?`<span class="n">${c[k]}</span>`:""}</button>`).join("");
+ $("labels").innerHTML=LABELS.map(([n,col])=>`<button class="label" onclick="setChip('${n}')"><span class="dot" style="background:${col}"></span>${n}</button>`).join("")}
+function setFolder(k){folder=k;chip="todos";document.querySelector(".side").classList.remove("open");render()}
+function setChip(c){chip=c;render()}
+function visible(){const q=$("q").value.trim().toLowerCase();return msgs.filter(m=>{
+ if(folder==="star"){if(!m.star||m.f==="trash")return false}else if(m.f!==folder)return false;
+ if(chip==="naolidos"&&!m.unread)return false;
+ if(chip==="anexos"&&!m.att.length)return false;
+ if(LABELS.some(l=>l[0]===chip)&&m.label!==chip)return false;
+ if(q&&!(m.from+m.email+m.subj+m.prev+m.body.join(" ")).toLowerCase().includes(q))return false;
+ return true})}
+function render(){
+ renderFolders();
+ $("listTitle").textContent=FOLDERS.find(f=>f[0]===folder)[2];
+ const chips=[["todos","Todos"],["naolidos","Não lidos"],["anexos","Com anexo"],...LABELS.map(l=>[l[0],l[0]])];
+ $("chips").innerHTML=chips.map(([k,n])=>`<button class="chip ${chip===k?"on":""}" onclick="setChip('${k}')">${n}</button>`).join("");
+ const v=visible();
+ if(!v.find(m=>m.id===sel))sel=v.length?v[0].id:null;
+ $("msgs").innerHTML=v.length?v.map(m=>`<div class="msg ${m.unread?"unread":""} ${m.id===sel?"sel":""}" onclick="openMsg(${m.id})">
+   ${m.unread?'<span class="undot"></span>':'<span style="width:8px;flex:none"></span>'}
+   <span class="av" style="background:${COLORS[m.id%COLORS.length]}">${initials(m.from)}</span>
+   <div class="body"><div class="row"><span class="from">${m.from}</span><span class="time">${m.time}</span></div>
+   <div class="subj">${m.subj}</div><div class="prev">${m.prev}</div>
+   <div class="tags">${m.label?`<span class="tag">${m.label}</span>`:""}${m.att.length?`<span class="tag att">📎 ${m.att.length} anexo${m.att.length>1?"s":""}</span>`:""}</div></div>
+   <button class="star ${m.star?"on":""}" title="Estrela" onclick="event.stopPropagation();toggleStar(${m.id})">${m.star?"★":"☆"}</button></div>`).join("")
+  :`<div class="empty">📭<br><b>Nada aqui</b><br>Nenhum e-mail nesta pasta/filtro.<br><small>Busca e etiquetas ajudam a achar rápido.</small></div>`;
+ renderRead();
+}
+function cur(){return msgs.find(m=>m.id===sel)}
+function renderRead(){const m=cur(),r=$("read");
+ if(!m){r.innerHTML=`<div class="empty" style="padding-top:90px">✉️<br><b>Selecione um e-mail</b><br>A leitura abre aqui, ao lado da lista — igual Gmail/Outlook.</div>`;return}
+ r.innerHTML=`<div class="readbar">
+  <button class="tool backbtn" onclick="document.getElementById('read').classList.remove('open')">← Voltar</button>
+  <button class="tool" onclick="act('archive')">🗄 Arquivar</button>
+  <button class="tool" onclick="act('spam')">🚫 Spam</button>
+  <button class="tool" onclick="act('trash')">🗑 Excluir</button>
+  <button class="tool" onclick="act('unread')">✉ Não lido</button>
+  <button class="tool" onclick="toast('Mover para etiqueta: Release, Prefeitura, Comercial, Leitor, Urgente')">🏷 Etiqueta</button>
+  <button class="tool" onclick="window.print()">🖨 Imprimir</button></div>
+ <div class="readin"><h1>${m.subj}</h1>
+  <div class="meta"><span class="av" style="background:${COLORS[m.id%COLORS.length]}">${initials(m.from)}</span>
+   <div><b>${m.from}</b><small>${m.email} → jornalismo@piracidade.com.br</small></div>
+   <div class="when">${m.time}<br>${m.label?`<span class="tag">${m.label}</span>`:""}</div></div>
+  <div class="mailbody">${m.body.map(p=>`<p>${p}</p>`).join("")}
+   ${m.label==="Release"?`<div class="callout">📰 <b>Release detectado:</b> no piloto real, este e-mail ganha etiqueta automática e pode virar pauta com 1 clique — sempre conferindo a fonte oficial antes de publicar.</div>`:""}
+  </div>
+  ${m.att.length?`<b>Anexos</b><div class="atts">${m.att.map(a=>`<button class="att" onclick="toast('Baixar ${a[0]} — no piloto real, com antivírus antes')">📎<span><b>${a[0]}</b><span>${a[1]}</span></span>⬇</button>`).join("")}</div>`:""}
+  <div class="actions">
+   <button class="btn primary" onclick="reply(false)">↩ Responder</button>
+   <button class="btn" onclick="reply(true)">↩↩ Responder a todos</button>
+   <button class="btn" onclick="forward()">➡ Encaminhar</button>
+  </div>
+  <p class="secnote">🔐 Remetente verificado por SPF/DKIM/DMARC no piloto real · imagens externas bloqueadas até você permitir · nunca pedimos senha por e-mail.</p>
+ </div>`}
+function openMsg(id){sel=id;const m=cur();if(m)m.unread=0;render();$("read").classList.add("open")}
+function toggleStar(id){const m=msgs.find(x=>x.id===id);m.star=m.star?0:1;render()}
+function act(a){const m=cur();if(!m)return;
+ if(a==="archive"){m.f="archive";toast("Arquivado — sai da entrada, continua pesquisável")}
+ if(a==="spam"){m.f="spam";toast("Marcado como spam — o antispam aprende")}
+ if(a==="trash"){m.f="trash";toast("Movido para a lixeira (apaga sozinho em 30 dias)")}
+ if(a==="unread"){m.unread=1;toast("Marcado como não lido")}
+ render()}
+function bulk(a){const v=visible();if(!v.length)return toast("Nada para aplicar aqui");
+ v.forEach(m=>{if(a==="read")m.unread=0;if(a==="archive"&&m.f==="inbox")m.f="archive";if(a==="trash")m.f="trash"});
+ toast(a==="read"?"Todos marcados como lidos":a==="archive"?"Arquivados":"Movidos para a lixeira");render()}
+function openCompose(title,to,subj,body){$("composeTitle").textContent=title||"Novo e-mail";
+ if(to!==undefined)$("cTo").value=to;if(subj!==undefined)$("cSubj").value=subj;
+ if(body!==undefined)$("cBody").value=body;
+ $("overlay").classList.add("open");setTimeout(()=>$(to?"cBody":"cTo").focus(),60)}
+function closeCompose(){$("overlay").classList.remove("open")}
+function reply(all){const m=cur();if(!m)return;openCompose(all?"Responder a todos":"Responder",m.email,"Re: "+m.subj,"\n\n—\nRedação PiraCidade\njornalismo@piracidade.com.br · piracidade.com.br\n\nEm "+m.time+", "+m.from+" escreveu:\n> "+m.prev)}
+function forward(){const m=cur();if(!m)return;openCompose("Encaminhar","","Fwd: "+m.subj,"\n\n— Mensagem encaminhada —\nDe: "+m.from+" <"+m.email+">\nAssunto: "+m.subj+"\n\n"+m.body.join("\n\n").replace(/<[^>]+>/g,""))}
+function sendMail(){const to=$("cTo").value.trim();if(!to)return toast("Informe o destinatário para enviar");
+ msgs.unshift({id:Date.now(),f:"sent",from:"Para: "+to,email:$("cFrom").value,subj:$("cSubj").value||"(sem assunto)",prev:$("cBody").value.slice(0,90),time:"agora",unread:0,star:0,label:"",att:[],body:[$("cBody").value.replace(/\n/g,"<br>")]});
+ closeCompose();folder="sent";chip="todos";render();toast("✅ Enviado (piloto local) — no real, sai pelo relay com DKIM/SPF")}
+function saveDraft(){msgs.unshift({id:Date.now(),f:"drafts",from:"Rascunho",email:$("cFrom").value,subj:$("cSubj").value||"(sem assunto)",prev:$("cBody").value.slice(0,90),time:"agora",unread:0,star:0,label:"",att:[],body:[$("cBody").value.replace(/\n/g,"<br>")]});
+ $("draftNote").textContent="Rascunho salvo ✓";render();toast("Rascunho salvo — continua de onde parou")}
+function drawer(o){$("drawer").classList.toggle("open",o)}
+function toggleDark(){document.body.classList.toggle("dark");$("swDark").classList.toggle("on",document.body.classList.contains("dark"));localStorage.setItem("mailDark",document.body.classList.contains("dark")?"1":"")}
+if(localStorage.getItem("mailDark")||matchMedia("(prefers-color-scheme: dark)").matches){document.body.classList.add("dark");$("swDark").classList.add("on")}
+$("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeCompose()});
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key==="Escape")document.activeElement.blur();return}
+ const k=e.key.toLowerCase();
+ if(k==="c")openCompose();if(k==="r")reply(false);if(k==="e")act("archive");
+ if(k==="/"){e.preventDefault();$("q").focus()}
+ if(k==="escape"){closeCompose();drawer(false);$("read").classList.remove("open")}});
+render();
+</script><style>
+body.compact .msg{padding:7px 14px}body.compact .msg .prev{display:none}
+.msg .chk{margin-top:12px;width:17px;height:17px;accent-color:var(--navy);flex:none}
+.selbar{display:none;align-items:center;gap:6px;padding:8px 12px;background:var(--navy);color:#fff;flex-wrap:wrap;font-size:13px}
+.selbar.show{display:flex}.selbar button{padding:5px 10px;border-radius:8px;background:#ffffff26;color:#fff}
+.imp{color:var(--red);font-weight:900}.tag.snooze{background:#fff3cd;color:#664d03}.tag.follow{background:#efe7ff;color:#5b3df0}
+.modal{position:fixed;inset:0;background:#04122e88;display:none;place-items:center;z-index:70;padding:18px}.modal.open{display:grid}
+.modal .box{background:var(--panel);color:var(--ink);width:min(620px,96vw);max-height:90vh;overflow:auto;border-radius:16px;padding:22px;box-shadow:0 24px 60px #0006}
+.modal h2{margin:0 0 12px}.contact{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line);width:100%;text-align:left;border-radius:10px}.contact:hover{background:var(--chip)}
+.rulebox{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.rulebox input,.rulebox select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);margin:5px 0}
+.toast button{background:var(--gold);color:#231a00;font-weight:800;border-radius:8px;padding:3px 12px;margin-left:12px}
+.sumbox{background:linear-gradient(135deg,var(--panel2),var(--chip));border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;line-height:1.6}
+</style>
+<div class="modal" id="advModal"><div class="box" id="advBox"></div></div>
+<script>
+/* ===== Funções avançadas (piloto local) ===== */
+FOLDERS.splice(5,0,["snoozed","⏰","Adiados"],["scheduled","🕐","Agendados"]);
+let selected=new Set(),blocked=new Set(JSON.parse(localStorage.getItem("mailBlocked")||"[]"));
+let rules=JSON.parse(localStorage.getItem("mailRules")||"[]");
+const _visible=visible;
+visible=function(){const q=$("q").value.trim().toLowerCase();
+ const ops={};const rest=q.replace(/(\w+):("[^"]+"|\S+)/g,(m,k,v)=>{ops[k]=v.replace(/"/g,"");return ""}).trim();
+ return msgs.filter(m=>{
+  if(folder==="star"){if(!m.star||m.f==="trash")return false}else if(m.f!==folder)return false;
+  if(chip==="naolidos"&&!m.unread)return false;
+  if(chip==="anexos"&&!m.att.length)return false;
+  if(LABELS.some(l=>l[0]===chip)&&m.label!==chip)return false;
+  if(ops.from&&!(m.from+m.email).toLowerCase().includes(ops.from))return false;
+  if(ops.subject&&!m.subj.toLowerCase().includes(ops.subject))return false;
+  if(ops.label&&m.label.toLowerCase()!==ops.label)return false;
+  if(ops.has==="attachment"&&!m.att.length)return false;
+  if(ops.is==="unread"&&!m.unread)return false;
+  if(ops.is==="starred"&&!m.star)return false;
+  const hay=(m.from+m.email+m.subj+m.prev+m.body.join(" ")).toLowerCase();
+  if(rest&&!hay.includes(rest))return false;
+  return true})};
+function toastUndo(t,fn){const e=$("toast");e.innerHTML="";e.append(document.createTextNode(t));
+ const b=document.createElement("button");b.textContent="Desfazer";b.onclick=()=>{fn();e.classList.remove("show");render()};e.append(b);
+ e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),6000)}
+const _act=act;
+act=function(a){const m=cur();if(!m)return;const old=m.f,ou=m.unread;_act(a);
+ if(["archive","spam","trash"].includes(a))toastUndo("Feito.",()=>{m.f=old;m.unread=ou})};
+function snooze(id,when){const m=id?msgs.find(x=>x.id===id):cur();if(!m)return;const old=m.f;
+ m.f="snoozed";m.snooze=when||"amanhã 8h";render();
+ toastUndo("⏰ Adiado para "+m.snooze+" — volta à entrada sozinho",()=>{m.f=old;m.snooze=""})}
+function wake(id){const m=msgs.find(x=>x.id===id);m.f="inbox";m.snooze="";m.unread=1;folder="inbox";render();toast("⏰ Voltou para a caixa de entrada")}
+function toggleImp(id){const m=id?msgs.find(x=>x.id===id):cur();if(m){m.imp=m.imp?0:1;render();toast(m.imp?"❗ Marcado como importante":"Importância removida")}}
+function followUp(){const m=cur();if(!m)return;m.follow=m.follow?"":"em 2 dias";render();
+ toast(m.follow?"🔔 Lembrete: se não responderem, aviso em 2 dias":"Lembrete removido")}
+function blockSender(){const m=cur();if(!m)return;blocked.add(m.email);localStorage.setItem("mailBlocked",JSON.stringify([...blocked]));
+ const old=m.f;m.f="spam";render();toastUndo("🚫 "+m.email+" bloqueado — próximos vão ao spam",()=>{blocked.delete(m.email);m.f=old})}
+function applyLabel(){const m=cur();if(!m)return;const names=LABELS.map(l=>l[0]).join(", ");
+ const v=prompt("Etiqueta ("+names+") — ou digite uma nova:",m.label||"");if(v===null)return;
+ const name=v.trim();if(!name)return;
+ if(!LABELS.some(l=>l[0].toLowerCase()===name.toLowerCase()))LABELS.push([name,"#0aa6a6"]);
+ m.label=LABELS.find(l=>l[0].toLowerCase()===name.toLowerCase())[0];render();toast("🏷 Etiqueta “"+m.label+"” aplicada")}
+function download(name,text,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportEml(){const m=cur();if(!m)return;
+ download("email-"+m.id+".eml","From: "+m.from+" <"+m.email+">\r\nTo: jornalismo@piracidade.com.br\r\nSubject: "+m.subj+"\r\n\r\n"+m.body.join("\n\n").replace(/<[^>]+>/g,""),"message/rfc822");
+ toast("⬇ E-mail exportado (.eml) — abre em qualquer programa")}
+function virarPauta(){const m=cur();if(!m)return;
+ download("pauta-"+m.id+".txt","PAUTA — a partir de e-mail (conferir fonte oficial)\n\nTítulo sugerido: "+m.subj+"\nFonte/contato: "+m.from+" <"+m.email+">\nEtiqueta: "+(m.label||"-")+"\nAnexos: "+(m.att.map(a=>a[0]).join(", ")||"nenhum")+"\n\nResumo:\n"+m.prev+"\n\nTexto recebido:\n"+m.body.join("\n\n").replace(/<[^>]+>/g,"")+"\n\nChecklist: [ ] confirmar na fonte oficial  [ ] foto própria/autorizada  [ ] sem fonte nas redes  [ ] Criado com IA\n");
+ toast("📰 Pauta gerada e baixada — confira a fonte antes de publicar")}
+function summarize(){const m=cur();if(!m)return;const txt=m.body.join(" ").replace(/<[^>]+>/g,"");
+ const sents=txt.split(/(?<=[.!?])\s+/).filter(s=>s.length>25).slice(0,3);
+ const acts=txt.split(/(?<=[.!?])\s+/).filter(s=>/prazo|até|amanhã|sábado|quinta|enviar|confirmar|responder/i.test(s)).slice(0,2);
+ showModal("<h2>✨ Resumo rápido</h2><div class='sumbox'>"+sents.map(s=>"<p>• "+s+"</p>").join("")+
+  (acts.length?"<b>⚠ Prazos/ações:</b>"+acts.map(s=>"<p>• "+s+"</p>").join(""):"")+
+  "<small>Resumo local do piloto (extraído do texto) — no real, IA com sua aprovação, nada sigiloso.</small></div>")}
+function showModal(html){$("advBox").innerHTML=html+"<p style='text-align:right'><button class='btn' onclick=\"document.getElementById('advModal').classList.remove('open')\">Fechar</button></p>";
+ $("advModal").classList.add("open")}
+$("advModal").addEventListener("click",e=>{if(e.target.id==="advModal")e.target.classList.remove("open")});
+function showContacts(){const seen={};msgs.forEach(m=>{if(m.email.includes("@"))seen[m.email]=m.from});
+ showModal("<h2>👥 Contatos</h2>"+Object.entries(seen).map(([e,n])=>
+  "<button class='contact' onclick=\"document.getElementById('advModal').classList.remove('open');openCompose('Novo e-mail','"+e+"','','')\"><span class='av' style='width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--teal)'>"+initials(n)+"</span><span><b>"+n+"</b><br><small>"+e+"</small></span></button>").join("")+
+  "<small>Clicar abre um e-mail novo já endereçado. No real: agenda sincronizada + grupos (prefeituras, imprensa, comercial).</small>")}
+function searchHelp(){showModal("<h2>🔎 Busca avançada</h2><p style='line-height:2'>"+
+ "<span class='kbd'>from:prefeitura</span> remetente<br><span class='kbd'>subject:release</span> assunto<br>"+
+ "<span class='kbd'>label:urgente</span> etiqueta<br><span class='kbd'>has:attachment</span> com anexo<br>"+
+ "<span class='kbd'>is:unread</span> não lidos · <span class='kbd'>is:starred</span> com estrela<br>"+
+ "Combine: <span class='kbd'>from:xv has:attachment</span></p>")}
+function bulkSel(a){const v=msgs.filter(m=>selected.has(m.id));if(!v.length)return;
+ const olds=v.map(m=>[m,m.f]);v.forEach(m=>{if(a==="read")m.unread=0;if(a==="archive")m.f="archive";
+  if(a==="trash")m.f="trash";if(a==="star")m.star=1;if(a==="snooze"){m.f="snoozed";m.snooze="amanhã 8h"}});
+ selected.clear();render();toastUndo(v.length+" e-mail(s) — feito.",()=>olds.forEach(([m,f])=>m.f=f))}
+/* injeta controles a cada render */
+const _render=render;
+render=function(){_render();
+ const v=visible(),rows=document.querySelectorAll("#msgs .msg");
+ rows.forEach((row,i)=>{const m=v[i];if(!m)return;
+  const c=document.createElement("input");c.type="checkbox";c.className="chk";c.checked=selected.has(m.id);
+  c.title="Selecionar";c.onclick=e=>{e.stopPropagation();c.checked?selected.add(m.id):selected.delete(m.id);render()};
+  row.prepend(c);
+  const tags=row.querySelector(".tags");
+  if(tags&&m.imp)tags.insertAdjacentHTML("beforeend","<span class='tag' style='background:#fde8e8;color:#b02a2a'>❗ importante</span>");
+  if(tags&&m.snooze)tags.insertAdjacentHTML("beforeend","<span class='tag snooze'>⏰ "+m.snooze+"</span>");
+  if(tags&&m.follow)tags.insertAdjacentHTML("beforeend","<span class='tag follow'>🔔 cobrar "+m.follow+"</span>");
+  if(tags&&m.f==="scheduled")tags.insertAdjacentHTML("beforeend","<span class='tag snooze'>🕐 "+(m.when||"agendado")+"</span>")});
+ let bar=$("selbar");
+ if(!bar){bar=document.createElement("div");bar.id="selbar";bar.className="selbar";
+  document.querySelector(".listcol").insertBefore(bar,$("chips"))}
+ bar.className="selbar"+(selected.size?" show":"");
+ bar.innerHTML="<b>"+selected.size+" selecionado(s)</b>"+
+  "<button onclick=\"bulkSel('read')\">✓ Lidos</button><button onclick=\"bulkSel('archive')\">🗄 Arquivar</button>"+
+  "<button onclick=\"bulkSel('snooze')\">⏰ Adiar</button><button onclick=\"bulkSel('star')\">★ Estrela</button>"+
+  "<button onclick=\"bulkSel('trash')\">🗑 Excluir</button><button onclick='selected.clear();render()'>Limpar</button>";
+ const rb=document.querySelector(".readbar"),m=cur();
+ if(rb&&m){rb.insertAdjacentHTML("beforeend",
+  "<button class='tool' onclick='summarize()'>✨ Resumo</button>"+
+  "<button class='tool' onclick='virarPauta()'>📰 Virar pauta</button>"+
+  "<button class='tool' onclick=\"snooze(null,'amanhã 8h')\">⏰ Adiar</button>"+
+  "<button class='tool' onclick='toggleImp()'>❗ Importante</button>"+
+  "<button class='tool' onclick='followUp()'>🔔 Cobrar resposta</button>"+
+  "<button class='tool' onclick='applyLabel()'>🏷 Etiquetar</button>"+
+  "<button class='tool' onclick='exportEml()'>⬇ .eml</button>"+
+  "<button class='tool' onclick='blockSender()'>🚫 Bloquear</button>"+
+  (m.f==="snoozed"?"<button class='tool' onclick='wake("+m.id+")'>↩ Voltar agora</button>":"")+
+  (m.f==="scheduled"?"<button class='tool' onclick='cancelSched("+m.id+")'>✕ Cancelar envio</button>":""))}
+ document.querySelectorAll(".att").forEach((el,i)=>{el.onclick=()=>{const a=m&&m.att[i];
+  if(a)showModal("<h2>📎 "+a[0]+"</h2><p>"+a[1]+"</p><div class='sumbox'>Pré-visualização do anexo aqui (PDF/imagem) no piloto real, com antivírus antes de baixar.</div>")}}) };
+function cancelSched(id){const m=msgs.find(x=>x.id===id);m.f="drafts";m.when="";folder="drafts";render();toast("Envio cancelado — voltou para Rascunhos")}
+/* sidebar + busca */
+document.querySelector(".compose").insertAdjacentHTML("afterend",
+ "<button class='tool' style='width:100%;margin-bottom:10px' onclick='showContacts()'>👥 Contatos</button>");
+document.querySelector(".search").insertAdjacentHTML("beforeend",
+ "<button title='Busca avançada' onclick='searchHelp()' style='color:#fff'>ⓘ</button>");
+$("q").placeholder="Buscar… (from:, label:, has:attachment, is:unread)";
+/* compose avançado: modelos, agendar, autosave, contagem */
+const TEMPLATES={"":"📄 Modelo…",
+ "release":"Obrigado pelo release! Recebemos e vamos avaliar para publicação. Se houver foto em alta e contato para entrevista, pode enviar por aqui.\n\nRedação PiraCidade",
+ "comercial":"Obrigado pelo contato! Seguem os formatos de anúncio do PiraCidade (banner no portal, publieditorial e redes). Me diga o período que monto a proposta.\n\nComercial PiraCidade",
+ "leitor":"Obrigado pela mensagem e pela foto! Vamos verificar e cobrar o órgão responsável. Se tiver novidade, responda neste e-mail.\n\nRedação PiraCidade",
+ "prefeitura":"Olá! Somos o portal PiraCidade (piracidade.com.br). Este é nosso canal oficial de releases: jornalismo@piracidade.com.br. Podem nos incluir na lista de imprensa?\n\nRedação PiraCidade"};
+document.querySelector(".win footer").insertAdjacentHTML("beforeend",
+ "<select id='cTpl' class='tool'>"+Object.keys(TEMPLATES).map(k=>"<option value='"+k+"'>"+(k?k[0].toUpperCase()+k.slice(1):TEMPLATES[k])+"</option>").join("")+"</select>"+
+ "<select id='cWhen' class='tool'><option value=''>🕐 Enviar agora</option><option>amanhã 8h</option><option>segunda 9h</option><option>daqui a 1 hora</option></select>"+
+ "<label style='font-size:12.5px;color:var(--mut)'><input type='checkbox' id='cReceipt'> confirmação de leitura</label>"+
+ "<span id='cCount' style='font-size:12px;color:var(--mut)'></span>");
+$("cTpl").onchange=e=>{const t=TEMPLATES[e.target.value];if(t&&e.target.value){
+ const sig="\n\n—\nRedação PiraCidade\njornalismo@piracidade.com.br · piracidade.com.br";
+ $("cBody").value=t+sig;autosave()}};
+function autosave(){localStorage.setItem("mailDraft",JSON.stringify({to:$("cTo").value,subj:$("cSubj").value,body:$("cBody").value}));
+ $("cCount").textContent=$("cBody").value.trim()?$("cBody").value.trim().split(/\s+/).length+" palavras · salvo ✓":""}
+["cTo","cSubj","cBody"].forEach(id=>$(id).addEventListener("input",autosave));
+const _send=sendMail;
+sendMail=function(){const when=$("cWhen").value;
+ if(!when){_send();localStorage.removeItem("mailDraft");return}
+ const to=$("cTo").value.trim();if(!to)return toast("Informe o destinatário para agendar");
+ msgs.unshift({id:Date.now(),f:"scheduled",from:"Para: "+to,email:$("cFrom").value,
+  subj:$("cSubj").value||"(sem assunto)",prev:$("cBody").value.slice(0,90),time:when,when:when,
+  unread:0,star:0,label:"",att:[],body:[$("cBody").value.replace(/\n/g,"<br>")]});
+ closeCompose();folder="scheduled";chip="todos";localStorage.removeItem("mailDraft");render();
+ toast("🕐 Agendado para "+when+" — dá para cancelar em Agendados")};
+try{const d=JSON.parse(localStorage.getItem("mailDraft")||"null");
+ if(d&&(d.to||d.subj||d.body)){$("cTo").value=d.to||"";$("cSubj").value=d.subj||"";$("cBody").value=d.body||"";
+  $("draftNote").textContent="Rascunho recuperado ✓"}}catch(e){}
+/* configurações avançadas: regras, densidade, notificações */
+$("drawer").insertAdjacentHTML("beforeend",
+ "<h3>Regras automáticas</h3><div class='rulebox'>"+
+ "<small>Se o remetente/assunto contém…</small><input id='rFind' placeholder='ex.: prefeitura, release, fatura'>"+
+ "<small>…então</small><select id='rDo'><option value='label:Release'>Etiquetar Release</option>"+
+ "<option value='label:Urgente'>Etiquetar Urgente</option><option value='archive'>Arquivar</option>"+
+ "<option value='star'>Estrela</option><option value='spam'>Spam</option></select>"+
+ "<button class='btn gold' onclick='addRule()'>Criar e aplicar agora</button><div id='rList'></div></div>"+
+ "<h3>Mais funções</h3>"+
+ "<div class='row2'><span>Lista compacta de verdade<br><small>Mais e-mails por tela</small></span><button class='switch' onclick=\"document.body.classList.toggle('compact');this.classList.toggle('on')\"><i></i></button></div>"+
+ "<div class='row2'><span>Notificações do navegador<br><small>Aviso de e-mail novo/urgente</small></span><button class='tool' onclick='askNotify()'>Ativar</button></div>"+
+ "<div class='row2'><span>Desfazer envio (10s)<br><small>Segura antes de sair de verdade</small></span><button class='switch on' onclick='this.classList.toggle(\"on\")'><i></i></button></div>"+
+ "<div class='row2'><span>Confirmação de leitura<br><small>Só quando você marcar no envio</small></span><span>●</span></div>"+
+ "<p style='font-size:13px;line-height:1.7'><b>Atalhos novos:</b> <span class='kbd'>J</span>/<span class='kbd'>K</span> navegar · <span class='kbd'>S</span> estrela · <span class='kbd'>U</span> não lido · <span class='kbd'>#</span> excluir</p>");
+function renderRules(){$("rList").innerHTML=rules.length?rules.map((r,i)=>
+ "<div class='row2'><span>“"+r.find+"” → "+r.act+"</span><button class='tool' onclick='delRule("+i+")'>Excluir</button></div>").join("")
+ :"<small>Nenhuma regra ainda.</small>"}
+function applyRule(r){let n=0;msgs.forEach(m=>{if((m.from+m.email+m.subj).toLowerCase().includes(r.find.toLowerCase())){
+ if(r.act.startsWith("label:"))m.label=r.act.slice(6);if(r.act==="archive"&&m.f==="inbox")m.f="archive";
+ if(r.act==="star")m.star=1;if(r.act==="spam")m.f="spam";n++}});return n}
+function addRule(){const f=$("rFind").value.trim();if(!f)return toast("Digite o que procurar");
+ const r={find:f,act:$("rDo").value};rules.push(r);localStorage.setItem("mailRules",JSON.stringify(rules));
+ const n=applyRule(r);renderRules();render();toast("⚙ Regra criada e aplicada a "+n+" e-mail(s)")}
+function delRule(i){rules.splice(i,1);localStorage.setItem("mailRules",JSON.stringify(rules));renderRules()}
+function askNotify(){if(!("Notification" in window))return toast("Navegador sem notificações");
+ Notification.requestPermission().then(p=>toast(p==="granted"?"🔔 Notificações ativadas":"Notificações não autorizadas"))}
+renderRules();
+/* atalhos novos */
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ const v=visible(),i=v.findIndex(m=>m.id===sel),k=e.key.toLowerCase();
+ if(k==="j"&&v[i+1])openMsg(v[i+1].id);if(k==="k"&&v[i-1])openMsg(v[i-1].id);
+ if(k==="s"&&sel)toggleStar(sel);if(k==="u")act("unread");if(k==="#")act("trash")});
+render();
+</script>
+
+<script>
+/* PiraCidade Mail — app multiplataforma (PWA) */
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
+ const b=document.getElementById("installBtn");if(b)b.style.display="flex"});
+window.addEventListener("appinstalled",()=>{deferredInstall=null;toast("✅ PiraCidade Mail instalado neste aparelho")});
+function installApp(){
+ if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(()=>deferredInstall=null);return}
+ const ua=navigator.userAgent||"";
+ if(/iphone|ipad|ipod/i.test(ua))toast("📱 iPhone/iPad: toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”");
+ else if(/android/i.test(ua))toast("📱 Android: menu ⋮ do navegador → “Instalar aplicativo” / “Adicionar à tela inicial”");
+ else toast("💻 PC: no Edge, menu … → Aplicativos → Instalar; no Chrome, ícone de instalar na barra de endereço");
+}
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+window.addEventListener("offline",()=>toast("📴 Sem internet — o app continua aberto com o que já carregou"));
+window.addEventListener("online",()=>toast("📶 Internet voltou"));
+if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){
+ const b=document.getElementById("installBtn");if(b)b.style.display="none";
+}
+</script>
+</body></html>

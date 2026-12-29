@@ -1,0 +1,35 @@
+{
+  "name": "PiraCidade Mail",
+  "short_name": "PiraMail",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "description": "App de e-mail do PiraCidade (teste) — Android, iPhone e PC.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071a3a",
+  "theme_color": "#071a3a",
+  "categories": [
+    "productivity",
+    "news"
+  ],
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Escrever e-mail",
+      "url": "./#escrever"
+    },
+    {
+      "name": "Caixa de entrada",
+      "url": "./#entrada"
+    }
+  ]
+}

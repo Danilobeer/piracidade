@@ -29,10 +29,10 @@
   var ads=[
    {n:'Muse',s:'da Meta',t:'Seu assistente pessoal de IA',cta:'muse.ai/join · Código S7FBUF',href:'https://muse.ai/join',g:'linear-gradient(160deg,#0A2A6B,#3b1d7a)'},
    {n:'PiraCidade',s:'',t:'Piracicaba e região, notícia todo dia',cta:'Acesse www.piracidade.com.br',href:'https://piracidade.com.br/',g:'linear-gradient(160deg,#062a4a,#0A2A6B 60%,#0e5a3a)'},
-   {n:'Novelinhas',s:'Verticais',t:'Novelas verticais todo dia',cta:'Assistir',href:'/novelinhas.html',g:'linear-gradient(160deg,#3b0764,#831843)'},
-   {n:'Editora DPCorp',s:'',t:'Livros para toda a família',cta:'Conhecer',href:'/editora.html',g:'linear-gradient(160deg,#123a8f,#0A2A6B 65%,#7a4a00)'},
-   {n:'Games DPCorp',s:'',t:'Jogos para celular e Fire TV',cta:'Jogar',href:'/games.html',g:'linear-gradient(160deg,#12082e,#1d0b4a 60%,#0b4a5a)'},
-   {n:'Arquivo Oculto',s:'',t:'Curiosidades e mistérios',cta:'Descobrir',href:'/arquivo-oculto.html',g:'linear-gradient(160deg,#030712,#1e1b4b)'}
+   {n:'Novelinhas',s:'Verticais',t:'Novelas verticais todo dia',cta:'Assistir',href:'https://danilobeer.github.io/novelinhas.html',g:'linear-gradient(160deg,#3b0764,#831843)'},
+   {n:'Editora DPCorp',s:'',t:'Livros para toda a família',cta:'Conhecer',href:'https://danilobeer.github.io/editora.html',g:'linear-gradient(160deg,#123a8f,#0A2A6B 65%,#7a4a00)'},
+   {n:'Games DPCorp',s:'',t:'Jogos para celular e Fire TV',cta:'Jogar',href:'https://danilobeer.github.io/games.html',g:'linear-gradient(160deg,#12082e,#1d0b4a 60%,#0b4a5a)'},
+   {n:'Arquivo Oculto',s:'',t:'Curiosidades e mistérios',cta:'Descobrir',href:'https://danilobeer.github.io/arquivo-oculto.html',g:'linear-gradient(160deg,#030712,#1e1b4b)'}
   ];
   var ad=ads[__houseIdx++%ads.length];
   var a=document.createElement('a');a.className='dp-house-unit';
@@ -593,8 +593,8 @@
    c.innerHTML='<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:14px">'
     +card('https://muse.ai/join','Muse da Meta','Seu assistente pessoal de IA · muse.ai/join · Código S7FBUF','linear-gradient(135deg,#0A2A6B,#3b1d7a)')
     +card('https://piracidade.com.br/','PiraCidade','Piracicaba e região, notícia todo dia','linear-gradient(135deg,#062a4a,#0e5a3a)')
-    +card('/novelinhas.html','Novelinhas Verticais','Novelas verticais todo dia','linear-gradient(135deg,#3b0764,#831843)')
-    +card('/editora.html','Editora DPCorp','Livros para toda a família','linear-gradient(135deg,#123a8f,#7a4a00)')
+    +card('https://danilobeer.github.io/novelinhas.html','Novelinhas Verticais','Novelas verticais todo dia','linear-gradient(135deg,#3b0764,#831843)')
+    +card('https://danilobeer.github.io/editora.html','Editora DPCorp','Livros para toda a família','linear-gradient(135deg,#123a8f,#7a4a00)')
     +'</div>';
   },6000);
  }
@@ -922,4 +922,4 @@
 })();
 
 /* loja3 v3: carrega a camada corretiva em todas as páginas que já incluem este arquivo */
-(function(){if(window.__piraLoja3||document.querySelector('script[src*="piracidade-loja3"]'))return;var s=document.createElement('script');s.src='/assets/js/piracidade-loja3.js?v=6';s.defer=true;document.head.appendChild(s);})();
+(function(){if(window.__piraLoja3||document.querySelector('script[src*="piracidade-loja3"]'))return;var s=document.createElement('script');s.src='/assets/js/piracidade-loja3.js?v=5';s.defer=true;document.head.appendChild(s);})();

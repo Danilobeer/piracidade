@@ -56,13 +56,13 @@
      o espaco mostra propaganda propria do grupo/Muse clicavel —
      nunca caixa vazia 'DPCorp Publicidade'. Atras do iframe: se a
      Adsterra preencher, cobre; se nao, o house aparece e clica. */
-  var house=houseAd(w,h);
+  var semTerceiros=/^\/(editora(\.html)?|games(\.html)?|iphone\/|livros\/(?!cerveja-artesanal))/.test(location.pathname); var house=houseAd(w,h);
   u.appendChild(house);
   if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Publicidade';u.appendChild(rot);}
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
   f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
-  u.appendChild(f);
+  if(!semTerceiros)u.appendChild(f);
   setTimeout(function(){
    try{
     var d=f.contentDocument;if(!d||!d.body)return;
@@ -449,7 +449,7 @@
   if(!lat.length&&!b970&&!nat)return false;
   var path=location.pathname;
   var mpF=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
-  var familiar=/^\/games(\.html)?$/.test(path)||(/^\/livros\//.test(path)&&!/cerveja-artesanal/.test(path))||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0); /* livros/Editora infantil: 970/nativo reservados */
+  var familiar=/^\/(games(\.html)?|editora(\.html)?|iphone\/?)$/.test(path)||(/^\/livros\//.test(path)&&!/cerveja-artesanal/.test(path))||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0); /* livros/Editora infantil: 970/nativo reservados */
   function encher(el,w,h,key){
    if(!el||el.querySelector('iframe')||el.querySelector('.dp-house-unit'))return;
    if(el.getAttribute('data-dp-ad')==='160x300'&&(/piracidade/.test(location.pathname)||/piracidade\.com\.br$/.test(location.hostname))){el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';var hu=houseAd(w,h);hu.classList.add('dp-house-only');var wrap=document.createElement('div');wrap.style.cssText='position:relative;width:'+w+'px;height:'+h+'px;margin:0 auto;overflow:hidden;border-radius:8px';wrap.appendChild(hu);el.appendChild(wrap);return;}
@@ -620,7 +620,7 @@
      adult ads off na conta); ficam so as laterais. Zona familiar de verdade
      exige criar/restringir categorias na conta Adsterra. */
   var mp=location.pathname.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
-  var infantil=/^\/(livros\/(?!cerveja-artesanal)|games\.html$)/.test(location.pathname)||(mp&&JOGOS_FAM.indexOf(mp[1])>=0);
+  var infantil=/^\/(livros\/(?!cerveja-artesanal)|games\.html$|editora\.html$|iphone\/)/.test(location.pathname)||(mp&&JOGOS_FAM.indexOf(mp[1])>=0);
   if(!infantil){
    var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
    wrap.style.cssText='max-width:900px;min-height:130px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
@@ -754,6 +754,63 @@
   new MutationObserver(function(){
    var h=document.querySelector('[class*="modal"] h1,[class*="modal"] h2,.materia h1');
    document.title=h&&h.textContent.trim()?(h.textContent.trim()+' | PiraCidade'):tituloOriginal;
+  }).observe(document.body,{childList:true,subtree:true});
+ });
+})();
+
+/* Novo layout loja3 29/12/2026 — adaptado ao portal real (template era placeholder):
+   preserva logo sapucaia+Pensil, noticias, modal/retorno, um banner rotulado. */
+(function(){
+ if(!/piracidade\.com\.br$/.test(location.hostname)&&!document.getElementById('pira-exato'))return;
+ if(window.__piraNovoLayout)return;window.__piraNovoLayout=1;
+ var css=[
+  ':root{--pira-azul:#0b2a4a;--pira-laranja:#f97316;--pira-raio:14px}',
+  'body{line-height:1.55}',
+  '.card,.noticia{border-radius:var(--pira-raio)!important;overflow:hidden}',
+  '.card img,.noticia img{aspect-ratio:16/10;object-fit:cover}',
+  '.categoria,[class*=categoria]{color:var(--pira-laranja)!important;font-weight:800;text-transform:uppercase;letter-spacing:.06em}',
+  '.meta{font-size:13px!important}',
+  'a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pira-laranja)!important;outline-offset:2px}',
+  '.publicidade:empty,.ad:empty{display:none!important}',
+  '@media(max-width:640px){.card h3,.noticia h3{font-size:17px;line-height:1.3}button,a{min-height:0}}',
+  '@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}',
+  '.pira-enquete{max-width:1240px;margin:26px auto;padding:20px;border:1px solid rgba(125,211,252,.35);border-radius:14px;background:rgba(11,42,74,.55);color:#eaf4ff}',
+  '.pira-enquete button{min-height:44px;padding:10px 18px;margin-right:8px;border-radius:999px;border:1px solid #7dd3fc;background:transparent;color:#fff;font-weight:700;cursor:pointer}',
+  '.pira-acoes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pira-acoes button{min-height:44px;padding:9px 16px;border-radius:999px;border:0;background:#1faa55;color:#fff;font-weight:700;cursor:pointer}.pira-acoes button:last-child{background:#12467c}'
+ ].join('\n');
+ var st=document.createElement('style');st.id='pira-novo-layout';st.textContent=css;document.head.appendChild(st);
+ document.addEventListener('DOMContentLoaded',function(){
+  /* Ver todas internas nao voltam home: apontam listagem da propria pagina/editoria */
+  document.querySelectorAll('a').forEach(function(a){
+   var t=(a.textContent||'').trim();
+   if(/^Ver todas/.test(t)&&(/^\/?$|index\.html$/.test(a.getAttribute('href')||''))&&location.pathname!=='/')a.href='/noticias.html';
+   if(t==='Arquivo na página inicial')a.href='/noticias.html';
+  });
+  /* Enquete do dia (interatividade.js loja3, voto local) */
+  if(location.pathname==='/'||location.pathname==='/index.html'){
+   var f=document.querySelector('footer');
+   if(f&&!document.querySelector('.pira-enquete')){
+    var s=document.createElement('section');s.className='pira-enquete';s.setAttribute('aria-label','Enquete do dia');
+    s.innerHTML='<h2>Enquete do dia</h2><p>Você acompanha as notícias da sua cidade todo dia?</p><button type="button">Sim</button><button type="button">Não</button><p class="meta" aria-live="polite"></p>';
+    f.parentNode.insertBefore(s,f);
+    s.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+     try{localStorage.setItem('piracidade-enquete-'+new Date().toISOString().slice(0,10),b.textContent)}catch(e){}
+     s.querySelectorAll('button').forEach(function(x){x.disabled=true});b.textContent+=' ✓ seu voto';
+     s.querySelector('[aria-live]').textContent='Voto registrado neste aparelho.';
+    })});
+   }
+  }
+  /* Compartilhar/salvar na materia aberta (modal) */
+  new MutationObserver(function(){
+   var m=document.querySelector('[class*="modal"]');if(!m||m.querySelector('.pira-acoes'))return;
+   var h=m.querySelector('h1,h2');if(!h)return;
+   var d=document.createElement('div');d.className='pira-acoes';
+   d.innerHTML='<button type="button">Compartilhar</button><button type="button">Salvar para ler depois</button>';
+   h.after(d);
+   d.children[0].addEventListener('click',function(){var dados={title:document.title,url:location.href};
+    if(navigator.share)navigator.share(dados);else window.open('https://wa.me/?text='+encodeURIComponent(dados.title+' '+dados.url),'_blank','noopener');});
+   d.children[1].addEventListener('click',function(){try{var k='piracidade-salvas',v=JSON.parse(localStorage.getItem(k)||'[]');
+    if(!v.includes(location.href))v.push(location.href);localStorage.setItem(k,JSON.stringify(v));this.textContent='Salvo ✓';}catch(e){}});
   }).observe(document.body,{childList:true,subtree:true});
  });
 })();

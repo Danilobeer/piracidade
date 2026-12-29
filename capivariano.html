@@ -239,6 +239,26 @@ main{display:flex;flex-direction:column}
 .fonte{color:var(--mut);font-size:14px;margin-top:18px}
 @media(max-width:900px){.outros{grid-template-columns:repeat(2,1fr)}.clube-faixa .seu-pira{display:none}}
 @media(max-width:680px){.clube-faixa{flex-direction:column;align-items:flex-start;padding:22px 18px}.clube-faixa h1{font-size:30px}.outros{grid-template-columns:1fr 1fr}.jogos .data{min-width:0}}
+
+/* Banner topo padrão PDF (hero Notícias/Cidades) */
+.hero-pag{background:linear-gradient(105deg,#eef6fd 0%,#f7fbff 55%,#e3f2e9 100%);border-bottom:1px solid var(--line);position:relative;padding:28px 20px 30px;overflow:hidden}
+.hero-pag .wrap{position:relative}
+.hero-pag h1{font-size:64px;line-height:1;margin:8px 0 10px;color:var(--navy);letter-spacing:-.02em}
+.hero-pag h1::after{content:"";display:block;width:110px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--green));margin-top:14px}
+.hero-pag .sub{font-size:17px;color:#33475e;max-width:520px;margin:0}
+.hero-pag .crumb{font-size:13.5px;color:var(--mut);font-weight:700;margin:0}
+.hero-pag .crumb a{color:var(--blue)}
+.hero-cap{position:absolute;right:290px;bottom:0;height:230px;width:auto;z-index:2;pointer-events:none}
+.hero-balao2{position:absolute;right:20px;top:44px;width:250px;background:#dcefff;border-radius:16px;padding:18px 20px;color:var(--navy);z-index:3}
+.hero-balao2 b{font-size:20px;line-height:1.25;display:block}
+.hero-balao2 p{color:#33475e;font-size:14.5px;margin:6px 0 0}
+.hero-balao2::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#dcefff}
+.hero-pag .escudo{width:110px;height:110px;object-fit:contain;float:left;margin:6px 22px 10px 0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 8px 28px rgba(4,30,66,.12)}
+.hero-pag .kicker{color:var(--blue);font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase;margin:0}
+.hero-pag .clube-atalhos{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;clear:left}
+.hero-pag .clube-atalhos a{background:var(--navy);color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;text-decoration:none}
+@media(max-width:1100px){.hero-cap{right:18px;height:62%}.hero-balao2{position:relative;right:auto;top:auto;width:auto;margin:16px 0 0}.hero-pag{padding-bottom:0}.hero-cap{position:static;height:190px;display:block;margin:14px auto 0}}
+@media(max-width:680px){.hero-pag h1{font-size:40px}.hero-pag .escudo{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -282,19 +302,18 @@ main{display:flex;flex-direction:column}
 </header>
 
 
-<main class="wrap" id="conteudo">
-<section class="clube-faixa" aria-labelledby="clube-nome">
+<section class="hero-pag"><div class="wrap"><p class="crumb"><a href="index.html">Início</a> › <a href="esporte.html">Esporte</a> › <b>Clube</b></p>
 <img class="escudo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Capivariano_FC.png/250px-Capivariano_FC.png" alt="Escudo do Capivariano" loading="lazy" decoding="async">
 <div>
 <p class="kicker">Aba exclusiva · Esporte · Capivari</p>
 <h1 id="clube-nome">Capivariano</h1>
-<p>Leão da Sorocabana · desde 1918 · Paulistão A1 + Copa do Brasil 2027</p>
+<p class="sub">Leão da Sorocabana · desde 1918 · Paulistão A1 + Copa do Brasil 2027</p>
 <nav class="clube-atalhos" aria-label="Seções do clube">
 <a href="#noticias">Notícias</a><a href="#jogos">Jogos</a><a href="#historia">História</a>
 </nav>
 </div>
-<img class="seu-pira" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade" loading="lazy" decoding="async">
-</section>
+
+<img class="hero-cap" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"><div class="hero-balao2"><b>Capivara repórter traz as notícias da cidade</b><p>Informação com credibilidade, do jeito que Piracicaba gosta.</p></div></div></section> <main class="wrap" id="conteudo">
 
 <article class="destaque destaque-clube" id="destaque">
 <a href="#noticias"><div class="corpo"><span class="cat esporte">Paulistão A1</span>

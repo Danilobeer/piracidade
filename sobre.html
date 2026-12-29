@@ -262,6 +262,26 @@ main{display:flex;flex-direction:column}
 .erro404{text-align:center;padding:44px 20px 10px}.erro404 .cod{font-size:clamp(64px,12vw,120px);font-weight:900;color:var(--navy);line-height:1}
 .erro404 h1{color:var(--navy);font-size:clamp(28px,5vw,42px);margin:8px 0}.erro404 p{color:var(--mut);max-width:560px;margin:0 auto 20px}
 .erro404 a.btn{background:var(--blue);color:#fff;font-weight:900;border-radius:999px;padding:13px 24px;display:inline-block;margin:6px;min-height:48px}
+
+/* Banner topo padrão PDF (hero Notícias/Cidades) */
+.hero-pag{background:linear-gradient(105deg,#eef6fd 0%,#f7fbff 55%,#e3f2e9 100%);border-bottom:1px solid var(--line);position:relative;padding:28px 20px 30px;overflow:hidden}
+.hero-pag .wrap{position:relative}
+.hero-pag h1{font-size:64px;line-height:1;margin:8px 0 10px;color:var(--navy);letter-spacing:-.02em}
+.hero-pag h1::after{content:"";display:block;width:110px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--green));margin-top:14px}
+.hero-pag .sub{font-size:17px;color:#33475e;max-width:520px;margin:0}
+.hero-pag .crumb{font-size:13.5px;color:var(--mut);font-weight:700;margin:0}
+.hero-pag .crumb a{color:var(--blue)}
+.hero-cap{position:absolute;right:290px;bottom:0;height:230px;width:auto;z-index:2;pointer-events:none}
+.hero-balao2{position:absolute;right:20px;top:44px;width:250px;background:#dcefff;border-radius:16px;padding:18px 20px;color:var(--navy);z-index:3}
+.hero-balao2 b{font-size:20px;line-height:1.25;display:block}
+.hero-balao2 p{color:#33475e;font-size:14.5px;margin:6px 0 0}
+.hero-balao2::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#dcefff}
+.hero-pag .escudo{width:110px;height:110px;object-fit:contain;float:left;margin:6px 22px 10px 0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 8px 28px rgba(4,30,66,.12)}
+.hero-pag .kicker{color:var(--blue);font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase;margin:0}
+.hero-pag .clube-atalhos{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;clear:left}
+.hero-pag .clube-atalhos a{background:var(--navy);color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;text-decoration:none}
+@media(max-width:1100px){.hero-cap{right:18px;height:62%}.hero-balao2{position:relative;right:auto;top:auto;width:auto;margin:16px 0 0}.hero-pag{padding-bottom:0}.hero-cap{position:static;height:190px;display:block;margin:14px auto 0}}
+@media(max-width:680px){.hero-pag h1{font-size:40px}.hero-pag .escudo{width:84px;height:84px}}
 </style></head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
@@ -283,8 +303,7 @@ main{display:flex;flex-direction:column}
 <a href="index.html">Início</a><a href="noticias.html">Notícias</a><a href="piracicaba.html">Cidade — Piracicaba</a><a href="cidades.html">Região — 25 cidades</a><a href="cultura.html">Cultura</a><a href="esporte.html">Esporte</a><a href="economia.html">Economia</a><a href="saude.html">Saúde</a><a href="educacao.html">Educação</a><a href="videos.html">Vídeos</a><a href="eventos.html">Eventos</a><a href="radar-de-prazos.html">Radar de prazos</a><a href="giro-de-domingo.html">Giro de domingo</a><a href="arquivo.html">Arquivo de notícias</a><a href="sobre.html">Quem somos</a><a href="contato.html">Contato</a><a href="contato.html#anuncie">Anuncie</a>
 </nav></header>
 <div class="searchbar" id="busca"><div class="wrap"><form action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"><button type="submit">Buscar</button></form></div></div>
-<main class="wrap" id="conteudo">
-<div class="page-h"><div><h1>Sobre o PiraCidade</h1><p>Jornal digital de Piracicaba e das 24 cidades da região. Veículo privado, sem vínculo com a Prefeitura.</p></div><div><p class="crumb"><a href="index.html">Início</a> › <b>Quem somos</b></p></div></div>
+<section class="hero-pag"><div class="wrap"><p class="crumb"><a href="index.html">Início</a> › <b>Quem somos</b></p><h1>Sobre o PiraCidade</h1><p class="sub">Jornal digital de Piracicaba e das 24 cidades da região. Veículo privado, sem vínculo com a Prefeitura.</p><img class="hero-cap" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"><div class="hero-balao2"><b>Capivara repórter traz as notícias da cidade</b><p>Informação com credibilidade, do jeito que Piracicaba gosta.</p></div></div></section> <main class="wrap" id="conteudo">
 <div class="stats4">
 <div class="stat4"><b>25</b><span>cidades com cobertura</span></div>
 <div class="stat4"><b id="stat-acervo">—</b><span>notícias no arquivo</span></div>

@@ -16,8 +16,44 @@
    Adsterra. Olhar Atento e livros/Editora infantil: sem Muse tambem. */
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
- /* PiraCidade 29/12/2026: publicidade de terceiros OCULTA por decisao do Danilo; so house/Anuncie. */
- if(/(^|\.)piracidade\.com\.br$/.test(location.hostname))return;
+ /* PiraCidade 29/12/2026: publicidade de terceiros OCULTA por decisao do Danilo; so house/Anuncie.
+    Correcao 30/12/2026 (anuncios vazios): o retorno antecipado deixava os
+    espacos reservados com placeholder visivel. Agora preenche TODOS os
+    slots existentes so com propaganda propria do portal, sem rede de
+    terceiros, sem caixa nova e sem mudar o tamanho reservado. */
+ if(/(^|\.)piracidade\.com\.br$/.test(location.hostname)){
+  var __piraAds=[
+   {n:'Anuncie no PiraCidade',t:'Sua marca para Piracicaba e as 24 cidades da região',cta:'Falar com a equipe',href:'/contato.html',g:'linear-gradient(160deg,#04173f,#0a55d6 65%,#19b6f2)'},
+   {n:'Manda pra gente',t:'Buraco, reclamação ou pauta do seu bairro? Conta pra gente',cta:'Enviar agora',href:'/manda-pra-gente.html',g:'linear-gradient(160deg,#ff7a00,#ff9500 55%,#ffb300)'},
+   {n:'@piracidade.pira',t:'Só Piracicaba: notícias, XV e serviços, todo dia',cta:'Seguir no Instagram',href:'https://www.instagram.com/piracidade.pira/',g:'linear-gradient(160deg,#062a4a,#0A2A6B 60%,#0e5a3a)'},
+   {n:'Concursos',t:'Material grátis de estudo na aba Concursos do portal',cta:'Estudar grátis',href:'/concursos.html',g:'linear-gradient(160deg,#123a8f,#0A2A6B 65%,#7a4a00)'}
+  ],__piraIdx=0;
+  var __piraFill=function(){
+   document.querySelectorAll('[data-dp-ad],.rail .ad,.ad.banner,.ad.ad-nativo,.ad.ad-970').forEach(function(el){
+    if(el.querySelector('.dp-house-unit,iframe'))return;
+    var tam=(el.getAttribute('data-dp-ad')||'').match(/(\d+)x(\d+)/);
+    var w=tam?+tam[1]:(el.classList.contains('ad-nativo')?970:728);
+    var h=tam?+tam[2]:(el.classList.contains('ad-nativo')?250:90);
+    var ad=__piraAds[__piraIdx++%__piraAds.length];
+    var wrap=document.createElement('div');
+    wrap.style.cssText='position:relative;width:100%;max-width:'+w+'px;margin:0 auto;aspect-ratio:'+w+'/'+h+';overflow:hidden;border-radius:12px';
+    var a=document.createElement('a');a.className='dp-house-unit';a.href=ad.href;
+    if(ad.href.indexOf('http')===0){a.target='_blank';a.rel='noopener';}
+    a.setAttribute('aria-label','Publicidade: '+ad.n+' — '+ad.t);
+    var largo=w>=600,alto=h>=500;
+    a.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:'+(alto?'14px':'7px')
+     +';color:#fff;text-align:center;padding:14px 12px;box-sizing:border-box;text-decoration:none;font-family:system-ui,sans-serif;background:'+ad.g;
+    a.innerHTML='<span style="position:absolute;top:5px;left:8px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Publicidade</span>'
+     +'<span style="font-size:'+(largo?'30px':alto?'26px':'21px')+';font-weight:800;line-height:1.08">'+ad.n+'</span>'
+     +(h>=150?'<span style="font-size:13.5px;line-height:1.35;opacity:.95;max-width:92%">'+ad.t+'</span>':'')
+     +'<span style="background:#FFD23F;color:#0A2A6B;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;line-height:1.25">'+ad.cta+'</span>';
+    wrap.appendChild(a);el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';el.appendChild(wrap);
+   });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__piraFill);else __piraFill();
+  setTimeout(__piraFill,1200);
+  return;
+ }
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
  var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482 reservada: banner final virou house Muse em 28/12/2026 */
  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];

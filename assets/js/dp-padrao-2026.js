@@ -71,7 +71,7 @@
    '<a href="/engenharia.html">Engenharia</a><a href="/privacidade.html">Segurança e privacidade</a></nav>'+
    '<div class="dp-rodape-col"><strong>Contato e redes</strong>'+
    '<a href="/contato.html">Página de contato</a>'+
-   '<a href="mailto:grupodpcore@gmail.com">grupodpcore@gmail.com</a>'+
+   '<a href="mailto:contato@piracidade.com.br">contato@piracidade.com.br</a>'+
    '<a href="https://www.instagram.com/grupodpcorp" target="_blank" rel="noopener">Instagram @grupodpcorp</a>'+
    '<a href="https://www.youtube.com/@grupodpcorp" target="_blank" rel="noopener">YouTube @grupodpcorp</a>'+
    '<p>São Paulo, SP, Brasil · <span data-dp-clock></span></p></div>'+

@@ -376,7 +376,7 @@ if(!ESP.length){document.getElementById('destaque-esp').innerHTML='<div class="c
 var d=ESP[0];
 document.getElementById('destaque-esp').innerHTML='<a href="'+link(d)+'"><div class="foto">'+foto(d)+'<span class="tag">Destaque · Esporte</span><span class="tag cidade-tag">📍 '+esc(cidade(d))+' · SP</span></div><img loading="lazy" decoding="async" class="hero-capivara" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"><div class="corpo"><h2>'+esc(d.title)+'</h2><p>'+esc(resumo(d))+'</p><p class="meta">Por <b>Redação PiraCidade</b> · '+esc(rel(d.date))+' ('+esc(d.date)+')</p></div></a>';
 document.getElementById('lado-lista').innerHTML=ESP.slice(1,5).map(function(n,i){return '<li><span class="n">'+(i+1)+'</span><div><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></li>'}).join('');
-var _cf=0;function card(n){_cf++;var comFoto=_cf<=4;return '<article class="card'+(comFoto?'':' sem-foto')+'">'+(comFoto?'<a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true">'+foto(n)+'</a>':'')<div class="corpo"><span class="cat esporte">Esporte</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><p>'+esc(resumo(n))+'</p><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></article>'}
+var _cf=0;function card(n){_cf++;var comFoto=_cf<=4;return '<article class="card'+(comFoto?'':' sem-foto')+'">'+(comFoto?'<a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true">'+foto(n)+'</a>':'')+'<div class="corpo"><span class="cat esporte">Esporte</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><p>'+esc(resumo(n))+'</p><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></article>'}
 var lista=ESP.slice(5),pos=0,btn=document.getElementById('mais-esp'),grid=document.getElementById('ultimas-esp');
 function lote(){var l=lista.slice(pos,pos+8);pos+=l.length;grid.innerHTML+=l.map(card).join('');if(pos>=lista.length)btn.style.display='none'}
 document.getElementById('contagem').textContent=ESP.length+' notícia(s) de esporte no arquivo do PiraCidade';
@@ -391,5 +391,11 @@ document.getElementById('busca-esp').onsubmit=function(e){e.preventDefault();
 });
 </script>
 
+<script>
+setTimeout(function(){var d=document.getElementById('destaque-esp');
+if(d&&/Carregando o destaque/.test(d.textContent)){
+d.innerHTML='<div class="corpo" style="position:static;background:none;color:inherit;padding:22px 26px"><h2>Esporte</h2><p>Não foi possível carregar o destaque agora.</p><p><a href="arquivo.html?q=esporte">Abrir o arquivo de notícias de esporte ›</a></p></div>';
+var c=document.getElementById('contagem');if(c)c.textContent='Destaque indisponível no momento.';}},3000);
+</script>
 </body>
 </html>

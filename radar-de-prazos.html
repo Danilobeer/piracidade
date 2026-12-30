@@ -323,17 +323,19 @@ const PRAZOS=[{"cidade": "Araras", "categoria": "Esporte", "prazo": "2026-12-30"
 const lista=document.getElementById('lista');
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function dias(p){const h=new Date();h.setHours(0,0,0,0);const t=new Date(p.prazo+'T00:00:00');return Math.round((t-h)/86400000)}
-function falta(p){const d=dias(p);const txt=d===0?'vence HOJE':d===1?'falta 1 dia':'faltam '+d+' dias';const cls=d<=2?'urgente':d<=7?'perto':'ok';return '<span class="falta '+cls+'">'+txt+'</span>'}
-function comoSeguro(t){var e=esc(t);return e.replace(/&lt;a href=&quot;(https:\/\/[^&" ]+)&quot;[^&]*&gt;([^&]*)&lt;\/a&gt;/g,function(m,u,txt){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+txt+'</a>'})}
+function falta(p){if(encerrado(p))return '<span class="falta encerrado" style="background:#6b7280;color:#fff;border-radius:999px;padding:2px 10px;font-weight:800">Encerrado</span>';const d=dias(p);const txt=d===0?'vence HOJE':d===1?'falta 1 dia':'faltam '+d+' dias';const cls=d<=2?'urgente':d<=7?'perto':'ok';return '<span class="falta '+cls+'">'+txt+'</span>'}
+function comoSeguro(t){var e=esc(t);return e.replace(/&lt;a href=&quot;(https:\/\/[^&" ]+)&quot;.*?&gt;([^&]*)&lt;\/a&gt;/g,function(m,u,txt){var dom=u.replace(/^https:\/\//,'').split('/')[0];var rot=(txt&&txt.indexOf(dom.replace(/^www\./,''))>-1)?txt:dom;return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+esc(rot)+'</a>'})}
+function fimPrazo(p){var base=new Date(p.prazo+'T23:59:59');var hs=String(p.hora||'').match(/(\d{1,2})h(\d{2})?/g);if(hs&&hs.length){var ult=hs[hs.length-1].match(/(\d{1,2})h(\d{2})?/);base=new Date(p.prazo+'T'+String(ult[1]).padStart(2,'0')+':'+(ult[2]||'00')+':00')}return base}
+function encerrado(p){return new Date()>fimPrazo(p)}
 function render(){
  const q=document.getElementById('busca-prazo').value.toLowerCase();
  const cid=document.getElementById('cidade').value, cat=document.getElementById('cat').value;
- const vigentes=PRAZOS.filter(p=>dias(p)>=0);
+ const vigentes=PRAZOS.filter(p=>!encerrado(p));
  document.getElementById('st-total').textContent=vigentes.length;
  document.getElementById('st-7').textContent=vigentes.filter(p=>dias(p)<=7).length;
  document.getElementById('st-cid').textContent=new Set(vigentes.map(p=>p.cidade)).size;
- const itens=vigentes.filter(p=>(!cid||p.cidade===cid)&&(!cat||p.categoria===cat)&&(!q||(p.titulo+' '+p.cidade+' '+p.categoria+' '+p.quem).toLowerCase().includes(q)));
- lista.innerHTML=itens.length?itens.map(p=>'<article class="prazo-card"><img class="card-thumb" data-tema="bib-cidade-avenida-rio-01.webp" alt="" loading="lazy" decoding="async"><div class="topo"><span class="cidade">'+esc(p.cidade)+'</span><span class="cat2">'+esc(p.categoria)+'</span></div><h2>'+esc(p.titulo)+'</h2><div class="prazo-box">Prazo: <b>'+esc(p.prazo_fmt)+'</b>'+(p.hora?' · '+esc(p.hora):'')+falta(p)+'</div><p><b>Quem pode:</b> '+esc(p.quem)+'</p><p><b>Como fazer:</b> '+comoSeguro(p.como)+'</p><a class="btn" href="materia.html?id='+encodeURIComponent(p.slug)+'">Ver matéria completa</a></article>').join('')
+ const itens=PRAZOS.filter(p=>(!cid||p.cidade===cid)&&(!cat||p.categoria===cat)&&(!q||(p.titulo+' '+p.cidade+' '+p.categoria+' '+p.quem).toLowerCase().includes(q))).sort((a,b)=>(encerrado(a)-encerrado(b))||(encerrado(a)?fimPrazo(b)-fimPrazo(a):fimPrazo(a)-fimPrazo(b)));
+ lista.innerHTML=itens.length?itens.map(p=>'<article class="prazo-card"><img class="card-thumb" data-tema="bib-cidade-avenida-rio-01.webp" alt="" loading="lazy" decoding="async"><div class="topo"><span class="cidade">'+esc(p.cidade)+'</span><span class="cat2">'+esc(p.categoria)+'</span></div><h2>'+esc(p.titulo)+'</h2><div class="prazo-box">Prazo: <b>'+esc(p.prazo_fmt)+'</b>'+(p.hora?' · '+esc(p.hora):'')+falta(p)+'</div><p><b>Quem pode:</b> '+esc(p.quem)+'</p><p><b>Como fazer:</b> '+comoSeguro(p.como)+'</p><a class="btn" href="materia.html?id='+encodeURIComponent(p.slug)+'">Ver matéria completa</a> <a href="'+esc(p.link_materia||('https://piracidade.com.br/#'+p.slug))+'">piracidade.com.br</a></article>').join('')
   :'<div class="vazio">Nenhum prazo com esse filtro. Limpe a busca para ver todos.</div>';
 }
 ['busca-prazo','cidade','cat'].forEach(id=>document.getElementById(id).addEventListener('input',render));

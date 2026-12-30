@@ -186,7 +186,7 @@ footer form{display:flex;gap:8px}footer input{flex:1;min-width:0;font:inherit;pa
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="assets/piracidade-final.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><style id="correcao-voltar-materia">#pira-voltar{display:inline-flex;align-items:center;gap:8px;background:#0b6fa3;color:#fff!important;font-weight:800;border-radius:999px;padding:10px 18px;margin:14px 0 4px;min-height:44px}#pira-voltar:hover{background:#072c5e;text-decoration:none}html,body{overflow-x:clip}img{max-width:100%}</style></head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
@@ -489,5 +489,21 @@ montaLeiaTambem(n);
 })();
 </script>
 <script src="assets/js/piracidade-loja3.js?v=6"></script>
-</body>
+<script id="retorno-materia">
+document.addEventListener('DOMContentLoaded',function(){
+ try{
+  var url=sessionStorage.getItem('pira-retorno-url');
+  var ref=document.referrer&&new URL(document.referrer).origin===location.origin?document.referrer:'';
+  var destino=url||ref;
+  if(!destino)return;
+  var a=document.createElement('a');a.id='pira-voltar';a.href=destino;a.textContent='\u2190 Voltar para a lista de notícias';
+  a.addEventListener('click',function(e){
+    if(ref&&history.length>1){e.preventDefault();sessionStorage.setItem('pira-retornando','1');history.back();}
+    else{sessionStorage.setItem('pira-retornando','1');}
+  });
+  var main=document.querySelector('main')||document.body;
+  main.insertBefore(a,main.firstChild);
+ }catch(e){}
+});
+</script></body>
 </html>

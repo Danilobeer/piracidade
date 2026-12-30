@@ -884,10 +884,7 @@
   '.ad,.dp-ad-banner-970{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#64748b!important}',
   '.pira-v2-ad{max-width:970px;margin:14px auto;padding:10px 16px;border:1px solid #e2e8f0;background:#f8fafc;color:#64748b;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-radius:10px}',
   '.pira-v2-ad a{color:#0369a1;font-weight:800;letter-spacing:0;text-transform:none;font-size:15px;text-decoration:none;display:block;margin-top:4px}',
-  '.pira-v2-agora{display:flex;gap:14px;align-items:center;background:#f4f6f9;padding:8px 22px;font-size:13px;color:#0b2a4a}',
-  '.pira-v2-agora b{background:#dc2626;color:#fff;padding:5px 12px;border-radius:5px;white-space:nowrap}',
-  '.pira-v2-agora span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-  '@media(max-width:700px){.pira-v2-agora span{display:none}#pira-exato header{justify-content:center}}'
+  '@media(max-width:700px){#pira-exato header{justify-content:center}}'
  ].join('\n');
  if(ehXV){css='.pira-v2-ad{max-width:970px;margin:14px auto;padding:10px 16px;border:1px solid #333;background:#111;color:#aaa;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.pira-v2-ad a{color:#fff;font-weight:800;letter-spacing:0;text-transform:none;font-size:15px;text-decoration:none;display:block;margin-top:4px}#pira-exato .rail,.ad-rail,.dp-ad-lateral,.lateral{display:none!important}';}
  var st=document.createElement('style');st.id='pira-v2-branco';st.textContent=css;document.head.appendChild(st);
@@ -901,19 +898,10 @@
   document.querySelectorAll('#pira-exato .hero h1,#pira-exato .hero .sub').forEach(function(e){e.style.setProperty('text-shadow','none','important')});
   if(eh404){document.querySelectorAll('.ad,.dp-ad-banner-970,.dp-adsterra,.rail,.ad-rail,.dp-ad-lateral,.lateral,.dp-ad-modal').forEach(function(e){e.style.display='none'});return;}
   if(institucional){document.querySelectorAll('.ad.native,.ad.ad-nativo,.adnat,.dp-adsterra').forEach(function(e){e.style.display='none'});}
-  /* faixa AGORA NA REGIAO na home, manchete real da pagina */
-  if((path==='/'||path==='/index.html')&&!document.querySelector('.pira-v2-agora')){
-   var h=document.querySelector('#pira-exato .hero h1,main h1,h1');
-   var hd=document.querySelector('#pira-exato header,header,.topbar');
-   if(h&&hd){var ag=document.createElement('div');ag.className='pira-v2-agora';
-    ag.innerHTML='<b>⚡ AGORA NA REGIÃO</b><span></span><a href="/noticias.html">Ver mais ›</a>';
-    ag.querySelector('span').textContent=h.textContent.trim();
-    hd.after(ag);}
-  }
   /* 3o espaco do mapa (home/noticias/editorias): house discreto no fluxo,
-     abaixo do cabecalho/faixa, rotulado Publicidade */
+     abaixo do cabecalho, rotulado Publicidade */
   if(tres&&!document.querySelector('.pira-v2-ad')){
-   var ref=document.querySelector('.pira-v2-agora')||document.querySelector('#pira-exato header,header,.topbar');
+   var ref=document.querySelector('#pira-exato header,header,.topbar');
    if(ref){var ad=document.createElement('div');ad.className='pira-v2-ad';ad.setAttribute('aria-label','Publicidade');
     ad.innerHTML='Publicidade<a href="/contato.html">Anuncie no PiraCidade — sua marca para Piracicaba e região</a>';
     ref.after(ad);}

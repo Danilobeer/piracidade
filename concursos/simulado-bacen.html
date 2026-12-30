@@ -108,11 +108,11 @@
     </div>
 
     <div class="acoes">
-      <a id="btnEmail" class="btn" href="mailto:grupodpcore@gmail.com?subject=Redacao%20para%20correcao%20-%20Simulado%20BACEN">✉️ Enviar redação por e-mail</a>
+      <a id="btnEmail" class="btn" href="mailto:contato@piracidade.com.br?subject=Redacao%20para%20correcao%20-%20Simulado%20BACEN">✉️ Enviar redação por e-mail</a>
       <button id="btnCopiar" type="button" class="sec">📋 Copiar texto da redação</button>
     </div>
     <p id="msgCopia" aria-live="polite"></p>
-    <p style="color:var(--muted)">O botão de e-mail abre seu aplicativo de e-mail com destinatário <strong>grupodpcore@gmail.com</strong>, assunto e texto já preenchidos. Você revisa e confirma o envio.</p>
+    <p style="color:var(--muted)">O botão de e-mail abre seu aplicativo de e-mail com destinatário <strong>contato@piracidade.com.br</strong>, assunto e texto já preenchidos. Você revisa e confirma o envio.</p>
   </section>
 </main>
 
@@ -236,7 +236,7 @@ function atualizarRedacao(){
     "\n\nRedação:\n" + (textoEl.value || "(escreva sua redação no simulado antes de enviar)") +
     "\n\n— Enviado pelo protótipo local do simulado (Nomeiaê).";
   document.getElementById("btnEmail").href =
-    "mailto:grupodpcore@gmail.com?subject=" + encodeURIComponent("Redação para correção — Simulado BACEN") +
+    "mailto:contato@piracidade.com.br?subject=" + encodeURIComponent("Redação para correção — Simulado BACEN") +
     "&body=" + encodeURIComponent(corpo);
 }
 textoEl.addEventListener("input", atualizarRedacao);

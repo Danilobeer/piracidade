@@ -340,6 +340,6 @@ document.addEventListener('DOMContentLoaded',function(){
  var b=document.getElementById('btn-busca'); b&&b.addEventListener('click',function(){var s=document.getElementById('busca'); if(s)s.classList.toggle('open')});
  function fotos(){var T=window.PIRACIDADE_TEMAS||{},K=Object.keys(T),us={};document.querySelectorAll('[data-tema-bg]').forEach(function(el){var u=T[el.getAttribute('data-tema-bg')];if(u)el.style.backgroundImage='url('+u+')';});document.querySelectorAll('img[data-tema]').forEach(function(im){var n=im.getAttribute('data-tema');if(T[n]&&im.getAttribute('src')!==T[n])im.src=T[n];});}
  fotos(); setTimeout(fotos,600); setTimeout(fotos,1800);
- var nf=document.getElementById('news-form'); nf&&nf.addEventListener('submit',function(e){e.preventDefault();var em=nf.email.value;location.href='mailto:grupodpcore@gmail.com?subject='+encodeURIComponent('Assinar notícias PiraCidade')+'&body='+encodeURIComponent('Quero receber as notícias. E-mail: '+em);});
+ var nf=document.getElementById('news-form'); nf&&nf.addEventListener('submit',function(e){e.preventDefault();var em=nf.email.value;location.href='mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias PiraCidade')+'&body='+encodeURIComponent('Quero receber as notícias. E-mail: '+em);});
 });
 </script></body></html>

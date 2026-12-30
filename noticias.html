@@ -260,7 +260,7 @@ main{display:flex;flex-direction:column}
 <span class="sp"></span>
 <span class="redes"><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads</a></span>
 <form class="top-search" action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"><button type="submit">Buscar</button></form>
-<a class="btn-assine" href="#assinar">Assine</a>
+<a class="btn-assine" href="#assinar">Receber notícias (grátis)</a>
 </div></div>
 
 <header class="mast"><div class="wrap">
@@ -298,11 +298,11 @@ main{display:flex;flex-direction:column}
 </form></div></div>
 
 
-<div class="ticker"><div class="wrap"><span class="rot">⚡ AGORA</span><div class="itens" id="ticker-itens"></div><a class="vermais" href="arquivo.html">Ver mais ›</a></div></div>
+<div class="ticker"><div class="wrap"><span class="rot">ÚLTIMAS</span><div class="itens" id="ticker-itens"></div><a class="vermais" href="arquivo.html">Ver mais ›</a></div></div>
 <section class="hero-pag"><div class="wrap">
 <p class="crumb"><a href="index.html">Início</a> › <b>Notícias</b></p>
 <h1>Notícias</h1>
-<p class="sub">Acompanhe as principais informações de Piracicaba e região, atualizadas em tempo real. Arquivo completo com 1.001 notícias.</p>
+<p class="sub">Acompanhe as principais informações de Piracicaba e região, com data e hora de publicação. Arquivo completo com 1.001 notícias.</p>
 <img loading="lazy" decoding="async" class="hero-cap" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade">
 <div class="hero-balao2"><b>Capivara repórter traz as notícias da cidade</b><p>Informação com credibilidade, do jeito que Piracicaba gosta.</p><a href="sobre.html">Saiba mais ›</a></div>
 </div></section>
@@ -351,7 +351,7 @@ var gav=document.getElementById('gaveta'),hamb=document.getElementById('hamb'),m
 function alternaMenu(o2){var o=gav.classList.toggle('open');hamb.setAttribute('aria-expanded',o);if(mi)mi.setAttribute('aria-expanded',o);if(o)gav.querySelector('a').focus();else if(o2)o2.focus()}
 hamb.onclick=function(){alternaMenu(hamb)};if(mi)mi.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});alternaMenu(mi)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gav.classList.contains('open'))alternaMenu(hamb)});
-function assina(form,res){if(!form)return;form.onsubmit=function(e){e.preventDefault();var em=form.email.value;if(res)res.textContent='Abrindo seu e-mail para confirmar a assinatura…';location.href='mailto:grupodpcore@gmail.com?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)}}
+function assina(form,res){if(!form)return;form.onsubmit=function(e){e.preventDefault();var em=form.email.value;if(res)res.textContent='Abrindo seu e-mail para confirmar a assinatura…';location.href='mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)}}
 assina(document.getElementById('news-form'),document.getElementById('news-res'));
 
 var A=window.PIRACIDADE_HOME||[],T=window.PIRACIDADE_HOME_TEMA||{};

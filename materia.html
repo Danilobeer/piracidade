@@ -297,7 +297,7 @@ function ligaNewsletter(formId,resId){
   var f=document.getElementById(formId);if(!f)return;
   f.onsubmit=function(e){e.preventDefault();
     var res=document.getElementById(resId);
-    res.innerHTML='Quase lá: <a href="mailto:grupodpcore@gmail.com?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'">toque aqui para confirmar pelo seu e-mail</a> — é só enviar a mensagem.';
+    res.innerHTML='Quase lá: <a href="mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'">toque aqui para confirmar pelo seu e-mail</a> — é só enviar a mensagem.';
   };
 }
 ligaNewsletter('news-form','news-res');

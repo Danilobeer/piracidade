@@ -443,7 +443,7 @@ document.getElementById('busca-cidade').onsubmit=function(e){e.preventDefault();
 /* newsletter (mesmo destino da home) */
 function assina(form,resEl){if(!form)return;form.onsubmit=function(e){e.preventDefault();var em=form.email.value;
  if(resEl)resEl.textContent='Abrindo seu e-mail para confirmar a assinatura…';
- location.href='mailto:grupodpcore@gmail.com?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)};}
+ location.href='mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)};}
 assina(document.getElementById('news-form'),document.getElementById('news-res'));
 assina(document.getElementById('news-faixa-form'),document.getElementById('news-faixa-res'));
 /* arte das cidades: carrega o pacote de binários só quando os cards chegam perto da tela */

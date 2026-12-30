@@ -346,7 +346,7 @@ if(mi)mi.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});alternaMe
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gav.classList.contains('open'))alternaMenu(hamb)});
 function assina(form,resEl){if(!form)return;form.onsubmit=function(e){e.preventDefault();var em=form.email.value;
  if(resEl)resEl.textContent='Abrindo seu e-mail para confirmar a assinatura…';
- location.href='mailto:grupodpcore@gmail.com?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)};}
+ location.href='mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)};}
 assina(document.getElementById('news-form'),document.getElementById('news-res'));
 assina(document.getElementById('news-faixa-form'),document.getElementById('news-faixa-res'));
 function fotos(){var T=window.PIRACIDADE_TEMAS||{};document.querySelectorAll('img[data-tema]').forEach(function(im){var u=T[im.getAttribute('data-tema')];if(u&&!im.src)im.src=u;});}

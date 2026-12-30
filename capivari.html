@@ -183,7 +183,38 @@ footer form{display:flex;gap:8px}footer input{flex:1;min-width:0;font:inherit;pa
 @media(max-width:680px){.cards{grid-template-columns:1fr;gap:12px}.card{flex-direction:row;align-items:stretch}.card .foto{width:118px;flex:none;aspect-ratio:auto}.card .corpo{padding:11px 13px}.card h3{font-size:15px}.card p{display:none}.destaque .corpo{padding:16px 18px 20px}}
 </style>
 <link rel="stylesheet" href="assets/piracidade-final.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"><style id="correcao-cidades-2026-12-30">
+/* Correção layout cidades (modelo Piracicaba) 30/12/2026: topo sem corte, hero compacto, notícia mais cedo no celular */
+html,body{overflow-x:clip}img{max-width:100%}
+.topbar .wrap{min-height:0;padding-top:6px;padding-bottom:6px;row-gap:6px}
+.top-search{display:none}.top-search input{width:170px;min-height:36px;padding:7px 14px}.top-search button{min-height:36px}
+.btn-assine{padding:6px 16px}
+.mast-row{min-height:96px}.mast .logo{height:84px;width:auto;object-fit:contain;background:transparent}
+.hero-grid{padding:28px 20px 0;align-items:center}
+.hero-cidades h1{font-size:clamp(44px,6vw,76px)}
+.swoosh{margin-bottom:14px}.hero-sub{margin-bottom:16px}
+.selos{margin-bottom:14px;gap:24px}.migalha{margin-bottom:18px}
+.hero-mascote{min-height:250px}.hero-mascote img{height:270px}
+.balao{max-width:255px;padding:13px 16px}.balao b{font-size:19px}
+.ad{margin:16px auto}.ad-970 .slot,.ad-728 .slot{min-height:90px}
+.destaque .foto{aspect-ratio:16/7}
+.destaque .foto img,.card .foto img{background:linear-gradient(135deg,var(--navy2),var(--blue))}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-mascote{min-height:0}.hero-mascote img{height:190px}.balao{position:static;max-width:300px;margin-right:10px}}
+@media(max-width:680px){
+ .mast-row{min-height:82px}.mast .logo{height:70px}
+ .hero-grid{padding:18px 14px 0;gap:6px}
+ .hero-cidades h1{font-size:42px;margin:10px 0 4px}
+ .swoosh{height:7px;margin-bottom:10px}
+ .hero-sub{font-size:16px;margin-bottom:12px}
+ .selos{gap:10px 16px;margin-bottom:10px}.selo{gap:8px}.selo .ic{width:36px;height:36px;font-size:17px}.selo b{font-size:13.5px}.selo span{font-size:12px}
+ .migalha{margin-bottom:12px;font-size:13px}
+ .hero-mascote{display:flex!important;flex-direction:row!important;justify-content:center;align-items:center;gap:8px;padding-bottom:6px}.hero-mascote img{height:118px;flex:none}
+ .balao{flex:1;max-width:none;padding:10px 12px;margin-right:0}.balao b{font-size:15px}.balao p{font-size:12.5px}
+ .ad-970 .slot,.ad-728 .slot{max-width:100%;min-height:90px}
+ .destaque .foto{aspect-ratio:16/9}.destaque .corpo{padding:16px}
+ section.bloco{margin:20px 0}
+}
+</style></head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
@@ -333,5 +364,16 @@ if(btn)btn.onclick=function(){
 };
 });
 </script>
-</body>
+<script id="retorno-cidade">
+document.addEventListener('DOMContentLoaded',function(){
+ try{
+  var y=sessionStorage.getItem('pira-retorno-y'),flag=sessionStorage.getItem('pira-retornando');
+  if(flag&&y){sessionStorage.removeItem('pira-retornando');setTimeout(function(){window.scrollTo(0,parseInt(y,10)||0)},60);}
+  document.querySelectorAll('a[href^="materia.html"]').forEach(function(a){a.addEventListener('click',function(){
+    sessionStorage.setItem('pira-retorno-url',location.pathname+location.search);
+    sessionStorage.setItem('pira-retorno-y',String(window.scrollY||0));
+  });});
+ }catch(e){}
+});
+</script></body>
 </html>

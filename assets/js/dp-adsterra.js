@@ -98,7 +98,7 @@
   u.appendChild(house);
   if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Publicidade';u.appendChild(rot);}
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
-  f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   /* Fase 1 performance + decisao Danilo: terceiros ocultos = nao carregar iframe/rede/cookies ate politica aprovada. House continua. */
   var TERCEIROS_ATIVOS=false;
@@ -459,7 +459,7 @@
   if(semBannerFinal||document.querySelector('.dp-ad-banner-970'))return;
   var bw2=document.createElement('div');bw2.className='dp-ad-banner-970';bw2.setAttribute('aria-label','Publicidade');
   bw2.style.cssText='width:728px;max-width:calc(100vw - 28px);height:118px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;display:flex;flex-direction:column;align-items:flex-start;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
-  bw2.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9;align-self:center">Espaço reservado para anúncio · Publicidade 728 × 90</small>';
+  bw2.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9;align-self:center">Publicidade · 728 × 90</small>';
   var alvoB=document.querySelector('.dp-adsterra,.ad.native,.ad.ad-nativo,.adnat,.dp-rodape-grupo,footer');
   if(alvoB&&alvoB.parentNode)alvoB.parentNode.insertBefore(bw2,alvoB);else document.body.appendChild(bw2);
   bw2.appendChild(unidadeMuse(728,90)); /* banner final = house Muse (28/12/2026), mesmo tamanho de antes */

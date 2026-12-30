@@ -240,7 +240,7 @@ main{display:flex;flex-direction:column}
 @media(max-width:680px){.page-head h1{font-size:38px}.clubes-grid{grid-template-columns:1fr}.crumb{text-align:left}.esp-hero .destaque h2{font-size:24px;max-width:100%}.esp-hero .destaque p{max-width:100%}.hero-capivara{display:none}}
 </style>
 <link rel="stylesheet" href="assets/piracidade-final.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=5"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
@@ -273,7 +273,7 @@ main{display:flex;flex-direction:column}
 </div>
 </div>
 <nav class="tabs" id="menu-mobile" aria-label="Seções">
-<a href="index.html">Início</a><a href="noticias.html">Notícias</a><a href="piracicaba.html">Cidade</a><a href="videos.html">Vídeos</a><a href="eventos.html">Eventos</a><a href="cidades.html">Região</a><a href="esporte.html">Esporte</a><a href="radar-de-prazos.html">Serviço</a><a href="contato.html#anuncie">Anuncie</a> ›
+<a href="index.html">Início</a><a href="noticias.html">Notícias</a><a href="piracicaba.html">Cidade</a><a href="videos.html">Vídeos</a><a href="eventos.html">Eventos</a><a href="cidades.html">Região</a><a href="esporte.html">Esporte</a><a href="radar-de-prazos.html">Serviço</a><a href="manda-pra-gente.html">Manda pra gente</a><a href="contato.html#anuncie">Anuncie</a> ›
 </nav>
 <nav class="drawer" id="gaveta" aria-label="Menu completo">
 <a href="index.html">Início</a><a href="noticias.html">Notícias</a><a href="piracicaba.html">Cidade — Piracicaba</a><a href="cidades.html">Região — 25 cidades</a><a href="cultura.html">Cultura</a><a href="esporte.html">Esporte</a><a href="economia.html">Economia</a><a href="saude.html">Saúde</a><a href="educacao.html">Educação</a><a href="concursos.html">Concursos</a><a href="videos.html">Vídeos</a><a href="eventos.html">Eventos</a><a href="radar-de-prazos.html">Radar de prazos</a><a href="giro-de-domingo.html">Giro de domingo</a><a href="arquivo.html">Arquivo de notícias</a><a href="sobre.html">Quem somos</a><a href="contato.html">Contato</a><a href="contato.html#anuncie">Anuncie</a>
@@ -297,7 +297,7 @@ main{display:flex;flex-direction:column}
 <h2 class="sec-h" id="h-clubes">⚽ Clubes da região</h2>
 <p class="contagem">Abas exclusivas dos times da cobertura PiraCidade</p>
 <div class="clubes-grid">
-<a class="clube-card" href="xv.html"><small>Nhô Quim · Piracicaba</small><b>XV de Piracicaba</b><p>XV estreia na Copinha dia 4 de janeiro contra o Ceará, em Guarulhos; na A2, estreia em 16 de janeiro contra o Osasco Sporting.</p><span>Abrir aba exclusiva →</span></a>
+<a class="clube-card" href="xv.html"><small>Nhô Quim · Piracicaba</small><b>XV de Piracicaba</b><p>XV venceu o Rio Claro por 1 a 0 em jogo-treino no Barão (30/12). Copinha dia 4 de janeiro contra o Ceará, em Guarulhos; A2 estreia em 16 de janeiro contra o Osasco Sporting.</p><span>Abrir aba exclusiva →</span></a>
 <a class="clube-card" href="inter-de-limeira.html"><small>Leão da Paulista · Limeira</small><b>Inter de Limeira</b><p>Leão na Série B: acesso ao Brasileiro de 2027 e estreia na A2 em 16 de janeiro, contra o Ituano, no Limeirão.</p><span>Abrir aba exclusiva →</span></a>
 <a class="clube-card" href="capivariano.html"><small>Leão da Sorocabana · Capivari</small><b>Capivariano</b><p>Capivari na elite: único da região no Paulistão A1, estreia contra o Palmeiras em 9 de janeiro, no Carlos Colnaghi.</p><span>Abrir aba exclusiva →</span></a>
 <a class="clube-card" href="velo-clube.html"><small>Galo Vermelho · Rio Claro</small><b>Velo Clube</b><p>Velão na A2: estreia contra a Portuguesa Santista em 17 de janeiro; depois recebe a Inter e visita o XV.</p><span>Abrir aba exclusiva →</span></a>
@@ -365,7 +365,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gav.classLi
 var nf=document.getElementById('news-form');
 if(nf)nf.onsubmit=function(e){e.preventDefault();var em=nf.email.value;
  document.getElementById('news-res').textContent='Abrindo seu e-mail para confirmar a assinatura…';
- location.href='mailto:grupodpcore@gmail.com?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)};
+ location.href='mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias do PiraCidade')+'&body='+encodeURIComponent('Quero assinar as notícias do PiraCidade. Meu e-mail: '+em)};
 /* filtro esporte real do acervo */
 var RE=/esporte|futebol|vôlei|basquete|corrida|atletismo|natação|judô|futsal|triatlon|handebol|skate|tênis de mesa|copinha|\bxv\b|inter de limeira|capivariano|velo clube|união são joão|limeirão|bolsa esportiva|jogos da melhor idade|interpraias|atletas|paratletas|arquibancadas do estádio|quadra do jardim/i;
 var FORA=/mural|festa das crianças|fiacom|olimpíada brasileira de matemática|câmara de conchal pauta/i;
@@ -376,7 +376,7 @@ if(!ESP.length){document.getElementById('destaque-esp').innerHTML='<div class="c
 var d=ESP[0];
 document.getElementById('destaque-esp').innerHTML='<a href="'+link(d)+'"><div class="foto">'+foto(d)+'<span class="tag">Destaque · Esporte</span><span class="tag cidade-tag">📍 '+esc(cidade(d))+' · SP</span></div><img loading="lazy" decoding="async" class="hero-capivara" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"><div class="corpo"><h2>'+esc(d.title)+'</h2><p>'+esc(resumo(d))+'</p><p class="meta">Por <b>Redação PiraCidade</b> · '+esc(rel(d.date))+' ('+esc(d.date)+')</p></div></a>';
 document.getElementById('lado-lista').innerHTML=ESP.slice(1,5).map(function(n,i){return '<li><span class="n">'+(i+1)+'</span><div><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></li>'}).join('');
-function card(n){return '<article class="card"><a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true">'+foto(n)+'</a><div class="corpo"><span class="cat esporte">Esporte</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><p>'+esc(resumo(n))+'</p><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></article>'}
+var _cf=0;function card(n){_cf++;var comFoto=_cf<=4;return '<article class="card'+(comFoto?'':' sem-foto')+'">'+(comFoto?'<a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true">'+foto(n)+'</a>':'')<div class="corpo"><span class="cat esporte">Esporte</span><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><p>'+esc(resumo(n))+'</p><span class="meta">'+esc(rel(n.date))+' · '+esc(cidade(n))+'</span></div></article>'}
 var lista=ESP.slice(5),pos=0,btn=document.getElementById('mais-esp'),grid=document.getElementById('ultimas-esp');
 function lote(){var l=lista.slice(pos,pos+8);pos+=l.length;grid.innerHTML+=l.map(card).join('');if(pos>=lista.length)btn.style.display='none'}
 document.getElementById('contagem').textContent=ESP.length+' notícia(s) de esporte no arquivo do PiraCidade';
@@ -385,7 +385,7 @@ lote();btn.onclick=lote;
 document.getElementById('busca-esp').onsubmit=function(e){e.preventDefault();
  var q=document.getElementById('busca-esp-input').value.trim().toLowerCase();if(!q)return;
  var achou=ESP.filter(function(n){return (n.title+' '+cidade(n)).toLowerCase().indexOf(q)>-1});
- grid.innerHTML=achou.length?achou.map(card).join(''):'<p>Nenhuma notícia de esporte encontrada para “'+esc(q)+'”. <a href="arquivo.html?q='+encodeURIComponent(q)+'">Buscar em todo o arquivo ›</a></p>';
+ _cf=0;grid.innerHTML=achou.length?achou.map(card).join(''):'<p>Nenhuma notícia de esporte encontrada para “'+esc(q)+'”. <a href="arquivo.html?q='+encodeURIComponent(q)+'">Buscar em todo o arquivo ›</a></p>';
  document.getElementById('contagem').textContent=achou.length+' resultado(s) para “'+q+'” no esporte';
  btn.style.display='none';grid.scrollIntoView({behavior:'smooth'})};
 });

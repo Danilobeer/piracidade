@@ -7016,17 +7016,17 @@ html,body{background:#f7f4ec!important;color:#14243a!important}
 .card img{transition:transform .45s ease}
 .card:hover img{transform:scale(1.06)}
 .card figcaption{font-size:11px;opacity:.75}
-#editorias-icones{display:flex;gap:14px;overflow-x:auto;padding:16px 4px;scrollbar-width:none}
+#editorias-icones{display:flex!important;min-height:116px;gap:14px;overflow-x:auto;padding:16px 4px;scrollbar-width:none}
 #editorias-icones a{flex:0 0 auto;text-align:center;text-decoration:none;color:inherit;width:86px;position:relative}
 #editorias-icones .circulo{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:#0a2a6b;color:#f5b301;display:flex;align-items:center;justify-content:center;border:2px solid #f5b301}
 #editorias-icones svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#editorias-icones small{display:block;font-size:12px;font-weight:700;line-height:1.15}
+#editorias-icones small{display:block;font-size:12px;font-weight:700;line-height:1.15;color:#0a2a6b}
 #grafico-home{background:#04102f;color:#fff;border-radius:18px;padding:20px;margin:22px auto;max-width:1014px}
-#grafico-home h2{margin:0 0 4px;font-size:22px}
+#grafico-home h2{margin:0 0 4px;font-size:22px;color:#fff!important}
 #grafico-home p{margin:0 0 14px;opacity:.85;font-size:13px}
 #grafico-home .barra{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
 #grafico-home .trilho{background:rgba(255,255,255,.14);border-radius:8px;height:18px;position:relative}
-#grafico-home .fill{background:linear-gradient(90deg,#f5b301,#ffd34d);height:100%;border-radius:8px;width:0;transition:width .9s ease}
+#grafico-home .fill{display:block;background:linear-gradient(90deg,#f5b301,#ffd34d);height:100%;border-radius:8px;width:0;transition:width .9s ease}
 #grafico-home .media{font-size:12px;opacity:.85;margin-top:10px;border-top:1px dashed rgba(255,255,255,.4);padding-top:8px}
 @media(max-width:640px){#grafico-home .barra{grid-template-columns:96px 1fr 30px}}
 </style>
@@ -7046,8 +7046,8 @@ var ED=[
 ];
 var nav=document.createElement("nav");nav.id="editorias-icones";nav.setAttribute("aria-label","Editorias");
 nav.innerHTML=ED.map(function(e){return '<a href="'+e[1]+'"><span class="circulo"><svg viewBox="0 0 24 24" aria-hidden="true">'+e[2]+'</svg></span><small>'+e[0]+'</small></a>'}).join("");
-var ticker=document.querySelector(".ticker");
-if(ticker&&ticker.parentNode){ticker.parentNode.insertBefore(nav,ticker.nextSibling)}
+var ancora=[].slice.call(document.querySelectorAll("h2")).filter(function(h){return h.textContent.trim()==="Manchetes"&&h.offsetHeight>0})[0];
+if(ancora){var caixa=document.createElement("div");caixa.id="design-caixa";caixa.style.cssText="display:block;max-width:1014px;margin:0 auto;padding:0 12px";caixa.appendChild(nav);var sec=ancora.closest("section")||ancora;sec.parentNode.insertBefore(caixa,sec)}
 else{var h=document.querySelector("header");if(h&&h.parentNode)h.parentNode.insertBefore(nav,h.nextSibling)}
 
 /* --- Grafico: contagem real de cards por editoria na home, com media --- */
@@ -7060,11 +7060,10 @@ try{
  if(pares.length>2){
   var max=pares[0][1],media=pares.reduce(function(s,p){return s+p[1]},0)/pares.length;
   var sec=document.createElement("section");sec.id="grafico-home";
-  sec.innerHTML="<h2>Em foco na home</h2><p>Matérias em destaque agora, por editoria (contagem desta página).</p>"+
+  sec.innerHTML="<h2 style=\"color:#fff\">Em foco na home</h2><p style=\"color:#d7e9f7\">Matérias por editoria no acervo carregado nesta página.</p>"+
    pares.map(function(p){return '<div class="barra"><span>'+p[0]+'</span><span class="trilho"><span class="fill" data-w="'+Math.round(p[1]/max*100)+'"></span></span><b>'+p[1]+'</b></div>'}).join("")+
    '<div class="media">Média das editorias em foco: '+media.toFixed(1).replace(".",",")+' matérias</div>';
-  var ult=document.getElementById("ultimas")||document.querySelector("#ex-ultimas");
-  if(ult&&ult.parentNode)ult.parentNode.insertBefore(sec,ult);else document.body.appendChild(sec);
+  var caixa2=document.getElementById("design-caixa");if(caixa2)caixa2.appendChild(sec);else document.body.appendChild(sec);
   requestAnimationFrame(function(){sec.querySelectorAll(".fill").forEach(function(f){f.style.width=f.dataset.w+"%"})});
  }
 }catch(e){}

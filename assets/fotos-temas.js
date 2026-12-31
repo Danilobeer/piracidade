@@ -50,6 +50,11 @@ function run(){
     fig.appendChild(im);a.insertBefore(fig,a.firstChild);
   });
   /* 2) resolve todas as fotos de matéria em ordem, sem repetir na página */
+  /* pira-fix-ordem 31/12: topo da home primeiro, arquivo depois (sem repetir foto no visível) */
+  document.querySelectorAll('a.card[data-img]').forEach(function(a){
+    var u=escolher(a.getAttribute('data-img'),tituloDe(a));
+    if(u){a.style.setProperty('background-image','url('+u+')','important');a.style.setProperty('background-size','cover','important');a.style.setProperty('background-position','center','important')}
+  });
   document.querySelectorAll('img[data-tema]').forEach(function(im){
     var card=im.closest('article')||im.parentElement;
     var u=escolher(im.getAttribute('data-tema'),tituloDe(card));
@@ -60,10 +65,6 @@ function run(){
     if(!chave&&!host)return;
     var u=escolher(chave,tituloDe(host));
     if(u){fg.style.backgroundImage='url('+u+')';fg.style.backgroundSize='cover';fg.style.backgroundPosition='center'}
-  });
-  document.querySelectorAll('a.card[data-img]').forEach(function(a){
-    var u=escolher(a.getAttribute('data-img'),tituloDe(a));
-    if(u){a.style.setProperty('background-image','url('+u+')','important');a.style.setProperty('background-size','cover','important');a.style.setProperty('background-position','center','important')}
   });
   var slug=(location.pathname.split('/').pop()||'').replace('.html','');
   var CIDADES={'piracicaba':'rio-ponte.webp','limeira':'bib-cidade-avenida-rio-01.webp','rio-claro':'praca-centro-historico.webp','araras':'praca-pessoas.webp','sao-pedro':'serra-cidade.webp','aguas-de-sao-pedro':'parque-lago.webp','analandia':'serra-cidade.webp','capivari':'rio-ponte.webp','charqueada':'corrego-verde.webp','conchal':'rua-bairro.webp','cordeiropolis':'praca-centro-historico.webp','corumbatai':'estrada-terra-mata.webp','elias-fausto':'rua-bairro-2.webp','engenheiro-coelho':'canavial.webp','ipeuna':'serra-cidade.webp','iracemapolis':'praca-pessoas.webp','leme':'bib-cidade-avenida-rio-01.webp','mombuca':'rua-bairro.webp','pirassununga':'pirassununga-rio-cachoeira-emas.webp','rafard':'praca-centro-historico.webp','rio-das-pedras':'rio-ponte.webp','saltinho':'corrego-verde.webp','santa-cruz-da-conceicao':'igreja-praca.webp','santa-gertrudes':'praca-pessoas.webp','santa-maria-da-serra':'serra-cidade.webp'};

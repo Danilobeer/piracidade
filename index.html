@@ -623,6 +623,14 @@ html,body{background:#f7f4ec!important;color:#14243a!important}
   ao carregar, o JS monta const NOTICIAS a partir desses cards e renderiza a
   interface. Nao congelar noticia em array JS. -->
 <section class="grade" id="noticias" hidden aria-hidden="true">
+      <article class="card" id="sao-pedro-orcamento-2027-318-milhoes" data-cat="economia" data-cidades="sao-pedro" data-img-cidade="sao-pedro" data-img="sao-pedro-orcamento-2027-2026-12-30.webp">
+        <figure class="card-img" role="img" aria-label="Imagem ilustrativa de escola e unidade de saúde ao entardecer em São Pedro"><figcaption>Imagem ilustrativa</figcaption></figure>
+        <div class="card-top"><span class="tag">São Pedro · Economia</span><time datetime="2026-12-30T22:49:00-03:00">30/12/2026 às 22:49</time></div>
+        <h3>São Pedro terá orçamento de R$ 318,4 milhões em 2027</h3>
+        <p>São Pedro começa 2027 com orçamento previsto de R$ 318.436.860,00. O valor é R$ 42,5 milhões maior que o orçamento inicialmente aprovado para 2026, de R$ 275,9 milhões — um crescimento de 15,4%. Os números estão na Lei Orçamentária Anual (LOA), sancionada pelo prefeito Thiago Silva e publicada na edição de 22 de dezembro do Diário Oficial do Município. A divulgação do detalhamento foi feita em 30 de dezembro. Educação, saúde e saneamento somam cerca de R$ 226 milhões, o equivalente a 71% de todo o orçamento previsto para 2027. A educação fica com a maior fatia: R$ 95,5 milhões. Em seguida vem a saúde, com R$ 89,8 milhões. Juntas, as duas áreas terão R$ 12,5 milhões a mais que no orçamento inicial de 2026. O destaque percentual é o saneamento, cuja previsão sobe de R$ 25,1 milhões para R$ 40,7 milhões, crescimento de 62,3%. A gestão ambiental também avança: R$ 9,5 milhões previstos, 56,3% acima do orçamento inicial do ano anterior. O planejamento ainda reserva R$ 22,8 milhões para urbanismo, R$ 6,7 milhões para assistência social e R$ 4,9 milhões para esporte e lazer. A cultura terá ampliação de 36,2% e ultrapassa R$ 1 milhão. As despesas de capital — obras e aquisição de equipamentos — passam de R$ 27,4 milhões para R$ 37,3 milhões, alta de 35,9%. A LOA orienta a aplicação dos recursos ao longo de 2027, observadas a arrecadação efetiva e as prioridades do planejamento: os valores são previsão e dependem do que a cidade realmente arrecadar.</p>
+        <ul class="pontos"><li>Orçamento 2027: R$ 318.436.860, alta de 15,4% sobre o inicial de 2026</li><li>Educação R$ 95,5 milhões e saúde R$ 89,8 milhões lideram</li><li>Saneamento sobe 62,3%, para R$ 40,7 milhões</li><li>Educação, saúde e saneamento concentram 71% do total</li><li>LOA publicada em 22/12/2026; detalhamento divulgado em 30/12/2026</li></ul>
+        <p class="credito">Com informações da Lei Orçamentária Anual de São Pedro para 2027, publicada no Diário Oficial do Município em 22 de dezembro de 2026, e da Câmara Municipal de São Pedro. <a href="https://www.camarasaopedro.sp.gov.br/noticia/print-noticia/2875/loa/" target="_blank" rel="noopener">Ler na fonte original</a> Arte própria PiraCidade, criada com IA; cena ilustrativa, não é foto real de São Pedro.</p>
+      </article>
       <article class="card" id="sao-pedro-mais-de-tres-novos-negocios-por-dia-2026" data-cat="economia" data-cidades="sao-pedro" data-img-cidade="sao-pedro" data-img="sao-pedro-novos-negocios-2026-12-30.webp">
         <figure class="card-img" role="img" aria-label="Imagem ilustrativa de rua comercial movimentada de São Pedro ao entardecer, com lojas e restaurantes"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">São Pedro · Economia</span><time datetime="2026-12-30T22:10:00-03:00">30/12/2026 às 22:10</time></div>
@@ -6886,7 +6894,7 @@ if(all){
   busca.className='busca-cidade';busca.type='search';busca.placeholder='Buscar cidade…';busca.setAttribute('aria-label','Buscar cidade');
   all.parentNode.insertBefore(busca,all);
   all.innerHTML=P.cities.map(function(c){
-    return '<a href="/'+c.slug+'.html" data-nome="'+esc(c.name.toLowerCase())+'" aria-label="Notícias de '+esc(c.name)+'" style="background-image:linear-gradient(100deg,rgba(4,18,48,.94) 30%,rgba(4,18,48,.55)),url('+c.flag+')">'
+    return '<a href="/'+c.slug+'.html" data-nome="'+esc(c.name.toLowerCase())+'" aria-label="Notícias de '+esc(c.name)+'" style="background-image:linear-gradient(100deg,rgba(4,18,48,.96) 42%,rgba(4,18,48,.18) 78%),url('+c.flag+')">'
      +'<img class="band" src="'+c.flag+'" alt="" loading="lazy" onerror="this.remove()">'
      +'<span class="info"><b>'+esc(c.name)+'</b><small>Notícias da cidade</small></span><span aria-hidden="true">→</span></a>';
   }).join('');
@@ -6957,4 +6965,43 @@ html,body{background:#f7f4ec!important;color:#14243a!important}
 .v2-concursos .nomeiae-logo{height:74px;width:auto;max-width:82%;display:block;margin:0 0 10px}
 @media(max-width:640px){.nomeiae-faixa{flex-direction:column;align-items:flex-start;margin:18px 12px}.nomeiae-faixa .nomeiae-logo{height:84px}}
 </style>
-</body></html>
+<style id="correcao-reauditoria-2026-12-30">
+/* Prévia corrigida — NÃO publicada, aguardando aprovação do Danilo */
+/* 1 Em destaque hoje: título em largura total, lista abaixo */
+#pira-exato .rank{display:block!important}
+#pira-exato .rank h3{font-size:19px!important;margin:0 0 6px!important}
+/* 2 Subtítulos e links de seção legíveis no creme */
+.sec-sub,.sub,.ver-todas,#pira-exato .sec-head p,#pira-exato .sec-head a{color:#2c4a7c!important}
+#pira-exato h2+p{color:#2c4a7c!important}
+/* 3 Cards 25 cidades: bandeira visível à direita, selo sem caixa branca */
+#pira-exato .allcities a{background-size:cover!important;background-position:right center!important}
+#pira-exato .allcities img.band{background:#fff;border:1px solid #ffffff55;border-radius:4px;object-fit:contain}
+/* 4 Faixa Nomeiaê clara: logo legível, texto navy */
+.nomeiae-faixa{background:linear-gradient(120deg,#fff7e0,#eaf2ff)!important;border:1px solid #d8c98a!important;color:#0b1226!important}
+#pira-exato .nomeiae-faixa h3,.nomeiae-faixa h3{color:#0b1226!important}
+#pira-exato .muted{color:#2c4a7c!important}
+#pira-exato .sec>a{color:#1d5fb8!important;font-weight:700}
+.nomeiae-faixa p{color:#24365e!important}
+.nomeiae-faixa .kicker{color:#8a6400!important}
+/* 5 Chips cidades sem corte seco */
+.chips-cidades,.cidades-chips{scrollbar-width:none}
+</style>
+<style id="correcao-itens-5-6-2026-12-30">
+/* Item 5: cards Manchetes/Ultimas sem foto duplicada/fantasma.
+   Causa: CSS posterior recolocava background-size:cover no card e gradiente
+   transparente no bloco de texto, exibindo a mesma foto atras do texto. */
+#pira-exato .grid .card,#pira-exato .grid .card,#pira-exato .g4 .card{background-image:none!important;background:#0a1b3d!important;overflow:hidden!important}
+#pira-exato .grid .card:before{display:none!important}
+#pira-exato .grid .card .card-img{display:block;margin:0;min-height:0!important;aspect-ratio:16/9;background-size:cover;background-position:center;flex:0 0 auto}
+#pira-exato .grid .card .in{flex:1 1 auto;background:#0a1b3d!important;padding:13px 14px 15px!important;width:100%}
+#pira-exato .grid .card .in h3{color:#fff!important}
+#pira-exato .grid .card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-height:0!important}
+#pira-exato .grid .card .previa-img{display:block!important;width:100%;aspect-ratio:16/9;background-size:cover;background-position:center;flex:0 0 auto}
+#pira-exato .grid .card .in{position:relative!important;background:#0a1b3d!important;opacity:1!important}
+/* Item 6: chips de cidades com indicacao de rolagem.
+   Fade na borda direita + seta fixa; rolagem horizontal mantida. */
+#pira-exato .chips{position:relative}
+#pira-exato .chips-view{overflow-x:auto!important;scrollbar-width:none;padding-right:34px;mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)!important}
+#pira-exato .chips-view::-webkit-scrollbar{display:none}
+#pira-exato .chips:after{content:'\203A';position:absolute;right:2px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:20px;font-weight:800;line-height:24px;text-align:center;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:2}
+</style></body></html>

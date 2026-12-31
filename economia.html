@@ -265,7 +265,17 @@ nav.main a[aria-current]{background:linear-gradient(90deg,#129bd8,#19b6e8);color
  .page-h-desc{border-left:0;padding-left:0}.page-h-desc p{font-size:15px}
 }
 </style><link rel="stylesheet" href="assets/piracidade-final.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"><style id="pira-fix-mob-20261230">
+@media(max-width:760px){
+ .maislidas h2{display:flex!important;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap!important;font-size:24px!important}
+ .maislidas h2 a{white-space:nowrap!important;font-size:14px!important}
+ .page-h-desc{max-width:74%!important}
+ .hero-mascote img{max-height:240px!important}
+ .manda-pra-gente-banner>div{flex-wrap:wrap!important;padding:12px 14px!important;gap:10px!important}
+ .manda-pra-gente-banner img{width:56px!important;height:56px!important}
+ .manda-pra-gente-banner strong{font-size:1.05rem!important}
+}
+</style></head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
 <span>📍 <b>Piracicaba, SP</b></span><span class="sep">|</span><span id="data-hoje"></span>
@@ -332,7 +342,7 @@ nav.main a[aria-current]{background:linear-gradient(90deg,#129bd8,#19b6e8);color
 </nav>
 
 
-<script src="assets/piracidade-temas-data.js"></script><script src="assets/fotos-temas.js?v=1"></script>
+<script src="assets/piracidade-temas-data.js"></script><script src="assets/fotos-temas.js?v=2"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
  var d=document.getElementById('data-hoje'); if(d)d.textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});

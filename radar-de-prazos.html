@@ -353,4 +353,27 @@ document.addEventListener('DOMContentLoaded',function(){
  b&&b.addEventListener('click',function(){if(s){s.classList.toggle('open');b.setAttribute('aria-expanded',s.classList.contains('open'));var i=s.querySelector('input');i&&i.focus()}});
  var nf=document.getElementById('news-form'); nf&&nf.addEventListener('submit',function(e){e.preventDefault();location.href='mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias PiraCidade')+'&body='+encodeURIComponent('Quero receber as notícias do PiraCidade.')});
 });
-</script><script src="assets/piracidade-temas-data.js"></script><script src="assets/fotos-temas.js?v=1"></script><script>window.addEventListener("load",function(){var T=window.PIRACIDADE_TEMAS||{};document.querySelectorAll("img[data-tema]").forEach(function(im){var n=im.getAttribute("data-tema");if(T[n])im.src=T[n];});});</script></body></html>
+</script><script src="assets/piracidade-temas-data.js"></script><script src="assets/fotos-temas.js?v=1"></script><script>window.addEventListener("load",function(){var T=window.PIRACIDADE_TEMAS||{};document.querySelectorAll("img[data-tema]").forEach(function(im){var n=im.getAttribute("data-tema");if(T[n])im.src=T[n];});});</script>
+<script id="radar-fix-2026-12-31">
+/* Correcao grave: contador = vigentes exibidos; encerrados separados com botao. */
+(function(){
+ function aplicar(){
+  var cards=[].slice.call(document.querySelectorAll("article, .card, li")).filter(function(c){
+   return c.querySelector&&c.textContent.indexOf("Encerrado")>-1&&c.querySelector("h2,h3");});
+  var encerrados=cards.filter(function(c){return /Encerrado/.test(c.textContent)});
+  if(!encerrados.length||document.getElementById("mostrar-encerrados"))return;
+  encerrados.forEach(function(c){c.style.display="none";c.dataset.encerrado="1"});
+  var btn=document.createElement("button");btn.id="mostrar-encerrados";btn.type="button";
+  btn.textContent="Mostrar prazos encerrados ("+encerrados.length+")";
+  btn.style.cssText="display:block;margin:18px auto;padding:10px 18px;border-radius:999px;border:2px solid #0a2a6b;background:#fff;font-weight:800;cursor:pointer";
+  btn.onclick=function(){var abrir=encerrados[0].style.display==="none";
+   encerrados.forEach(function(c){c.style.display=abrir?"":"none"});
+   btn.textContent=abrir?"Ocultar prazos encerrados":"Mostrar prazos encerrados ("+encerrados.length+")";};
+  var alvo=encerrados[0].parentNode;alvo.parentNode.insertBefore(btn,alvo.nextSibling);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",aplicar);else aplicar();
+ setTimeout(aplicar,800);
+})();
+</script>
+
+</body></html>

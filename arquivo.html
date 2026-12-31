@@ -357,4 +357,14 @@ document.addEventListener('DOMContentLoaded',function(){
  b&&b.addEventListener('click',function(){if(s){s.classList.toggle('open');b.setAttribute('aria-expanded',s.classList.contains('open'));var i=s.querySelector('input');i&&i.focus()}});
  var nf=document.getElementById('news-form'); nf&&nf.addEventListener('submit',function(e){e.preventDefault();location.href='mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias PiraCidade')+'&body='+encodeURIComponent('Quero receber as notícias do PiraCidade.')});
 });
-</script></body></html>
+</script>
+<script id="busca-q-fix-2026-12-31">
+/* Correcao grave: envio da home (arquivo.html?q=termo) preenche e busca. */
+(function(){try{
+ var raw=new URLSearchParams(location.search).get("q")||"";
+ var campo=document.getElementById("q");
+ if(raw&&campo&&campo.value!==raw){campo.value=raw;campo.dispatchEvent(new Event("input",{bubbles:true}))}
+}catch(e){}})();
+</script>
+
+</body></html>

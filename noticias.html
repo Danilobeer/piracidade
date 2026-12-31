@@ -250,7 +250,32 @@ main{display:flex;flex-direction:column}
 @media(max-width:680px){.grid-not{grid-template-columns:1fr}.grid-not .destaque2{grid-column:span 1}.cidades-grid{grid-template-columns:1fr}.hero-pag h1{font-size:40px}.destaque2 h2{font-size:23px}.filtros select,.filtros input{flex:1}}
 </style>
 <link rel="stylesheet" href="assets/piracidade-final.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"><style id="mobile-fix-2026-12-31">
+/* Mobile legivel 1 coluna (31/12/2026, print Danilo) - so responsivo, sem redesenhar */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,table{max-width:100%}
+@media(max-width:760px){
+ body{font-size:17px}
+ .wrap{padding:0 14px!important;max-width:100%!important}
+ #grade,.grade,.cards{grid-template-columns:1fr!important;display:grid!important;gap:18px!important}
+ .card,.destaque2{width:100%!important;max-width:100%!important;flex-direction:column!important}
+ .card .foto{width:100%!important;flex:none!important}
+ .card .foto,.destaque2 .foto{aspect-ratio:16/9!important;height:auto!important}
+ .card h3{font-size:20px!important;line-height:1.3!important}
+ .destaque2 h2{font-size:26px!important;line-height:1.25!important}
+ .card p,.destaque2 p{font-size:16px!important;line-height:1.55!important}
+ .hero-pag h1,h1{font-size:40px!important;line-height:1.1!important}
+ .mast-row{flex-wrap:wrap!important;min-height:0!important;gap:10px!important}
+ .mast .logo{height:72px!important}
+ nav.main{overflow-x:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch}
+ nav.main a{white-space:nowrap}
+ .topbar .wrap{gap:8px!important;font-size:12px}
+ footer .wrap,footer .cols,.foot-grid{grid-template-columns:1fr!important;display:grid!important;gap:22px!important}
+ [class*=ad-],[class*=anuncio],[id*=ad-]{max-width:100%!important;overflow:hidden!important}
+ .hero-cap{max-height:220px!important;width:auto!important}
+}
+</style>
+</head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar"><div class="wrap">
@@ -334,6 +359,7 @@ main{display:flex;flex-direction:column}
 
 
 <script src="assets/home-dados.js?v=4" defer></script>
+<script src="assets/piracidade-temas-data.js?v=1" defer></script>
 <script>
 /* manchetes de 30/12/2026 extraidas da home (titulo/link/data) */
 document.addEventListener('DOMContentLoaded',function(){
@@ -364,7 +390,30 @@ function assina(form,res){if(!form)return;form.onsubmit=function(e){e.preventDef
 assina(document.getElementById('news-form'),document.getElementById('news-res'));
 
 var A=window.PIRACIDADE_HOME||[],T=window.PIRACIDADE_HOME_TEMA||{};
-function foto(n){return n.foto||T[n.cat]||T.cidade||''}
+var __usadas={};
+var __POOL=[[/desvio|sp-?191|estrada|patrolamento|rodovia/,['bib-transito-rodovia-01.webp','pavimentacao.webp','rodovia.webp','rua-carros.webp','estrada-terra-mata.webp']],
+[/piscina|parque|verao/,['piscina.webp','parque-lago.webp','quadra.webp','esporte-pista.webp']],
+[/dengue|saude|hospital|santa-casa|ambulatorio|bebe|neonatal|ubs|vacina/,['ubs.webp','bib-saude-clinica-01.webp','vacinacao.webp','ambulancia.webp','saude-cadeira-rodas.webp','ambulancia-cena.webp']],
+[/calor|alerta-vermelho|36|temperatura|peixe/,['calor-sombra.webp','bib-tempo-calor-tempestade-01.webp','corrego-verde.webp','rio-ponte.webp']],
+[/festa|virada|show|fogos|cultura/,['festa-show.webp','festa-fogos.webp','palco-festa.webp','feira-gastronomica.webp','cultura-danca.webp','teatro-palco.webp']],
+[/emprego|vaga|raizen|industria|fabrica/,['feira-empregos.webp','fabrica.webp','bib-industria-baterias-01.webp','comercio.webp','mercado.webp']],
+[/carro|poste|espada|transito|acidente|moto/,['acidente-carro-noite.webp','rua-carros.webp','moto-estrada.webp','onibus.webp','bib-transito-rodovia-01.webp']],
+[/policia|preso|revolver|droga|pm-/,['viatura.webp','policial-noite-rua.webp','bib-policial-operacao-rua-01.webp','rio-claro-viatura-gcm.webp']],
+[/cachorro|cachorrinha|desaparec/,['parque-lago.webp','rua-bairro.webp','praca-pessoas.webp','corrego-verde.webp']],
+[/arvore|praca|preservacao/,['bib-cidade-praca-reforma-01.webp','praca-centro-historico.webp','praca-pessoas.webp','cemiterio-arvores.webp']],
+[/velhinhos|idoso|covid/,['bib-moradia-condominio-idosos-01.webp','saude-cadeira-rodas.webp','bib-saude-clinica-01.webp']],
+[/cafe|maquina|engelberg|museu|historia/,['museu.webp','patrimonio-usina.webp','biblioteca.webp','feira-produtor.webp']],
+[/emenda|milhoes|orcamento|camara|prefeitura/,['camara-municipal.webp','economia-papel.webp','praca-centro-historico.webp','comercio-calcada.webp']],
+[/fgts|saque|calamidade|chuva|vendaval|crise/,['chuva-alagamento.webp','enchente-rua.webp','deslizamento-arvores.webp','bib-obras-drenagem-01.webp']],
+[/escola|educacao|aluno|professor/,['sala-aula.webp','criancas-escola.webp','bib-educacao-escola-municipal-01.webp','biblioteca.webp','formatura.webp']]];
+function foto(n){var TD=window.PIRACIDADE_TEMAS||{};var base=n.foto||'';
+ if(base&&!__usadas[base]){__usadas[base]=1;return base}
+ var txt=semAcento((n.id||'')+' '+(n.title||'')+' '+(n.cat||''));
+ for(var i=0;i<__POOL.length;i++){if(__POOL[i][0].test(txt)){var lista=__POOL[i][1];
+  for(var j=0;j<lista.length;j++){var f=TD[lista[j]];if(f&&!__usadas[f]){__usadas[f]=1;return f}}}}
+ var chaves=Object.keys(TD);
+ for(var k=0;k<chaves.length;k++){var g=TD[chaves[k]];if(g&&!__usadas[g]){__usadas[g]=1;return g}}
+ return base||T[n.cat]||T.cidade||''}
 function link(n){return n.href||('materia.html?id='+encodeURIComponent(n.id))}
 document.getElementById('ticker-itens').innerHTML=A.slice(0,2).map(function(n){return '<a href="'+link(n)+'">• '+esc(n.title)+'</a>'}).join('');
 var selC=document.getElementById('f-cidade'),busca=document.getElementById('f-busca'),catSel='';
@@ -376,11 +425,11 @@ function filtradas(){var q=semAcento(busca.value);return A.filter(function(n){
  if(catSel&&n.cat!==catSel)return false;
  if(q&&semAcento(n.title+' '+(CAT[n.cat]||'')+' '+cidadeDe(n)).indexOf(q)<0)return false;
  return true})}
-function imgFoto(n,pri){var f=foto(n);return f?'<img src="'+f+'" alt="" '+(pri?'fetchpriority="high"':'loading="lazy" decoding="async"')+' onerror="this.onerror=null;this.src=window.__temaCidade||this.remove()">':''}
+function imgFoto(n,pri){var f=foto(n);return f?'<img src="'+f+'" alt="" '+'fetchpriority="high" decoding="async"'+' onerror="this.onerror=null;this.src=window.__temaCidade||this.remove()">':''}
 window.__temaCidade=T.cidade||'';
 function card(n){return '<article class="card"><a class="foto" href="'+link(n)+'" tabindex="-1" aria-hidden="true"><span class="cat '+esc(n.cat)+'">'+esc(CAT[n.cat]||n.cat)+'</span>'+imgFoto(n)+'</a><div class="corpo"><h3><a href="'+link(n)+'">'+esc(n.title)+'</a></h3><p>'+esc((n.resumo||'').slice(0,170))+'</p><span class="meta">📍 '+esc(cidadeDe(n))+' · '+esc(rel(n.date))+' ('+esc(n.date)+')</span></div></article>'}
 var pos=0,PAG=10;
-function render(){var L=filtradas(),lote=L.slice(0,pos+PAG);pos=lote.length;
+function render(){__usadas={};var L=filtradas(),lote=L.slice(0,pos+PAG);pos=lote.length;
  var html='';
  lote.forEach(function(n,i){if(i===0&&!selC.value&&!catSel&&!busca.value){html+='<article class="destaque2"><span class="selo-dest">DESTAQUE</span><a class="foto" href="'+link(n)+'" style="display:block;position:relative"><span class="cat '+esc(n.cat)+'" style="position:absolute;top:52px;left:16px;z-index:2">'+esc(CAT[n.cat]||n.cat)+'</span>'+imgFoto(n,true)+'</a><div class="corpo"><h2><a href="'+link(n)+'">'+esc(n.title)+'</a></h2><p>'+esc((n.resumo||'').slice(0,220))+'</p><span class="meta">📍 '+esc(cidadeDe(n))+' · '+esc(rel(n.date))+' ('+esc(n.date)+') · '+n.leitura+' min de leitura</span></div></article>'}else html+=card(n)});
  document.getElementById('grade').innerHTML=html;

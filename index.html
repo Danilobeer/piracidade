@@ -534,8 +534,9 @@ html,body{background:#f7f4ec!important;color:#14243a!important}
 </style><style id="pira-fix-home-20261231">
 /* Correção objetiva home 31/12/2026: mascote proporcional, hero legível, sem foto repetida no topo */
 html,body{overflow-x:hidden}
+#pira-exato #ex-manchetes{order:0!important}#pira-exato .grid.g3{order:0!important}
 #jornal-capivara{padding:8px 14px 2px!important;align-items:center!important;gap:12px!important}
-#jornal-capivara img{width:clamp(64px,13vw,104px)!important}
+#jornal-capivara img{width:clamp(110px,16vw,150px)!important}
 #jornal-capivara .balao{font-size:.88rem!important;max-width:250px!important;margin-bottom:0!important;padding:9px 12px!important}
 .hero#ex-inicio{background-position:100% 62%!important;background-size:155% auto!important;min-height:300px!important}
 .hero#ex-inicio .wrap{align-items:center!important;padding:20px 16px!important}
@@ -562,18 +563,19 @@ a.card.city{background-size:cover!important;background-position:center!important
  .hero#ex-inicio .txt{width:100%!important}
  .hero#ex-inicio .brand{display:none!important}
  #jornal-capivara{justify-content:center!important}
- #jornal-capivara img{width:72px!important}
+ #jornal-capivara img{width:118px!important}
  #jornal-capivara .balao{font-size:.82rem!important;max-width:210px!important}
 }
 </style>
 <script id="pira-fix-home-js-20261231">
 (function(){function run(){
  /* Manchetes x Últimas: mesma matéria não aparece duas vezes no topo da home */
- var vistos={};
- document.querySelectorAll('#ex-manchetes a.card[href]').forEach(function(a){vistos[a.getAttribute('href')]=1});
- document.querySelectorAll('#ex-ultimas a.card[href]').forEach(function(a){
+ var vistos={},fotos={};
+ function cardsDe(id){var s=document.getElementById(id);var g=s&&s.nextElementSibling;return g?g.querySelectorAll('a.card[href]'):[]}
+ cardsDe('ex-manchetes').forEach(function(a){vistos[a.getAttribute('href')]=1;if(a.getAttribute('data-img'))fotos[a.getAttribute('data-img')]=1});
+ cardsDe('ex-ultimas').forEach(function(a){
    if(vistos[a.getAttribute('href')]){a.style.display='none';a.setAttribute('data-duplicada-oculta','1')}
-   else vistos[a.getAttribute('href')]=1;
+   else{vistos[a.getAttribute('href')]=1;if(a.getAttribute('data-img'))fotos[a.getAttribute('data-img')]=1}
  });
  /* Cidades em foco: foto distinta por cidade (sem lago repetido) */
  var T=window.PIRACIDADE_TEMAS||{};
@@ -582,6 +584,22 @@ a.card.city{background-size:cover!important;background-position:center!important
    var f=fotoCidade[a.getAttribute('href')];
    if(f&&T[f]){a.style.setProperty('background-image','url('+T[f]+')','important');}
  });
+ /* Foto das Últimas pelo título (não herdar foto de outra matéria, sem repetir Manchetes) */
+ function fotoTopo(){
+  var T=window.PIRACIDADE_TEMAS||{};if(!Object.keys(T).length)return;
+  var regras=[[/vaga|emprego|raizen|comercio|mercado/,['fabrica.webp','bib-industria-baterias-01.webp','mercado.webp']],[/praca|reforma|arvore/,['bib-cidade-praca-reforma-01.webp','praca-pessoas.webp','praca-centro-historico.webp']],[/santa casa|saude|hospital|bebe/,['ubs.webp','ambulancia.webp','bib-saude-clinica-01.webp']],[/festa|virada|show|fogos/,['festa-fogos.webp','palco-festa.webp','festa-show.webp']],[/calor|clima|chuva/,['calor-sombra.webp','chuva-alagamento.webp']],[/carro|transito|rodovia|acidente/,['rua-carros.webp','rodovia.webp','onibus.webp']],[/velhinhos|idoso|covid/,['bib-moradia-condominio-idosos-01.webp','saude-cadeira-rodas.webp']]];
+  var usadas={};
+  cardsDe('ex-manchetes').forEach(function(a){var bg=a.style.backgroundImage;if(bg)usadas[bg]=1});
+  cardsDe('ex-ultimas').forEach(function(a){
+    if(a.style.display==='none')return;
+    var tit=(a.textContent||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    for(var i=0;i<regras.length;i++){if(regras[i][0].test(tit)){
+      for(var j=0;j<regras[i][1].length;j++){var u=T[regras[i][1][j]];
+        if(u&&!usadas['url("'+u+'")']&&!usadas['url('+u+')']){a.style.setProperty('background-image','url('+u+')','important');usadas['url('+u+')']=1;break}}
+      break}}
+  });
+ }
+ var tent=0,iv=setInterval(function(){tent++;fotoTopo();if(tent>20)clearInterval(iv)},250);window.addEventListener('load',function(){setTimeout(fotoTopo,50)});
  /* Vídeo antigo: sem data velha no destaque */
  document.querySelectorAll('#ex-video .meta time').forEach(function(t){t.remove()});
 }
@@ -7393,8 +7411,8 @@ if(!document.getElementById("jornal-capivara")){
 if(!document.getElementById("jornal-cidades")){
  var sec=document.createElement("section");sec.id="jornal-cidades";sec.setAttribute("aria-label","As 25 cidades do PiraCidade");
  sec.innerHTML='<h2>As 25 cidades</h2><p>Toque na bandeira para abrir a página da cidade. Piracicaba na capa.</p><div class="jornal-grade"><a class="jornal-cidade" href="/piracicaba.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20piracicaba.gif?width=320" alt="Bandeira de Piracicaba"><span>Piracicaba</span></a><a class="jornal-cidade" href="/aguas-de-sao-pedro.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20%C3%81guas%20de%20S%C3%A3o%20Pedro.png?width=320" alt="Bandeira de Águas de São Pedro"><span>Águas de São Pedro</span></a><a class="jornal-cidade" href="/analandia.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeiraanalandia.jpg?width=320" alt="Bandeira de Analândia"><span>Analândia</span></a><a class="jornal-cidade" href="/araras.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20de%20Araras.svg?width=320" alt="Bandeira de Araras"><span>Araras</span></a><a class="jornal-cidade" href="/capivari.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20de%20Capivari.jpg?width=320" alt="Bandeira de Capivari"><span>Capivari</span></a><a class="jornal-cidade" href="/charqueada.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Charqueada.jpg?width=320" alt="Bandeira de Charqueada"><span>Charqueada</span></a><a class="jornal-cidade" href="/conchal.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeiradeconchal.jpg?width=320" alt="Bandeira de Conchal"><span>Conchal</span></a><a class="jornal-cidade" href="/cordeiropolis.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Cordeir%C3%B3polis.png?width=320" alt="Bandeira de Cordeirópolis"><span>Cordeirópolis</span></a><a class="jornal-cidade" href="/corumbatai.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Corumbata%C3%AD.png?width=320" alt="Bandeira de Corumbataí"><span>Corumbataí</span></a><a class="jornal-cidade" href="/elias-fausto.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Elias%20Fausto.png?width=320" alt="Bandeira de Elias Fausto"><span>Elias Fausto</span></a><a class="jornal-cidade" href="/engenheiro-coelho.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira.engenheiro.coelho.jpg?width=320" alt="Bandeira de Engenheiro Coelho"><span>Engenheiro Coelho</span></a><a class="jornal-cidade" href="/ipeuna.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20de%20Ipe%C3%BAna.jpg?width=320" alt="Bandeira de Ipeúna"><span>Ipeúna</span></a><a class="jornal-cidade" href="/iracemapolis.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Iracem%C3%A1polis.gif?width=320" alt="Bandeira de Iracemápolis"><span>Iracemápolis</span></a><a class="jornal-cidade" href="/leme.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Leme%20SaoPaulo%20Brasil.svg?width=320" alt="Bandeira de Leme"><span>Leme</span></a><a class="jornal-cidade" href="/limeira.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Limeira%20SaoPaulo%20Brasil.svg?width=320" alt="Bandeira de Limeira"><span>Limeira</span></a><a class="jornal-cidade" href="/mombuca.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20de%20Mombuca.jpg?width=320" alt="Bandeira de Mombuca"><span>Mombuca</span></a><a class="jornal-cidade" href="/pirassununga.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pirassununga%20Bandeira.gif?width=320" alt="Bandeira de Pirassununga"><span>Pirassununga</span></a><a class="jornal-cidade" href="/rafard.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeirarafard.jpg?width=320" alt="Bandeira de Rafard"><span>Rafard</span></a><a class="jornal-cidade" href="/rio-claro.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Rio%20Claro%20%28S%C3%A3o%20Paulo%29.svg?width=320" alt="Bandeira de Rio Claro"><span>Rio Claro</span></a><a class="jornal-cidade" href="/rio-das-pedras.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Rio%20das%20Pedras%20Flag.PNG?width=320" alt="Bandeira de Rio das Pedras"><span>Rio das Pedras</span></a><a class="jornal-cidade" href="/saltinho.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Saltinho.png?width=320" alt="Bandeira de Saltinho"><span>Saltinho</span></a><a class="jornal-cidade" href="/santa-cruz-da-conceicao.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20de%20Santa%20Cruz%20da%20Concei%C3%A7%C3%A3o.svg?width=320" alt="Bandeira de Santa Cruz da Conceição"><span>Santa Cruz da Conceição</span></a><a class="jornal-cidade" href="/santa-gertrudes.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Santa%20Gertrudes.jpg?width=320" alt="Bandeira de Santa Gertrudes"><span>Santa Gertrudes</span></a><a class="jornal-cidade" href="/santa-maria-da-serra.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira%20Santa%20Maria%20da%20Serra.jpg?width=320" alt="Bandeira de Santa Maria da Serra"><span>Santa Maria da Serra</span></a><a class="jornal-cidade" href="/sao-pedro.html"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira-saopedrosp.png?width=320" alt="Bandeira de São Pedro"><span>São Pedro</span></a></div>';
- var alvo=document.getElementById("ex-inicio");
- if(alvo&&alvo.parentNode)alvo.parentNode.insertBefore(sec,alvo.nextSibling);else{var m=document.getElementById("pira-exato");if(m)m.appendChild(sec);}
+ var ult=document.getElementById("ex-ultimas");var gridU=ult&&ult.nextElementSibling;
+ if(gridU&&gridU.parentNode)gridU.parentNode.insertBefore(sec,gridU.nextSibling);else{var alvo=document.getElementById("ex-inicio");if(alvo&&alvo.parentNode)alvo.parentNode.insertBefore(sec,alvo.nextSibling);else{var m=document.getElementById("pira-exato");if(m)m.appendChild(sec);}}
 }
 })();
 </script>

@@ -120,3 +120,16 @@ html.pc27-on footer.pc27-footer{background:#071633!important;color:#dbe7ff!impor
 @media(max-width:760px){html.pc27-on .pc27-cab .pc27-logo img{height:84px!important}}
 html.pc27-on nav[data-dp-legal]{display:none!important}
 .pc27-topo,.pc27-footer{width:100%;max-width:100vw}
+
+/* correcao aprovada 02/01/2027 */
+.card.noticia.pc27-com-foto{background-size:cover!important;background-position:center!important}
+.pc27-cardfoto{height:150px;border-radius:12px 12px 0 0;background-size:cover;background-position:center;background-color:#dbe5ee;margin:-1px -1px 12px}
+html.pc27-clube body.pc27-body{background:#f2f2f2!important}
+html.pc27-clube header.pc27-cab{background:var(--clube)!important}
+html.pc27-clube nav.pc27-menu{background:var(--clube)!important}
+html.pc27-clube nav.pc27-menu a{color:#fff!important}
+html.pc27-clube nav.pc27-menu a.on{border-bottom:3px solid var(--clube2)}
+html.pc27-clube footer.pc27-footer{background:var(--clube)!important}
+html.pc27-clube .pc27-rail{filter:grayscale(1)}
+html.pc27-clube h2,html.pc27-clube .sec-h{color:var(--clube)!important}
+html.pc27-clube .stripes,html.pc27-clube .xv27-stripes,html.pc27-clube .cl27-stripes{background:repeating-linear-gradient(90deg,var(--clube) 0 46px,var(--clube2) 46px 92px)!important;min-height:10px}

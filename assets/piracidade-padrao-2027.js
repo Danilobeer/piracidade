@@ -22,7 +22,17 @@
   {n:"Emprego",s:"Vagas na região",href:"/emprego.html",g:"#0891b2"},
   {n:"Eventos",s:"Agenda da região",href:"/eventos.html",g:"#db2777"},
   {n:"Agricultura",s:"Campo e produção rural",href:"/agricultura.html",g:"#3f6212"},
-  {n:"Vídeos",s:"Reels narrados",href:"/videos.html",g:"#9d174d"}];
+  {n:"Vídeos",s:"Reels narrados",href:"/videos.html",g:"#9d174d"},
+  {n:"Cultura",s:"Arte e agenda cultural",href:"/cultura.html",g:"#b45309"},
+  {n:"Saúde",s:"Serviços e prevenção",href:"/saude.html",g:"#0e7490"},
+  {n:"Educação",s:"Escolas e cursos",href:"/educacao.html",g:"#1d4ed8"},
+  {n:"Trânsito",s:"Ruas e mobilidade",href:"/transito.html",g:"#a16207"},
+  {n:"Polícia",s:"Segurança na região",href:"/policia.html",g:"#334155"},
+  {n:"Esporte",s:"Clubes da região",href:"/esporte.html",g:"#166534"},
+  {n:"Economia",s:"Negócios e empregos",href:"/economia.html",g:"#065f46"},
+  {n:"Piracicaba",s:"Notícias da cidade",href:"/piracicaba.html",g:"#0369a1"},
+  {n:"Notícias",s:"Tudo que acontece",href:"/noticias.html",g:"#7c2d12"},
+  {n:"Sobre",s:"Conheça o PiraCidade",href:"/sobre.html",g:"#581c87"}];
  function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild}
  function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
  /* slot terceiro com proprio atras: se Adsterra nao preencher (ou sem
@@ -34,7 +44,7 @@
   d.innerHTML='<span class="pc27-rotulo">Publicidade · '+w+" × "+h+'</span><a class="pc27-house" style="background:'+house.g+'" href="'+house.href+'">'+esc(house.n)+"<small>"+esc(house.s)+"</small></a>";
   if(consentido){
    var f=document.createElement("iframe");f.width=w;f.height=h;f.title="Publicidade";f.setAttribute("scrolling","no");
-   f.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
+   f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"); /* sem allow-same-origin o invoke Adsterra (cookies/storage) nao preenche; nativo ja roda na pagina */
    f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
    f.style.width=w+"px";f.style.height=h+"px";
    f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("pc27-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
@@ -49,7 +59,7 @@
   var a=document.createElement("aside");a.className="pc27-rail";a.setAttribute("aria-label","Publicidade");
   var seq=[[600,0],[300,1],[300,2],[600,3],[300,4],[300,5],[600,6],[300,7]];
   seq.forEach(function(s,i){
-   var house=HOUSE[(s[1]+(lado==="r"?5:0))%HOUSE.length];
+   var house=HOUSE[s[1]+(lado==="r"?8:0)];
    if(i%2===0){ /* proprio colorido clicavel */
     var d=document.createElement("div");d.className="pc27-ad";d.style.height=s[0]+"px";d.setAttribute("aria-label","Publicidade");
     d.innerHTML='<span class="pc27-rotulo">PiraCidade · 160 × '+s[0]+'</span><a class="pc27-house" style="background:'+house.g+'" href="'+house.href+'">'+esc(house.n)+"<small>"+esc(house.s)+"</small></a>";
@@ -86,7 +96,7 @@
    var ponte=document.getElementById("container-"+Z.nativo);
    if(ponte&&ponte.parentNode===c&&ponte.innerHTML.replace(/\s/g,"").length>80)return;
    if(c.innerHTML.replace(/\s/g,"").length>80)return;
-   c.innerHTML='<div class="pc27-house-cards">'+HOUSE.slice(0,3).map(function(h){
+   c.innerHTML='<div class="pc27-house-cards">'+HOUSE.slice(17,20).map(function(h){
     return '<a style="background:'+h.g+'" href="'+h.href+'"><strong style="display:block;font-size:17px">'+esc(h.n)+'</strong><span style="font-size:13px;opacity:.92">'+esc(h.s)+"</span></a>"}).join("")+"</div>";
   },consentido?6000:300);
   return d;
@@ -97,7 +107,7 @@
   var topo=el('<div class="pc27-topo"><div class="pc27-barrinha"><span>'+esc(hoje)+'</span><span class="pc27-links"><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a><a href="/contato.html">Contato</a></span></div>'
    +'<header class="pc27-cab"><a class="pc27-logo" href="/index.html" aria-label="PiraCidade — página inicial"><img src="'+LOGO+'" alt="PiraCidade — sapucaia e Ponte Pênsil"></a>'
    +'<form class="pc27-busca" action="/arquivo.html" method="get" role="search"><input name="q" type="search" placeholder="Buscar notícia, cidade, assunto…" aria-label="Buscar"><button type="submit">Buscar</button></form>'
-   +'<div class="pc27-redes"><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook do PiraCidade">f Facebook</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">@piracidadeoficial</a><a href="https://www.instagram.com/piracidade.pira" target="_blank" rel="noopener">@piracidade.pira</a></div></header>'
+   +'<div class="pc27-redes"><a href="/concursos.html" style="background:#7c3aed;border-color:#7c3aed" aria-label="Concursos e cursinhos grátis Nomeiaê">Concursos · Nomeiaê</a><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook do PiraCidade">f Facebook</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">@piracidadeoficial</a><a href="https://www.instagram.com/piracidade.pira" target="_blank" rel="noopener">@piracidade.pira</a></div></header>'
    +'<nav class="pc27-menu" aria-label="Seções do PiraCidade">'+MENU.map(function(m){
       var on=(path===m[1]||(m[1]==="/index.html"&&(path==="/"||path==="")))?' class="on"':"";
       return '<a'+on+' href="'+m[1]+'">'+m[0]+"</a>"}).join("")
@@ -132,10 +142,11 @@
   if(capa){
    main.insertBefore(capa,main.firstChild);
    /* hero antigo da secao/cidade substituido pela capa personalizada */
-   main.querySelectorAll("#inicio,.hero").forEach(function(e){e.style.display="none"});
+   main.querySelectorAll("#inicio,.hero,.hero-cidades,.manda-pra-gente-banner").forEach(function(e){e.style.display="none"});
    var barra=el('<div class="pc27-titulo-barra"><h1>'+esc(nome)+'</h1><span>PiraCidade · Piracicaba e região</span></div>');
    capa.after(barra);return;
   }
+  main.querySelectorAll(".hero-pag").forEach(function(e){e.style.display="none"});
   if(main.querySelector(".pc27-titulo"))return;
   /* pagina com h1 proprio visivel (materia, clube, manda) nao duplica titulo */
   var h1s=[].slice.call(main.querySelectorAll("h1")).filter(function(e){var r=e.getBoundingClientRect();return r.height>0&&getComputedStyle(e).display!=="none"});
@@ -145,7 +156,7 @@
  }
  function anunciosFluxo(main){
   var wrap300=document.createElement("div");wrap300.className="pc27-300";
-  wrap300.appendChild(slot(300,250,HOUSE[4]));
+  wrap300.appendChild(slot(300,250,HOUSE[16]));
   main.appendChild(banner728("anuncie"));
   main.appendChild(wrap300);
   main.appendChild(banner728("muse"));
@@ -184,7 +195,7 @@
   sec.appendChild(xv);
   var linha=document.createElement("div");linha.className="pc27-manda-linha";
   linha.appendChild(el('<a class="pc27-manda-bloco" href="/manda-pra-gente.html"><h2>Viu algo na sua rua? Manda pra gente!</h2><p>Pautas, buracos e reclamações das 25 cidades.</p></a>'));
-  var w300=document.createElement("div");w300.className="pc27-300";w300.appendChild(slot(300,250,HOUSE[4]));linha.appendChild(w300);
+  var w300=document.createElement("div");w300.className="pc27-300";w300.appendChild(slot(300,250,HOUSE[16]));linha.appendChild(w300);
   sec.appendChild(linha);
   var flags=window.PIRACIDADE_BANDEIRAS||{};
   var cidades=Object.keys(flags);
@@ -219,11 +230,39 @@
   });
   return true;
  }
+ function bannerCookies(){
+  /* 02/01/2027: terceiro so apos consentimento, mas 16 paginas (incl.
+     piracicaba/xv/cidades) nao carregam dp-adsterra.js, dono do banner
+     antigo — nelas o consentimento nunca era pedido e a Adsterra nunca
+     carregava (so proprio). Banner aqui, em todas; recusado ganha
+     pilula p/ reabrir. Sem pop/push. */
+  var escolha=null;try{escolha=localStorage.getItem("dp-cookies")}catch(e){}
+  if(escolha==="aceito")return;
+  if(document.querySelector("[data-pc27-cookies]"))return;
+  if(escolha==="recusado"){
+   var pill=document.createElement("button");pill.type="button";pill.textContent="Cookies";
+   pill.setAttribute("data-pc27-cookies","pill");pill.setAttribute("aria-label","Reabrir escolha de cookies e publicidade");
+   pill.style.cssText="position:fixed;left:12px;bottom:12px;z-index:9998;border:1px solid #cbd5e1;background:#fff;color:#071f3d;border-radius:999px;padding:7px 13px;font:700 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.18)";
+   pill.addEventListener("click",function(){try{localStorage.removeItem("dp-cookies")}catch(e){}pill.remove();bannerCookies();});
+   document.body.appendChild(pill);return;
+  }
+  var bar=document.createElement("div");bar.setAttribute("role","dialog");bar.setAttribute("aria-label","Cookies");bar.setAttribute("data-pc27-cookies","banner");
+  bar.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;box-shadow:0 12px 32px rgba(15,23,42,.2);font-family:system-ui,sans-serif";
+  bar.innerHTML="<span>Usamos cookies para melhorar sua experiência e exibir publicidade. Você aceita?</span>";
+  var ok=document.createElement("button");ok.type="button";ok.textContent="Aceitar";ok.style.cssText="border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700;background:#071f3d;color:#fff;border:0";
+  ok.addEventListener("click",function(){try{localStorage.setItem("dp-cookies","aceito")}catch(e){}location.reload();});
+  var no=document.createElement("button");no.type="button";no.textContent="Recusar";no.style.cssText="border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700;background:#fff;color:#071f3d;border:1px solid #cbd5e1";
+  no.addEventListener("click",function(){try{localStorage.setItem("dp-cookies","recusado")}catch(e){}bar.remove();bannerCookies();});
+  bar.appendChild(ok);bar.appendChild(no);document.body.appendChild(bar);
+ }
  function iniciar(){
+  bannerCookies();
   if(document.querySelector(".pc27-topo"))return;
   document.body.classList.add("pc27-body");
   var rodape=chrome();
   var main=layout(rodape);
+  /* anuncios antigos da pagina duplicam os pc27 enderecados: fora */
+  main.querySelectorAll(".ad,.adbox,.ad-rail").forEach(function(e){if(!e.closest(".pc27-rail"))e.style.display="none"});
   var path=location.pathname;
   var ehHome=(path==="/"||path==="/index.html"||path==="");
   if(ehHome&&home(main))return;

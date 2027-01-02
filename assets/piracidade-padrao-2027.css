@@ -1,7 +1,7 @@
 /* PiraCidade padronizacao 2027 (aprovada Danilo 02/01/2027) — chrome unico
    barrinha/cabecalho azul/menu branco/rodape navy + layout com laterais.
    Conteudo, materias, modal e scripts existentes preservados. */
-html.pc27-on body{background:#e8eef5!important;color:#0f1e3d;font-family:Arial,Helvetica,sans-serif;margin:0;overflow-x:clip}
+html.pc27-on body{display:block!important;width:auto!important;min-width:0!important;max-width:100vw;background:#e8eef5!important;color:#0f1e3d;font-family:Arial,Helvetica,sans-serif;margin:0;overflow-x:clip}
 html.pc27-on *{box-sizing:border-box}
 .pc27-barrinha{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#071633;color:#dbe7ff;font-size:12.5px;padding:6px 18px;text-transform:capitalize;font-family:Arial,Helvetica,sans-serif}
 .pc27-barrinha a{color:#dbe7ff;text-decoration:none;margin-left:14px;text-transform:none}
@@ -17,14 +17,14 @@ html.pc27-on *{box-sizing:border-box}
 .pc27-menu a{padding:12px 6px;font-size:12.8px;font-weight:700;color:#16305e;text-decoration:none}
 .pc27-menu a.on{color:#d97706;box-shadow:inset 0 -3px #f59e0b}
 .pc27-menu a.pc27-manda{background:#f97316;color:#fff;border-radius:20px;padding:8px 14px;margin-left:auto}
-.pc27-layout{display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:14px;max-width:1440px;margin:0 auto;padding:14px;font-family:Arial,Helvetica,sans-serif}
+.pc27-layout{align-items:start;display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:14px;max-width:1440px;margin:0 auto;padding:14px;font-family:Arial,Helvetica,sans-serif}
 .pc27-rail{display:flex;flex-direction:column;gap:12px}
 .pc27-ad{position:relative;border-radius:12px;overflow:hidden;flex:none;width:160px}
 .pc27-ad .pc27-house{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#fff;font-weight:800;text-decoration:none;font-size:17px;line-height:1.25}
 .pc27-ad .pc27-house small{opacity:.88;font-weight:600;font-size:11px;margin-top:6px}
 .pc27-ad .pc27-rotulo{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#ffffffcc;z-index:3;pointer-events:none}
 .pc27-ad iframe{position:relative;z-index:2;border:0;display:block;margin:0 auto;background:transparent}
-.pc27-main{min-width:0}
+.pc27-main{min-width:0;display:block!important}
 .pc27-main img{max-width:100%}
 .pc27-hero{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}
 .pc27-hero-card{position:relative;border-radius:16px;overflow:hidden;min-height:430px;background:#0a2a6b center/cover;color:#fff;display:block;text-decoration:none}
@@ -119,3 +119,4 @@ html.pc27-on footer.pc27-footer{background:#071633!important;color:#dbe7ff!impor
 .pc27-hero-card h1,.pc27-sec,.pc27-ultimas h2,.pc27-card h3,.pc27-titulo h1{font-family:Arial,Helvetica,sans-serif!important}
 @media(max-width:760px){html.pc27-on .pc27-cab .pc27-logo img{height:84px!important}}
 html.pc27-on nav[data-dp-legal]{display:none!important}
+.pc27-topo,.pc27-footer{width:100%;max-width:100vw}

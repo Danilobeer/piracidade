@@ -133,3 +133,20 @@ html.pc27-clube footer.pc27-footer{background:var(--clube)!important}
 html.pc27-clube .pc27-rail{filter:grayscale(1)}
 html.pc27-clube h2,html.pc27-clube .sec-h{color:var(--clube)!important}
 html.pc27-clube .stripes,html.pc27-clube .xv27-stripes,html.pc27-clube .cl27-stripes{background:repeating-linear-gradient(90deg,var(--clube) 0 46px,var(--clube2) 46px 92px)!important;min-height:10px}
+/* correcao2 02/01/2027 */
+.pc27-capa-noticias{position:relative;margin:6px 0;border-radius:16px;overflow:hidden;background:linear-gradient(100deg,rgba(4,32,74,.94) 30%,rgba(4,32,74,.35)),#0a2a6b;background-size:cover;background-position:center;color:#fff;min-height:340px;display:flex;align-items:center}
+.pc27-capa-in{padding:34px 5%}
+.pc27-capa-in img{height:84px;width:auto;display:block;margin-bottom:12px}
+.pc27-capa-tag{background:#16a34a;color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
+.pc27-capa-in strong{display:block;font-size:clamp(42px,7vw,76px);line-height:1;margin:14px 0 8px}
+.pc27-capa-in p{font-size:clamp(16px,2.4vw,22px);margin:0 0 14px}
+.pc27-ad-topo{margin:14px auto!important}
+.card.noticia.pc27-com-foto{min-height:230px}
+.card.noticia.pc27-com-foto{display:flex!important;flex-direction:column;justify-content:flex-end;min-height:260px!important;background-color:#dbe5ee}
+.card.noticia.pc27-com-foto .in{margin-top:120px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.96) 34%);padding:44px 16px 14px!important;border-radius:0 0 14px 14px}
+#pira-exato .card.noticia.pc27-com-foto,body .card.noticia.pc27-com-foto{background-color:#dbe5ee!important;background-size:cover!important;background-position:center!important}
+#pira-exato .card.noticia.pc27-com-foto .in,body .card.noticia.pc27-com-foto .in{margin-top:120px!important;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.97) 34%)!important;width:100%}
+#pira-exato .card.noticia.pc27-com-foto h3{color:#0a2a6b!important}
+#pira-exato .card.noticia.pc27-com-foto .meta{color:#64748b!important}
+.pc27-ad-topo{display:block!important;visibility:visible!important;opacity:1!important;min-height:90px!important;width:100%!important}
+.pc27-ad-topo a{display:flex!important;min-height:90px!important}

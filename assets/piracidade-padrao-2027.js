@@ -155,6 +155,9 @@
   main.insertBefore(t,main.firstChild);
  }
  function anunciosFluxo(main){
+  var topoAd=banner728("anuncie");topoAd.classList.add("pc27-ad-topo");
+  var ancora=main.querySelector(".pc27-titulo-barra")||main.querySelector(".pc27-titulo,.pira-capa-2027,.xv27-hero");
+  if(ancora)ancora.after(topoAd);else main.insertBefore(topoAd,main.firstChild);
   var wrap300=document.createElement("div");wrap300.className="pc27-300";
   wrap300.appendChild(slot(300,250,HOUSE[16]));
   main.appendChild(banner728("anuncie"));
@@ -298,4 +301,19 @@
  function rodar(){clubes();fotoCards();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rodar);else rodar();
  window.addEventListener('load',fotoCards);
+})();
+
+/* 02/01/2027 correcao2: binarios (67MB) fora do caminho critico.
+   Fotos dos cards/anuncios/chrome rodam antes; imagens especificas
+   entram async depois do load, sem travar celular. */
+(function(){
+ function carregar(){
+  if(window.PIRACIDADE_BIN)return;
+  var s=document.createElement('script');s.async=true;
+  s.src='/assets/piracidade-binarios-data.js?v=3';
+  s.onload=function(){var b=document.createElement('script');b.async=true;b.src='/assets/js/piracidade-binarios.js?v=3';document.body.appendChild(b);};
+  document.body.appendChild(s);
+ }
+ if(document.readyState==='complete')setTimeout(carregar,600);
+ else window.addEventListener('load',function(){setTimeout(carregar,600)});
 })();

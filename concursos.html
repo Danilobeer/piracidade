@@ -69,9 +69,10 @@ h2.sec::before{content:"";width:6px;height:1em;border-radius:3px;background:line
 .chip{background:#f2f8f8;box-shadow:0 1px 4px rgba(7,29,64,.06)}
 .painel{border:1px solid #e2eaf5}
 footer{border-top:1px solid #dbe5f3;background:#fff;margin-top:10px}
-.ad-faixa{max-width:970px;height:90px;margin:30px auto 6px;border:1.5px dashed #b9cbe6;border-radius:12px;background:repeating-linear-gradient(45deg,#f7faff,#f7faff 14px,#eef4ff 14px,#eef4ff 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#5b6b82;text-align:center;padding:8px}
+.ad-faixa{width:min(728px,100%);max-width:728px;height:90px;margin:30px auto 6px;border:1.5px dashed #b9cbe6;border-radius:12px;background:repeating-linear-gradient(45deg,#f7faff,#f7faff 14px,#eef4ff 14px,#eef4ff 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#5b6b82;text-align:center;padding:8px}
 .ad-faixa small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8aa0c2}
 .ad-faixa strong{font-size:15px;color:#33415c}
+.ad-faixa.preenchido{border-color:transparent;background:transparent}
 @media(max-width:760px){.ad-faixa{height:64px;margin:22px auto 2px}.ad-faixa strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 /* Faixas laterais + espacos de TERCEIRO (Danilo 02/01/2027 04:24-04:25):
@@ -108,8 +109,8 @@ footer{border-top:1px solid #dbe5f3;background:#fff;margin-top:10px}
 
 <!-- cursinhos-nomeiae-2027: melhoria dos cursinhos pedida por Danilo 02/01/2027 -->
 <style id="cursinhos-nomeiae-css">
-/* capa do topo: no celular sem teto de altura p/ mascote/logo/titulo inteiros (Danilo 02/01/2027 05:06: banner cortado) */
-.pira-capa-2027 img{max-height:340px;object-fit:cover;object-position:center 30%}
+/* capa do topo inteira em TODAS as larguras, incl. modo desktop no celular (Danilo 02/01/2027 07:11: mascote cortado) */
+.pira-capa-2027{height:auto!important;max-height:none!important}.pira-capa-2027 img{width:100%;height:auto!important;max-height:none!important;aspect-ratio:1200/527;object-fit:contain!important;object-position:center;display:block}
 .cursinhos{background:linear-gradient(135deg,#071a3d,#0b2a5e 55%,#073b4a);border-radius:20px;padding:22px 20px 18px;margin:14px auto 6px;color:#fff;box-shadow:0 16px 40px #0a1e4a33}
 .cursinhos .cu-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .cursinhos .cu-logo{font-size:30px;font-weight:900;letter-spacing:-.5px;line-height:1}
@@ -273,7 +274,7 @@ window.addEventListener("load",function(){var wrap=document.querySelector(".conc
    if(slot.classList.contains("ad-faixa")){var ajustarFaixa=function(){var esc=Math.min(1,(slot.clientWidth||w)/w);slot.style.height=(h*esc+3)+"px";f.style.left="50%";f.style.right="auto";f.style.top="0";f.style.transformOrigin="top center";f.style.transform="translateX(-50%) scale("+esc+")";};ajustarFaixa();window.addEventListener("resize",ajustarFaixa);}
    f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("concursos-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
    var ok=false;
-   window.addEventListener("message",function(ev){if(ev.source===f.contentWindow&&ev.data==="concursos-ad-filled"){ok=true;slot.setAttribute("data-preenchido","sim");}});
+   window.addEventListener("message",function(ev){if(ev.source===f.contentWindow&&ev.data==="concursos-ad-filled"){ok=true;slot.setAttribute("data-preenchido","sim");slot.classList.add("preenchido");}});
    slot.appendChild(f);
    setTimeout(function(){if(!ok)f.style.display="none"},8000);
   });

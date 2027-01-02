@@ -437,9 +437,9 @@ m.innerHTML=
   (linhaFina?'<p class="linha-fina">'+esc(linhaFina)+'</p>':'')+
   '<div class="byline"><span class="avatar" aria-hidden="true">R</span>'+
   '<div><div class="quem">Por <b>Redação PiraCidade</b></div>'+
-  '<div class="quando">Publicado em <time datetime="'+esc(iso)+'">'+esc(dataExtenso(n.date))+'</time> ('+esc(n.date)+')</div></div>'+
+  '<div class="quando">Publicado em <time datetime="'+esc(iso)+'">'+esc(dataExtenso(n.date))+'</time> ('+esc(n.date)+((n.hora||n.time)?' às '+esc(n.hora||n.time):'')+')</div></div>'+
   '<span class="leitura">🕐 '+leituraMin(n)+' min de leitura</span></div>'+
-  (foto.src?'<figure class="foto"><div class="quadro"><img loading="lazy" decoding="async" id="foto-materia" src="'+foto.src+'" alt="'+esc(n.title)+'" fetchpriority="high"></div>'+(foto.real?'':'<figcaption>Imagem ilustrativa da editoria '+esc(catNome(n))+'.</figcaption>')+'</figure>':'')+
+  (foto.src?'<figure class="foto"><div class="quadro"><img loading="lazy" decoding="async" id="foto-materia" src="'+foto.src+'" alt="'+esc(n.title)+'" fetchpriority="high"></div>'+('<figcaption>'+(foto.real?esc(n.title)+' — foto da matéria. Crédito: arquivo/divulgação.':'Imagem ilustrativa da editoria '+esc(catNome(n))+'.')+'</figcaption>')+'</figure>':'')+
   adAnuncie+
   '<div class="corpo" id="corpo">'+paragrafos.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+
   adInstagram+

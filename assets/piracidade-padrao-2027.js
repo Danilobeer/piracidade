@@ -320,3 +320,175 @@
  if(document.readyState==='complete')setTimeout(carregar,600);
  else window.addEventListener('load',function(){setTimeout(carregar,600)});
 })();
+
+/* 02/01/2027 medios (avaliacao portais): correcoes renderizadas fora da
+   home aprovada (home nao roda este modulo). 25 cidades consistente,
+   clima honesto sem temperatura inventada, Mais lidas sem metrica falsa,
+   selo Encerrado em evento/prazo vencido, busca ?q sincronizada na hora,
+   newsletter/enquete com consentimento e privacidade, rodape
+   institucional onde faltar, nota honesta Concursos 57x4. */
+(function(){
+ var path=location.pathname;
+ if(path==='/'||path==='/index.html')return;
+ function rodar(){
+  try{ textos(); }catch(e){}
+  try{ clima(); }catch(e){}
+  try{ maisLidas(); }catch(e){}
+  try{ encerrados(); }catch(e){}
+  try{ busca(); }catch(e){}
+  try{ consentimento(); }catch(e){}
+  try{ rodape(); }catch(e){}
+  try{ concursos(); }catch(e){}
+ }
+ function textos(){
+  var regras=[
+   [/Piracicaba e Piracicaba \+ 24 cidades da região da região/g,'Piracicaba e região'],
+   [/Piracicaba \+ 24 cidades da região da Região Metropolitana/g,'24 cidades da Região Metropolitana'],
+   [/Piracicaba e (?:das|de|as) 24 cidades da região/g,'25 cidades da cobertura (Piracicaba + 24 da região)'],
+   [/Piracicaba e 24 cidades da região/g,'25 cidades da cobertura (Piracicaba + 24 da região)'],
+   [/Piracicaba \+ 24 cidades(?![\w ]*da região\))/g,'25 cidades (Piracicaba + 24 da região)']
+  ];
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+   acceptNode:function(n){
+    var p=n.parentNode;
+    if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return NodeFilter.FILTER_REJECT;
+    return /24 cidades/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+   }});
+  var nos=[],n;
+  while((n=walker.nextNode()))nos.push(n);
+  nos.forEach(function(no){
+   var v=no.nodeValue;
+   regras.forEach(function(r){v=v.replace(r[0],r[1]);});
+   if(v!==no.nodeValue)no.nodeValue=v;
+  });
+ }
+ function clima(){
+  document.querySelectorAll('a[href*="arquivo.html?q=clima"]').forEach(function(a){
+   a.textContent='🌡 Notícias de clima';
+   a.title='Notícias de clima do arquivo do PiraCidade. Previsão oficial: INMET (inmet.gov.br). Esta página não mostra temperatura em tempo real.';
+  });
+ }
+ function maisLidas(){
+  document.querySelectorAll('h2,h3').forEach(function(h){
+   if(!/Mais lidas/.test(h.textContent))return;
+   var prox=h.nextElementSibling;
+   if(prox&&(/nota/.test(prox.className||'')||/Seleção da redação/.test(prox.textContent)))return;
+   var p=document.createElement('p');
+   p.className='nota-medios';
+   p.style.cssText='font-size:13px;color:#5b6b7d;margin:4px 0 10px';
+   p.textContent='Seleção da redação entre as notícias recentes — sem medição de audiência em tempo real.';
+   h.parentNode.insertBefore(p,h.nextSibling);
+  });
+ }
+ function encerrados(){
+  var meses={janeiro:0,fevereiro:1,'março':2,abril:3,maio:4,junho:5,julho:6,agosto:7,setembro:8,outubro:9,novembro:10,dezembro:11};
+  var hoje=new Date();hoje.setHours(0,0,0,0);
+  document.querySelectorAll('a.card, .card').forEach(function(card){
+   if(card.querySelector('.selo-encerrado'))return;
+   var h=card.querySelector('h3,h2');if(!h)return;
+   var titulo=h.textContent;
+   var meta=card.querySelector('.meta');
+   var mMeta=meta&&meta.textContent.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+   if(!mMeta)return;
+   var pub=new Date(+mMeta[3],+mMeta[2]-1,+mMeta[1]);
+   var prazo=/inscri|até|termina|fecha\b|recurso|prazo/i.test(titulo);
+   var evento=/réveillon|virada|festa|show|parada|retirada|corrida|(?:^|\s)feira|estreia/i.test(titulo);
+   if(!prazo&&!evento)return;
+   var datas=[];
+   var m;
+   var reMes=/(\d{1,2}) de (janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/gi;
+   while((m=reMes.exec(titulo))){
+    var mes=meses[m[2].toLowerCase()];
+    var ano=pub.getFullYear()+(mes<pub.getMonth()?1:0);
+    datas.push(new Date(ano,mes,+m[1]));
+   }
+   var reDia=/\((\d{1,2})(?: e (\d{1,2}))?\)/g;
+   while((m=reDia.exec(titulo))){
+    [+m[1],m[2]?+m[2]:0].forEach(function(dia){
+     if(!dia)return;
+     var mes2=pub.getMonth(),ano2=pub.getFullYear();
+     if(dia<pub.getDate()-20){mes2++;if(mes2>11){mes2=0;ano2++;}}
+     datas.push(new Date(ano2,mes2,dia));
+    });
+   }
+   if(/réveillon|festa da virada|culto da virada/i.test(titulo)&&pub<=new Date(2027,0,1))datas.push(new Date(2026,11,31));
+   if(/termina hoje|inscrição termina hoje/i.test(titulo))datas.push(pub);
+   if(!datas.length)return;
+   var ultima=new Date(Math.max.apply(null,datas));
+   if(ultima>=hoje)return;
+   var selo=document.createElement('span');
+   selo.className='selo-encerrado';
+   selo.style.cssText='display:inline-block;background:#5b6b7d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin:6px 0 2px';
+   selo.textContent=prazo?'Prazo encerrado':'Encerrado';
+   h.parentNode.insertBefore(selo,h.nextSibling);
+  });
+ }
+ function busca(){
+  if(!/(arquivo|cidades|noticias)\.html$/.test(path))return;
+  var campo=document.getElementById('q');
+  if(!campo)return;
+  campo.addEventListener('input',function(){
+   var v=campo.value.trim();
+   var url=v?path+'?q='+encodeURIComponent(v):path;
+   try{history.replaceState(null,'',url);}catch(e){}
+  });
+  window.addEventListener('popstate',function(){
+   var q=new URLSearchParams(location.search).get('q')||'';
+   if(campo.value!==q){campo.value=q;campo.dispatchEvent(new Event('input',{bubbles:true}));}
+  });
+ }
+ function consentimento(){
+  document.querySelectorAll('form[id^="news-form"]').forEach(function(f){
+   if(f.querySelector('.consent-medios'))return;
+   var label=document.createElement('label');
+   label.className='consent-medios';
+   label.style.cssText='display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;margin:10px 0;text-align:left';
+   label.innerHTML='<input type="checkbox" required style="margin-top:3px;min-width:18px;min-height:18px"> <span>Consinto em receber as notícias do PiraCidade por e-mail. Meu e-mail é usado só para isso e posso cancelar quando quiser. <a href="privacidade.html">Política de Privacidade</a></span>';
+   var btn=f.querySelector('button,input[type="submit"]');
+   if(btn)f.insertBefore(label,btn);else f.appendChild(label);
+   f.addEventListener('submit',function(e){
+    var cx=label.querySelector('input[type="checkbox"]');
+    if(cx&&!cx.checked){e.preventDefault();e.stopImmediatePropagation();cx.focus();}
+   },true);
+  });
+  document.querySelectorAll('.enquete').forEach(function(eq){
+   if(eq.querySelector('.consent-medios'))return;
+   var p=document.createElement('p');
+   p.className='consent-medios';
+   p.style.cssText='font-size:13px;color:#5b6b7d;margin:8px 0 0';
+   p.innerHTML='Voto anônimo, sem cadastro: sua escolha fica só nesta página e não é enviada a terceiros. <a href="privacidade.html">Política de Privacidade</a>';
+   eq.appendChild(p);
+  });
+ }
+ function rodape(){
+  var tem=false;
+  document.querySelectorAll('footer').forEach(function(f){
+   if(f.querySelector('a[href*="privacidade.html"]'))tem=true;
+  });
+  if(tem||document.querySelector('.pc27-footer'))return;
+  var f=document.createElement('footer');
+  f.className='rodape-medios';
+  f.style.cssText='background:#0a2a52;color:#dbe7f5;padding:26px 18px;margin-top:36px;font-size:14px;line-height:1.7;text-align:center';
+  f.innerHTML='<b>PiraCidade</b> — jornal digital privado e independente das 25 cidades da cobertura (Piracicaba + 24 da região), sem vínculo com a Prefeitura.<br>'
+   +'<a style="color:#fff" href="sobre.html">Sobre</a> · <a style="color:#fff" href="contato.html">Contato</a> · '
+   +'<a style="color:#fff" href="privacidade.html">Privacidade</a> · <a style="color:#fff" href="termos.html">Termos</a> · '
+   +'<a style="color:#fff" href="cidades.html">Cidades</a> · <a style="color:#fff" href="arquivo.html">Arquivo</a><br>'
+   +'© 2027 PiraCidade';
+  document.body.appendChild(f);
+ }
+ function concursos(){
+  if(!/concursos\.html$/.test(path))return;
+  document.querySelectorAll('h2').forEach(function(h){
+   if(!/57 editais/.test(h.textContent))return;
+   if(h.parentNode.querySelector('.nota-concursos-medios'))return;
+   var p=document.createElement('p');
+   p.className='nota-concursos-medios';
+   p.style.cssText='font-size:14px;color:#44586e;margin:6px 0 12px';
+   p.textContent='São 57 editais mapeados por área e 4 pacotes completos publicados nesta página. A data e a fonte de cada edital entram junto do pacote quando ele é publicado; antes de se inscrever, confira sempre o edital oficial do órgão. Página conferida em 02/01/2027.';
+   h.parentNode.insertBefore(p,h.nextSibling);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rodar);
+ else rodar();
+ window.addEventListener('load',function(){try{textos();clima();maisLidas();encerrados();rodape();}catch(e){}});
+})();

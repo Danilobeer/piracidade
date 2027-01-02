@@ -94,7 +94,7 @@
   u.appendChild(house);
   if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Publicidade';u.appendChild(rot);}
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
-  f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox') /* invoke Adsterra precisa cookies/storage p/ preencher (02/01/2027) */;f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("dp-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   if(!semTerceiros&&__consentido)u.appendChild(f);
   var __preencheu=false;
@@ -691,6 +691,7 @@
  }
  function bannerCookiesPira(){
   if(!__ehPira||__c)return;
+  if(document.querySelector('[data-pc27-cookies]'))return; /* banner unico: piracidade-padrao-2027.js (todas as paginas) */
   var bar=document.createElement('div');bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookies');
   bar.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;box-shadow:0 12px 32px rgba(15,23,42,.2);font-family:system-ui,sans-serif';
   bar.innerHTML='<span>Usamos cookies para melhorar sua experiência e exibir publicidade. Você aceita?</span>';
@@ -1043,3 +1044,6 @@
   }
  });
 })();
+
+/* Sinal do Grupo (medição GoatCounter, sem cookies) */
+(function(){if(window.__sinalGrupoLoader)return;window.__sinalGrupoLoader=1;var s=document.createElement("script");s.defer=true;s.src="/assets/js/sinal-analytics.js?v=1";document.head.appendChild(s);})();

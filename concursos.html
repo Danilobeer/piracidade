@@ -108,6 +108,7 @@ footer{border-top:1px solid #dbe5f3;background:#fff;margin-top:10px}
 
 <!-- cursinhos-nomeiae-2027: melhoria dos cursinhos pedida por Danilo 02/01/2027 -->
 <style id="cursinhos-nomeiae-css">
+/* capa do topo: no celular sem teto de altura p/ mascote/logo/titulo inteiros (Danilo 02/01/2027 05:06: banner cortado) */
 .pira-capa-2027 img{max-height:340px;object-fit:cover;object-position:center 30%}
 .cursinhos{background:linear-gradient(135deg,#071a3d,#0b2a5e 55%,#073b4a);border-radius:20px;padding:22px 20px 18px;margin:14px auto 6px;color:#fff;box-shadow:0 16px 40px #0a1e4a33}
 .cursinhos .cu-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -136,7 +137,7 @@ footer{border-top:1px solid #dbe5f3;background:#fff;margin-top:10px}
 .cursinhos .cu-prod{background:#eef2f7;color:#5b6b80;border:1.5px dashed #b9c7d8;text-align:center;font-weight:800;font-size:14px;border-radius:10px;padding:10px 8px}
 .cursinhos .cu-vazio{display:none;background:#ffffff1f;border-radius:12px;padding:16px;text-align:center;font-weight:700;margin-top:12px}
 @media(max-width:1100px){.cursinhos .cu-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.pira-capa-2027 img{max-height:150px}.cursinhos{padding:16px 14px 14px;border-radius:16px}.cursinhos h2{font-size:24px}.cursinhos .cu-logo{font-size:24px}.cursinhos .cu-grid{grid-template-columns:1fr}.cursinhos .cu-sub{font-size:15px}}
+@media(max-width:760px){.pira-capa-2027 img{max-height:none;height:auto;object-fit:contain}.cursinhos{padding:16px 14px 14px;border-radius:16px}.cursinhos h2{font-size:24px}.cursinhos .cu-logo{font-size:24px}.cursinhos .cu-grid{grid-template-columns:1fr}.cursinhos .cu-sub{font-size:15px}}
 </style>
 <section class="cursinhos" id="cursinhos" aria-label="Cursinhos Nomeiaê">
 <div class="cu-top"><div class="cu-logo">nomeia<b>ê</b><small>CURSINHO GRÁTIS · GRUPO DPCORP</small></div>
@@ -269,7 +270,7 @@ window.addEventListener("load",function(){var wrap=document.querySelector(".conc
    f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
    f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
    f.style.cssText="position:absolute;inset:0;border:0;background:transparent;width:"+w+"px;height:"+h+"px;overflow:hidden;display:block";
-   if(slot.classList.contains("ad-faixa")){var esc=Math.min(1,(slot.clientWidth||w)/w);f.style.left="50%";f.style.right="auto";f.style.transformOrigin="top center";f.style.transform="translateX(-50%) scale("+esc+")";}
+   if(slot.classList.contains("ad-faixa")){var ajustarFaixa=function(){var esc=Math.min(1,(slot.clientWidth||w)/w);slot.style.height=(h*esc+3)+"px";f.style.left="50%";f.style.right="auto";f.style.top="0";f.style.transformOrigin="top center";f.style.transform="translateX(-50%) scale("+esc+")";};ajustarFaixa();window.addEventListener("resize",ajustarFaixa);}
    f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("concursos-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
    var ok=false;
    window.addEventListener("message",function(ev){if(ev.source===f.contentWindow&&ev.data==="concursos-ad-filled"){ok=true;slot.setAttribute("data-preenchido","sim");}});

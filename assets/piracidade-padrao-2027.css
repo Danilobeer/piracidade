@@ -67,7 +67,7 @@ html.pc27-on *{box-sizing:border-box}
 .pc27-titulo p{max-width:62%}
 .pc27-titulo img.pc27-mascote-t{position:absolute;right:18px;bottom:0;height:190px;width:auto}
 .pc27-titulo-barra{display:flex;align-items:baseline;gap:12px;background:#fff;border-radius:12px;padding:12px 18px;margin:12px 0 4px}
-.pc27-titulo-barra h1{font-size:24px;margin:0;color:#0f1e3d}
+.pc27-titulo-barra h1,.pc27-titulo-barra h2{font-size:24px;margin:0;color:#0f1e3d}
 .pc27-titulo-barra span{color:#64748b;font-size:13px}
 .pc27-main .pira-capa-2027{width:100%!important;margin:0 auto 6px!important;border-radius:16px}
 .pc27-arquivo{background:#fff;border-radius:16px;padding:22px;margin-top:26px}

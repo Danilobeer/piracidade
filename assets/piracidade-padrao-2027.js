@@ -143,7 +143,7 @@
    main.insertBefore(capa,main.firstChild);
    /* hero antigo da secao/cidade substituido pela capa personalizada */
    main.querySelectorAll("#inicio,.hero,.hero-cidades,.manda-pra-gente-banner").forEach(function(e){e.style.display="none"});
-   var barra=el('<div class="pc27-titulo-barra"><h1>'+esc(nome)+'</h1><span>PiraCidade · Piracicaba e região</span></div>');
+   var barra=el('<div class="pc27-titulo-barra"><h2>'+esc(nome)+'</h2><span>PiraCidade · Piracicaba e região</span></div>');
    capa.after(barra);return;
   }
   main.querySelectorAll(".hero-pag").forEach(function(e){e.style.display="none"});
@@ -154,14 +154,18 @@
   var t=el('<section class="pc27-titulo"><span class="pc27-tag">PiraCidade</span><h1>'+esc(nome)+'</h1><p>Piracicaba e as 24 cidades da região, todos os dias.</p><img class="pc27-mascote-t" src="'+MASCOTE+'" alt="Seu Pira, mascote do PiraCidade"></section>');
   main.insertBefore(t,main.firstChild);
  }
+ function faixaHouse(house){
+  var d=document.createElement("div");d.className="pc27-banner728";d.setAttribute("aria-label","Publicidade");
+  d.innerHTML='<a style="background:'+house.g+'" href="'+house.href+'"><span class="pc27-b-t">'+esc(house.n)+'</span><small>Publicidade · '+esc(house.s)+' · 728 × 90</small></a>';
+  return d;
+ }
  function anunciosFluxo(main){
   var topoAd=banner728("anuncie");topoAd.classList.add("pc27-ad-topo");
   var ancora=main.querySelector(".pc27-titulo-barra")||main.querySelector(".pc27-titulo,.pira-capa-2027,.xv27-hero");
   if(ancora)ancora.after(topoAd);else main.insertBefore(topoAd,main.firstChild);
-  var wrap300=document.createElement("div");wrap300.className="pc27-300";
-  wrap300.appendChild(slot(300,250,HOUSE[16]));
+  var wrap300=faixaHouse(HOUSE[16]);
   var grade=main.querySelector(".grid");
-  if(grade){var w3=document.createElement("div");w3.className="pc27-300";w3.appendChild(slot(300,250,HOUSE[15]));grade.after(w3);}
+  if(grade){grade.after(faixaHouse(HOUSE[15]));}
   main.appendChild(banner728("anuncie"));
   main.appendChild(wrap300);
   main.appendChild(banner728("muse"));
@@ -282,7 +286,33 @@
  var CLUBES={'/xv.html':['pc27-clube-xv','#111','#fff'],'/capivariano.html':['pc27-clube-capivariano','#a31219','#fff'],'/inter-de-limeira.html':['pc27-clube-inter','#111','#fff'],'/velo-clube.html':['pc27-clube-velo','#8f1220','#0a6b3a'],'/uniao-sao-joao.html':['pc27-clube-uniao','#0a6b3a','#fff']};
  function fotoCards(){
   var T=window.PIRACIDADE_TEMAS||{};
-  document.querySelectorAll('[data-img]').forEach(function(e){var u=T[e.getAttribute('data-img')];if(u){e.style.backgroundImage='url("'+u+'")';e.classList.add('pc27-com-foto');}});
+  /* pente-fino 02/01/2027: trava anti-repeticao de foto por pagina (860 repetidas renderizadas) */
+  var GRUPOS=[
+   [/camara|sessao|orcamento|credito|iptu|refis|prefeitura|vereador|economia|banco/,['camara-municipal.webp','economia-papel.webp','comercio.webp','comercio-calcada.webp','mercado.webp','praca-centro-historico.webp','bib-cidade-avenida-rio-01.webp','rua-bairro.webp','rua-bairro-2.webp','rua-carros.webp']],
+   [/saude|ubs|vacina|dengue|hospital|idoso|clinica/,['ubs.webp','bib-saude-clinica-01.webp','ambulancia.webp','ambulancia-cena.webp','vacinacao.webp','saude-cadeira-rodas.webp','bib-moradia-condominio-idosos-01.webp']],
+   [/policia|viatura|preso|droga|furto|roubo|crime|operacao/,['viatura.webp','policial-noite-rua.webp','bib-policial-operacao-rua-01.webp','bib-policial-motos-recuperadas-01.webp','bib-policial-terreno-baldio-01.webp','rio-claro-viatura-gcm.webp']],
+   [/escola|educacao|aluno|creche|concurso|biblioteca/,['sala-aula.webp','criancas-escola.webp','bib-educacao-escola-municipal-01.webp','biblioteca.webp','formatura.webp','qualifica-sp-cursos.webp']],
+   [/chuva|temporal|enchente|alagamento|calor|clima/,['chuva-alagamento.webp','bib-tempo-calor-tempestade-01.webp','calor-sombra.webp','deslizamento-arvores.webp','corrego-verde.webp']],
+   [/festa|carnaval|show|cultura|teatro|natal|evento/,['festa-show.webp','festa-fogos.webp','palco-festa.webp','cultura-danca.webp','teatro-palco.webp','teatro.webp','bib-cultura-teatro-praca-01.webp','praca-natal.webp','feira-gastronomica.webp','museu.webp']],
+   [/esporte|futebol|estadio|volei|atleta|quadra/,['estadio-futebol.webp','estadio.webp','esporte-pista.webp','quadra.webp','piscina.webp']],
+   [/transito|rodovia|estrada|carro|moto|onibus|acidente/,['rodovia.webp','bib-transito-rodovia-01.webp','rua-carros.webp','acidente-carro-noite.webp','onibus.webp','pavimentacao.webp']],
+   [/comercio|loja|mercado|empresa|fabrica|industria|emprego/,['comercio.webp','comercio-calcada.webp','mercado.webp','fabrica.webp','feira-empregos.webp','feira-produtor.webp','bib-industria-baterias-01.webp']],
+   [/agro|cana|fazenda|produtor|gado|trator/,['canavial.webp','agro-produtor-rio.webp','bib-agro-bezerras-01.webp','gado.webp','trator.webp','laranjal.webp','feira-produtor.webp']],
+   [/obra|drenagem|reforma|coleta|lixo/,['pavimentacao.webp','bib-obras-drenagem-01.webp','bib-cidade-praca-reforma-01.webp','coleta.webp','bib-cidade-cacareco-coleta-01.webp']],
+   [/rio|ponte|praca|parque|serra|turismo|cidade|bairro/,['rio-ponte.webp','praca-centro-historico.webp','praca-pessoas.webp','parque-lago.webp','serra-cidade.webp','bib-cidade-avenida-rio-01.webp','bib-cidade-praca-reforma-01.webp','igreja-praca.webp','corrego-verde.webp','rua-bairro.webp','rua-bairro-2.webp','patrimonio-usina.webp','pirassununga-rio-cachoeira-emas.webp']]
+  ];
+  var TODAS=Object.keys(T),usadas={};
+  function norm(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  function escolher(chave,ctx){
+   var u=T[chave];
+   if(u&&!usadas[u]){usadas[u]=1;return u}
+   var txt=norm((chave||'')+' '+(ctx||'')),pool=GRUPOS[GRUPOS.length-1][1];
+   for(var i=0;i<GRUPOS.length;i++)if(GRUPOS[i][0].test(txt)){pool=GRUPOS[i][1];break}
+   for(var j=0;j<pool.length;j++)if(T[pool[j]]&&!usadas[T[pool[j]]]){usadas[T[pool[j]]]=1;return T[pool[j]]}
+   for(var k=0;k<TODAS.length;k++)if(!usadas[T[TODAS[k]]]){usadas[T[TODAS[k]]]=1;return T[TODAS[k]]}
+   return u;
+  }
+  document.querySelectorAll('[data-img]').forEach(function(e){var u=escolher(e.getAttribute('data-img'),e.textContent);if(u){e.style.backgroundImage='url("'+u+'")';e.classList.add('pc27-com-foto');}});
   document.querySelectorAll('.card.noticia[style*="piracidade-temas/"]').forEach(function(e){var m=(e.getAttribute('style')||'').match(/piracidade-temas\/([^\/'")]+)/);if(m&&T[m[1]]){e.style.backgroundImage='url("'+T[m[1]]+'")';e.classList.add('pc27-com-foto');}});
   document.querySelectorAll('img[data-tema],img[data-tema-lazy]').forEach(function(i){var u=T[i.getAttribute('data-tema')||i.getAttribute('data-tema-lazy')];if(u&&!i.getAttribute('src'))i.src=u;});
   document.querySelectorAll('article.card').forEach(function(c){

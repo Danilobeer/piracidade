@@ -1,334 +1,270 @@
-<!DOCTYPE html>
-<html lang="pt-BR" data-pira="contato"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self' https://docs.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="pt-BR"><!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org; frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://bauval.org; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contato | PiraCidade</title>
 <meta name="description" content="Fale com o PiraCidade: pauta, correção, publicidade, privacidade (LGPD) e relato responsável de segurança.">
 <link rel="canonical" href="https://piracidade.com.br/contato.html">
-<link rel="icon" href="assets/piracidade-favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#041e42">
-<meta property="og:type" content="website"><meta property="og:site_name" content="PiraCidade"><meta property="og:locale" content="pt_BR">
-<meta property="og:url" content="https://piracidade.com.br/contato.html"><meta property="og:title" content="Contato | PiraCidade">
+<meta property="og:title" content="Contato — PiraCidade">
 <meta property="og:description" content="Fale com o PiraCidade: pauta, correção, publicidade, privacidade (LGPD) e relato responsável de segurança.">
-<meta property="og:image" content="https://piracidade.com.br/assets/piracidade-capa.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/svg+xml"><meta property="og:image:alt" content="PiraCidade — A cidade em destaque">
-<style>
-:root{--navy:#041e42;--navy2:#072c5e;--blue:#0b6fa3;--cyan:#19a7e0;--ink:#10233c;--mut:#5a6b7a;--line:#dbe5ee;--bg:#f4f7fa;--gold:#f5b921;--green:#2e9e5b}
-*{box-sizing:border-box}html{scroll-padding-top:150px}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #facc15;box-shadow:0 0 0 5px #04102f;border-radius:4px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:99}
-.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
-
-.topbar{background:#031633;color:#cfe3f5;font-size:13px}
-.topbar .wrap{display:flex;gap:18px;align-items:center;min-height:36px;flex-wrap:wrap}
-.topbar b{color:#fff}.topbar .sp{flex:1}.topbar a{color:#cfe3f5;font-weight:600}
-header.mast{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff}
-.mast-row{display:flex;align-items:center;gap:28px;min-height:124px;padding:10px 0}
-.mast .logo{height:104px;width:auto;display:block}
-nav.main{display:flex;gap:4px;flex-wrap:wrap;flex:1}
-nav.main a{color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:12px 10px;border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center}
-nav.main a[aria-current]{border-bottom-color:var(--cyan)}
-.mast-actions{display:flex;align-items:center;gap:12px}
-.icon-btn{width:48px;height:48px;border-radius:50%;border:2px solid #7fb6d9;background:transparent;color:#fff;font-size:20px;cursor:pointer}
-.btn-anuncie{background:var(--cyan);color:#fff;font-weight:800;border-radius:999px;padding:13px 22px;min-height:48px;display:inline-flex;align-items:center;gap:8px}
-.btn-anuncie:hover{background:var(--blue);text-decoration:none}
-.hamb{display:none;background:none;border:0;color:#fff;font-size:28px;width:48px;height:48px;cursor:pointer}
-.searchbar{display:none;background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
-.searchbar.open{display:block}
-.searchbar form{display:flex;gap:10px}.searchbar input{flex:1;font:inherit;padding:12px 16px;border:2px solid var(--blue);border-radius:999px;min-height:48px}
-.searchbar button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:0 26px;font-weight:800;cursor:pointer;min-height:48px}
-.tabs{display:none}
-
-.ad{margin:22px auto;text-align:center}
-.ad small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.ad .slot{margin:0 auto;border-radius:12px;background:linear-gradient(90deg,#072c5e,#0b6fa3);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px;text-align:center}
-.ad .slot:hover{text-decoration:none;filter:brightness(1.08)}
-.ad .slot b{font-size:20px;font-weight:900;color:#fff}.ad .slot span{font-size:13.5px;color:#d7e9f7}
-
-.ad-970 .slot{max-width:970px;min-height:110px}.ad-728 .slot{max-width:728px;min-height:110px}
-
-.hero-grid{display:grid;grid-template-columns:3fr 1fr;gap:22px;margin-top:8px}
-.ticker{background:#fff;border-bottom:1px solid var(--line)}
-.ticker .wrap{display:flex;gap:16px;align-items:center;min-height:46px;overflow:hidden}
-.ticker .rot{background:#d92d20;color:#fff;font-weight:900;font-size:12.5px;letter-spacing:.05em;padding:7px 14px;border-radius:6px;white-space:nowrap}
-.ticker .itens{display:flex;gap:26px;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}
-.ticker .itens a{overflow:hidden;text-overflow:ellipsis;max-width:340px}
-.ticker .vermais{margin-left:auto;color:var(--blue);font-weight:800;white-space:nowrap}
-.rail{display:flex;flex-direction:column;gap:16px}
-.rail-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(4,30,66,.07)}
-.rail-card .foto{aspect-ratio:16/7.5;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--blue))}
-.rail-card .foto img{width:100%;height:100%;object-fit:cover;display:block}
-.rail-card .corpo{padding:11px 14px 13px}.rail-card h3{font-size:15px;line-height:1.3;margin:6px 0 4px}
-.destaque{position:relative}
-.destaque .foto{aspect-ratio:16/9.2!important}
-.destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.93) 42%);color:#fff;padding:70px 30px 26px}
-.destaque h1{color:#fff;max-width:72%}.destaque p{color:#e3eef8;max-width:68%}.destaque .meta{color:#cfe3f5}.destaque .meta b{color:#fff}
-.hero-capivara{position:absolute;right:18px;bottom:0;height:62%;width:auto;z-index:3;pointer-events:none}
-.hero-balao{position:absolute;right:24px;bottom:34%;z-index:4;background:rgba(255,255,255,.96);color:var(--navy);border-radius:14px;padding:14px 16px;max-width:230px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-.hero-balao small{color:var(--blue);font-weight:800}.hero-balao b{display:block;font-size:19px;line-height:1.2;margin:2px 0 10px}
-.hero-balao a{background:var(--cyan);color:#fff;font-weight:800;border-radius:8px;padding:10px 14px;display:inline-block}
-.suacidade{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:20px}
-.suacidade .card.big .foto{aspect-ratio:16/10}
-.servdia{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;border-radius:16px;padding:22px}
-.servdia h2{color:#fff;border:0;padding:0}.servdia ul{list-style:none;margin:0;padding:0}
-.servdia li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.18);font-weight:700}
-.servdia li a{color:#fff}.servdia .btn{display:block;text-align:center;background:var(--cyan);color:#fff;font-weight:900;border-radius:9px;padding:13px;margin-top:16px}
-.servdia p{color:#cfe3f5;font-size:13px}
-.btn-assine{background:var(--cyan);color:#fff!important;font-weight:900;border-radius:999px;padding:8px 18px}
-
-.destaque{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(4,30,66,.08)}
-.destaque .foto{position:relative;aspect-ratio:16/8.2;background:linear-gradient(135deg,var(--navy2),var(--blue))}
-.destaque .foto img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;top:16px;left:16px;background:var(--cyan);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px 12px;border-radius:6px;text-transform:uppercase}
-.tag.cidade-tag{left:auto;right:16px;background:rgba(4,30,66,.75);text-transform:none;letter-spacing:0}
-.destaque .corpo{padding:22px 26px 26px}
-.destaque h1{font-size:38px;line-height:1.15;margin:0 0 12px;color:var(--navy)}
-.destaque p{color:#33475e;font-size:17px;margin:0 0 14px}
-.meta{color:var(--mut);font-size:14px}.meta b{color:var(--blue)}
-.capivara{background:linear-gradient(160deg,#0a4d8f,#062a57);color:#fff;border-radius:16px;padding:24px;position:relative;overflow:hidden}
-.capivara .kicker{color:#9fd8f5;font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
-.capivara h2{font-size:30px;line-height:1.15;margin:8px 0 10px;max-width:65%}
-.capivara p{color:#d7e9f7;max-width:62%;margin:0 0 16px}
-.capivara img{position:absolute;right:6px;bottom:0;height:86%;width:auto}
-.capivara .btn{background:var(--cyan);color:#fff;font-weight:800;padding:12px 18px;border-radius:8px;display:inline-block;position:relative;z-index:2}
-.balao{position:absolute;top:18px;right:18px;background:#fff;color:var(--navy);font-weight:800;font-size:13px;border-radius:14px;padding:8px 12px;z-index:2;text-align:center}
-.maislidas{background:#fff;border-radius:16px;padding:20px 22px;margin-top:22px;box-shadow:0 2px 14px rgba(4,30,66,.08)}
-.maislidas h2,.sec-h{font-size:20px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);border-left:5px solid var(--cyan);padding-left:12px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center}
-.maislidas h2 a,.sec-h a{font-size:13px;color:var(--blue);text-transform:none;letter-spacing:0}
-.maislidas ol{list-style:none;margin:0;padding:0;counter-reset:ml}
-.maislidas li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.maislidas li:last-child{border:0}
-.maislidas .n{font-size:32px;font-weight:900;color:var(--cyan);line-height:1;min-width:30px}
-.maislidas h3{font-size:15.5px;margin:0 0 3px;line-height:1.3}
-
-section.bloco{margin:34px 0}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(4,30,66,.07);display:flex;flex-direction:column}
-.card .foto{aspect-ratio:16/9.5;background:linear-gradient(135deg,var(--navy2),var(--blue));overflow:hidden}
-.card .foto img{width:100%;height:100%;object-fit:cover;display:block}
-.card .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cat{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);align-self:flex-start;padding:3px 9px;border-radius:5px}
-.cat.cultura{background:var(--green)}.cat.esporte{background:#12805c}.cat.policia{background:#b3261e}.cat.economia{background:#8a6d00}.cat.clima{background:#c25700}.cat.servico{background:#5b4bc4}
-.card h3{font-size:16.5px;line-height:1.3;margin:0}
-.card p{font-size:14px;color:#44586e;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{margin-top:auto;padding-top:6px}
-.mais-btn{display:block;margin:24px auto 0;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:800;border-radius:999px;padding:13px 34px;cursor:pointer;font:inherit;min-height:48px}
-
-.trio{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:22px}
-.painel{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(4,30,66,.07)}
-.painel ul{list-style:none;margin:0;padding:0}.painel li{padding:9px 0;border-bottom:1px solid var(--line)}
-.painel li:last-child{border:0}.painel h3{font-size:15.5px;margin:0}
-.enquete label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;min-height:48px}
-.enquete button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer;min-height:48px}
-.enquete .res{font-size:14px;color:var(--mut)}
-.clubes{display:flex;gap:12px;flex-wrap:wrap}
-.clubes a{background:var(--navy);color:#fff;font-weight:800;border-radius:12px;padding:16px 20px;flex:1;text-align:center;min-width:150px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-.chips a b{color:var(--blue);margin-left:6px}
-
-footer{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#d7e9f7;margin-top:44px;border-radius:36px 36px 0 0}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:28px;padding:40px 0 28px}
-footer .logo{height:84px;width:auto}
-footer h3{color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
-footer ul{list-style:none;margin:0;padding:0}footer li{margin:7px 0}footer a{color:#d7e9f7}
-.news form{display:flex;gap:8px}.news input{flex:1;font:inherit;padding:12px 14px;border-radius:999px;border:0;min-height:48px;min-width:0}
-.news button{background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer;min-height:48px}
-.foot-base{border-top:1px solid rgba(255,255,255,.18);padding:16px 0 90px;font-size:13.5px;text-align:center}
-.bottombar{display:none}
-.pf-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:28px;padding-top:40px;padding-bottom:28px}
-.pf-logo{height:84px;width:auto;display:block}
-.pf-redes{display:flex;gap:14px;font-weight:800}
-.pf-base{border-top:1px solid rgba(255,255,255,.18);padding:16px 20px 90px;font-size:13.5px;text-align:center}
-footer form{display:flex;gap:8px}footer input{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:999px;border:0;min-height:48px}footer button{background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer;min-height:48px}
-@media(max-width:900px){.pf-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:680px){.pf-grid{grid-template-columns:1fr}}
-
-main{display:flex;flex-direction:column}
-.top-search{display:flex;align-items:center;gap:8px}
-.top-search input{font:inherit;font-size:14px;padding:9px 14px;border:0;border-radius:999px;min-height:40px;width:190px}
-.top-search button{background:var(--cyan);color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:800;min-height:40px;cursor:pointer}
-.redes{display:flex;gap:14px;font-weight:700}
-.drawer{display:none;background:#fff;border-bottom:2px solid var(--line);padding:10px 0}
-.drawer.open{display:block}
-.drawer a{display:block;padding:13px 20px;font-weight:800;color:var(--navy);min-height:48px}
-.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.video-card{background:var(--navy);color:#fff;border-radius:14px;padding:20px;min-height:170px;display:flex;flex-direction:column;gap:10px}
-.video-card .play{width:52px;height:52px;border-radius:50%;background:#e62117;display:flex;align-items:center;justify-content:center;font-size:20px}
-.video-card h3{margin:0;font-size:16px;line-height:1.35}.video-card span{color:#cfe3f5;font-size:13.5px;margin-top:auto}
-.maislidas .thumb{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none}
-.clubes a small{display:block;font-weight:600;color:#cfe3f5;margin-top:5px}
-.bottombar button{flex:1;background:none;border:0;font:inherit;font-size:11.5px;font-weight:700;color:var(--mut);padding:8px 2px 7px;min-height:52px;cursor:pointer}
-.bottombar button b{display:block;font-size:19px;line-height:1.15}
-.tabs-wrap{position:relative}
-@media(max-width:900px){.videos{grid-template-columns:repeat(2,1fr)}}
-
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.trio{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}nav.main{display:none}.hamb{display:block}}
-@media(max-width:680px){
- .topbar{display:none}
- .mast-row{min-height:96px;justify-content:space-between;padding:6px 0}
- .mast .logo{height:80px}
- .btn-anuncie{display:none}
- .tabs{display:flex;gap:2px;overflow-x:auto;background:var(--navy);padding:0 8px;scrollbar-width:none}
- .tabs a{color:#fff;font-weight:800;font-size:13px;text-transform:uppercase;padding:12px 12px;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
- .tabs a[aria-current]{border-bottom-color:var(--cyan)}
- .wrap{padding:0 14px}
- .ad-970 .slot,.ad-728 .slot{max-width:300px;min-height:250px}
- .hero-grid{display:contents}
- .destaque{order:1;margin-top:14px}
- #sec-ultimas{order:2}
- .ad-topo{order:3}
- .side-col{order:4;display:flex;flex-direction:column;gap:0}
- .ad-meio{order:5}
- #sec-suacidade{order:6}
- .ad-ultimo{order:7}
- .tabs{mask-image:linear-gradient(90deg,#000 88%,transparent)}
- .videos{grid-template-columns:1fr}
- .top-search{display:none}
- .destaque{position:relative}
- .destaque .foto{aspect-ratio:16/11}
- .destaque .corpo{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(3,22,51,.92) 38%);color:#fff;padding:52px 18px 18px}
- .destaque h1{font-size:24px;color:#fff}.destaque p{color:#e3eef8;font-size:14.5px}.destaque .meta{color:#cfe3f5}
- .capivara h2{font-size:24px}.capivara p{font-size:14.5px}
- .cards{grid-template-columns:1fr;gap:12px}
- .card{flex-direction:row;align-items:stretch}
- .card .foto{width:118px;flex:none;aspect-ratio:auto}
- .card .corpo{padding:11px 13px}.card h3{font-size:15px}.card p{display:none}
- .foot-grid{grid-template-columns:1fr;padding:30px 0 18px}
- .bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
- .bottombar a{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--mut);padding:8px 2px 7px;min-height:52px}
- .bottombar a b{display:block;font-size:19px;line-height:1.15}
- .bottombar a[aria-current]{color:var(--blue)}
+<meta property="og:image" content="https://danilobeer.github.io/assets/piracidade-capa.webp">
+<meta name="theme-color" content="#0A2A6B"><style>
+*{box-sizing:border-box}body{margin:0;background:#030a24}
+#pira-exato{margin:0;background:#030a24;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;position:relative}
+#pira-exato a{color:inherit;text-decoration:none}
+.topbar{background:#02061a;border-bottom:1px solid #ffffff1c;text-align:center;padding:7px 12px;font-size:12px}
+.topbar a{color:#e9d5ff;margin:0 10px}.topbar a:last-child{font-weight:700}
+#pira-exato .wrap{width:min(1014px,100%);margin:auto;padding:0 22px;position:relative;z-index:2}
+#pira-exato header{height:64px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #ffffff22;background:#04102fee;position:sticky;top:0;z-index:20;padding-left:max(22px,calc(50% - 485px));padding-right:max(22px,calc(50% - 485px))}
+#pira-exato header img{height:42px;object-fit:contain}
+#pira-exato nav{display:flex;gap:16px;font-size:13px;margin-left:auto;white-space:nowrap}
+#pira-exato nav a{opacity:.92}#pira-exato nav .on{border-bottom:2px solid #2f7bff;padding-bottom:5px}
+#pira-exato .search{border:1px solid #ffffff33;border-radius:7px;padding:7px 12px;font-size:12px;color:#cbd5e1;min-width:150px;white-space:nowrap}
+#pira-exato .rail{position:absolute;top:560px;width:160px;display:flex;flex-direction:column;gap:18px;z-index:5}
+#pira-exato .rail.l{left:calc(50% - 507px - 178px)}#pira-exato .rail.r{right:calc(50% - 507px - 178px)}
+#pira-exato .ad{border:1px dashed #3b82f688;border-radius:12px;background:#071638cc;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#bfdbfe;font-size:13px;text-align:center;padding:8px}
+#pira-exato .rail .ad{width:160px;height:600px}
+#pira-exato .banner{width:min(970px,100%);height:90px;margin:16px auto}
+#pira-exato .native{width:min(970px,100%);height:250px;margin:20px auto}
+#pira-exato .hero{position:relative;overflow:hidden;width:min(1014px,100%);margin:auto;min-height:238px;background-size:cover;background-position:center}
+#pira-exato .hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#030a24f5 0%,#030a24cc 40%,#030a2433 72%,#030a2477 100%)}
+#pira-exato .hero .wrap{display:flex;align-items:center;min-height:238px;padding-top:14px;padding-bottom:14px;width:100%}
+#pira-exato .hero .txt{max-width:520px;z-index:2}
+#pira-exato .pill{display:inline-block;border:1px solid #2f7bff88;border-radius:99px;padding:5px 12px;font-size:11px;letter-spacing:.12em;color:#bfdbfe;background:#071638aa}
+#pira-exato h1{font-size:40px;margin:10px 0 6px;letter-spacing:-1.5px;line-height:1.05;color:#fff}
+#pira-exato h1 span{color:#2f9bff}
+#pira-exato .sub{color:#dbeafe;font-size:16px;line-height:1.45;max-width:460px}
+#pira-exato .btn{display:inline-block;background:linear-gradient(90deg,#2563eb,#2f9bff);padding:11px 20px;border-radius:8px;font-weight:700;font-size:14px;margin:14px 10px 0 0}
+#pira-exato .btn.ghost{background:#07163899;border:1px solid #ffffff55}
+#pira-exato .hero .brand{margin-left:auto;text-align:center;z-index:2;display:flex;align-items:flex-end;position:relative}
+#pira-exato .hero .brand img.logo{width:318px;max-width:34vw;margin-bottom:30px;background:transparent}
+#pira-exato .hero .brand img.capy{height:180px;margin-left:-18px;background:transparent;filter:drop-shadow(0 14px 16px #000c)}
+#pira-exato .hero .brand .loc{position:absolute;right:185px;bottom:14px;color:#dbeafe;font-size:13px;text-shadow:0 1px 6px #000;white-space:nowrap}
+#pira-exato .chips{display:flex;gap:8px;align-items:center;overflow:hidden;padding:12px 0 4px}
+#pira-exato .chips-view{overflow:hidden;flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+#pira-exato .chips-track{display:flex;gap:8px;width:max-content;animation:piraFaixa 55s linear infinite;will-change:transform}
+#pira-exato .chips:hover .chips-track,#pira-exato .chips:focus-within .chips-track,#pira-exato .chips:active .chips-track{animation-play-state:paused}
+@keyframes piraFaixa{to{transform:translateX(calc(-50% - 4px))}}
+@media(prefers-reduced-motion:reduce){#pira-exato .chips-track{animation:none}#pira-exato .chips-view{overflow-x:auto;scrollbar-width:none}}
+#pira-exato .chips .lab{font-size:11px;letter-spacing:.1em;color:#93c5fd;white-space:nowrap}
+#pira-exato .chip{border:1px solid #ffffff2e;background:#071638;border-radius:8px;padding:8px 14px;font-size:13px;white-space:nowrap}
+#pira-exato .chip.on{background:#1d4ed8;border-color:#2f9bff;font-weight:700}
+#pira-exato h2{font-size:26px;margin:22px 0 2px;color:#fff}
+#pira-exato .muted{color:#aebadd;font-size:14px}
+#pira-exato .sec{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+#pira-exato .sec a{color:#60a5fa;font-size:13px;white-space:nowrap}
+#pira-exato .grid{display:grid;gap:14px;margin-top:14px}
+#pira-exato .g3{grid-template-columns:repeat(3,1fr)}
+#pira-exato .g4{grid-template-columns:repeat(4,1fr)}
+#pira-exato .card{position:relative;border-radius:12px;overflow:hidden;border:1px solid #ffffff26;min-height:218px;background-size:cover;background-position:center;display:flex;align-items:flex-end;transition:.25s}
+#pira-exato .card:hover{transform:translateY(-4px);border-color:#2f9bff}
+#pira-exato .card:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#030a2400 30%,#030a24e8 88%)}
+#pira-exato .card .in{position:relative;padding:14px}
+#pira-exato .tag{display:inline-block;color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;border-radius:5px;padding:3px 8px;margin-bottom:8px;text-transform:uppercase}
+#pira-exato .card h3{margin:0 0 6px;font-size:17px;line-height:1.3;color:#fff}
+#pira-exato .g4 .card{min-height:176px}#pira-exato .g4 .card h3{font-size:14px}
+#pira-exato .meta{color:#bfdbfe;font-size:12px}
+#pira-exato .split{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;margin-top:14px}
+#pira-exato .video{position:relative;border-radius:12px;overflow:hidden;border:1px solid #ffffff26;min-height:318px;background-size:cover;background-position:center;display:flex;align-items:flex-end}
+#pira-exato .video:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#030a2422,#030a24e8 90%)}
+#pira-exato .video .in{position:relative;padding:16px;z-index:2}
+#pira-exato .video h3{margin:6px 0 4px;font-size:20px;color:#fff}
+#pira-exato .rank{background:linear-gradient(160deg,#0a1c4d,#050f30);border:1px solid #ffffff26;border-radius:14px;padding:16px}
+#pira-exato .rank h3{margin:0 0 10px;font-size:17px;color:#fff}
+#pira-exato .rank ol{margin:0;padding:0;list-style:none}
+#pira-exato .rank li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #ffffff1c}
+#pira-exato .rank b.num{font-size:22px;color:#2f9bff}
+#pira-exato .rank .t{font-size:13px;line-height:1.35}
+#pira-exato .rank .meta{margin-top:3px}
+#pira-exato .allcities{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+#pira-exato .allcities a{border:1px solid #ffffff26;background:#071638;border-radius:10px;padding:12px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+#pira-exato .allcities a:hover{border-color:#2f9bff}
+#pira-exato .allcities a.on{background:#1d4ed8;border-color:#2f9bff;font-weight:700}
+#pira-exato .busca{width:100%;margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid #ffffff33;background:#071638;color:#fff;font-size:15px}
+#pira-exato footer{border-top:1px solid #ffffff22;padding:20px 22px;color:#94a3b8;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+#pira-exato footer img{height:34px;vertical-align:middle}
+#pira-open{position:fixed;inset:0;background:#030a24;z-index:99;display:flex;align-items:center;justify-content:center;animation:piraFade 1.7s forwards}
+#pira-open img{width:min(520px,84vw);animation:piraZoom 1.7s}
+@keyframes piraFade{0%,65%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes piraZoom{from{transform:scale(.82);opacity:0}35%{opacity:1}to{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#pira-open{display:none}#pira-exato .card{transition:none}}
+@media(max-width:1400px){#pira-exato .rail{display:none}}
+@media(max-width:1100px){#pira-exato nav{gap:12px;font-size:12px}#pira-exato .search{min-width:128px;padding:7px 9px}}
+@media(max-width:760px){
+#pira-exato header{padding-left:14px;padding-right:14px}
+#pira-exato nav,#pira-exato .search{display:none}
+#pira-exato h1{font-size:27px;margin:8px 0 5px}
+#pira-exato .pill{font-size:9px;padding:4px 8px;letter-spacing:.08em}
+#pira-exato .hero .brand img.logo{display:none}
+#pira-exato .hero .brand img.capy{height:112px;margin-left:-4px}
+#pira-exato .hero .brand{align-self:flex-end}
+#pira-exato .hero .brand .loc{display:none}
+#pira-exato .hero .wrap{min-height:188px;padding-top:12px;padding-bottom:12px}#pira-exato .hero{min-height:188px}
+#pira-exato .sub{font-size:12.5px;line-height:1.35;max-width:232px;margin:0}
+#pira-exato .btn{padding:8px 13px;font-size:12.5px;margin-top:9px}
+#pira-exato .btn.ghost{display:none}
+#pira-exato .banner{height:250px;width:min(300px,100%)}
+#pira-exato .bsz{font-size:0}#pira-exato .bsz:after{content:'Nativo • 300 × 250';font-size:12px}
+#pira-exato .g3,#pira-exato .g4{grid-template-columns:1fr}
+#pira-exato .g4 .card{min-height:92px}
+#pira-exato .split{grid-template-columns:1fr}
+#pira-exato .video{min-height:220px}
+#pira-exato .allcities{grid-template-columns:repeat(2,1fr)}
+#pira-exato .wrap{padding:0 14px}
+#pira-exato header img{height:36px}
+.topbar a{margin:0 5px}
 }
-@media(max-width:900px){.suacidade{grid-template-columns:1fr 1fr}.ticker .itens a:nth-child(n+2){display:none}}
-@media(max-width:680px){.rail{display:none}.hero-capivara{height:46%}.hero-balao{display:none}.destaque h1,.destaque p{max-width:100%}.suacidade{grid-template-columns:1fr}.ticker .rot{font-size:11px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-.page-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:26px 0 18px;flex-wrap:wrap}
-.page-h h1{font-size:52px;line-height:1;margin:0;color:var(--navy)}
-.page-h h1:before{content:"";display:inline-block;width:44px;height:14px;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--cyan));margin-right:16px;vertical-align:middle}
-.page-h p{color:var(--mut);margin:8px 0 0 60px}
-.crumb{font-size:14px;color:var(--mut)}.crumb b{color:var(--blue)}
-.busca-esp{display:flex;gap:0;margin-top:12px}.busca-esp input{font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:10px 0 0 10px;min-width:260px;min-height:48px}.busca-esp button{background:var(--blue);color:#fff;border:0;border-radius:0 10px 10px 0;padding:0 20px;font-weight:800;cursor:pointer}
-.jogos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
-.jogo-box{background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 2px 12px rgba(4,30,66,.07)}
-.jogo-box h2{font-size:16px;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin:0 0 12px;display:flex;justify-content:space-between}.jogo-box h2 span{color:var(--mut);font-size:13px;text-transform:none}
-.jogo{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
-.jogo b{color:var(--navy)}.jogo small{display:block;color:var(--mut)}
-.placar{font-size:30px;font-weight:900;color:var(--navy);white-space:nowrap}
-.btn-lembrar{background:var(--blue);color:#fff;font-weight:800;border-radius:999px;padding:10px 18px;white-space:nowrap}
-@media(max-width:900px){.jogos{grid-template-columns:1fr}.page-h h1{font-size:38px}.page-h p{margin-left:0}.busca-esp input{min-width:0;flex:1}}
-
-/* ===== Institucionais / serviço — padrão atual ===== */
-.page-h h1{font-size:clamp(34px,5vw,52px)}
-@media(max-width:680px){.page-h p{margin-left:0}.page-h{margin:18px 0 12px}}
-.doc{background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(4,30,66,.08);padding:28px 30px;max-width:920px}
-.doc h2{color:var(--navy);font-size:22px;margin:26px 0 8px}.doc h2:first-child{margin-top:0}
-.doc p{color:#33475e;margin:0 0 12px}.doc a{color:var(--blue);font-weight:700}
-.stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
-.stat4{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(4,30,66,.07);text-align:center}
-.stat4 b{font-size:30px;color:var(--navy);display:block}.stat4 span{color:var(--mut);font-size:14px}
-@media(max-width:680px){.stats4{grid-template-columns:1fr 1fr}.doc{padding:20px 16px}}
-.cards2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
-@media(max-width:900px){.cards2{grid-template-columns:1fr}}
-.painel2{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(4,30,66,.07)}
-.painel2 h2{color:var(--navy);font-size:19px;margin:0 0 8px}.painel2 p{color:#33475e;margin:0}
-.painel2 a{color:var(--blue);font-weight:700;word-break:break-word}
-.anuncie-box{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;border-radius:16px;padding:28px 30px;margin:22px 0;scroll-margin-top:160px}
-.anuncie-box h2{color:#fff;margin:0 0 8px;font-size:26px}.anuncie-box p{color:#d7e9f7;margin:0 0 14px}
-.anuncie-box a.btn{background:var(--cyan);color:#fff;font-weight:900;border-radius:999px;padding:13px 24px;display:inline-block;min-height:48px}
-.lista-noticias{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-@media(max-width:680px){.lista-noticias{grid-template-columns:1fr}}
-.lista-noticias article{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 12px rgba(4,30,66,.07)}
-.lista-noticias h3{margin:4px 0;font-size:16.5px;line-height:1.3}.lista-noticias .meta{font-size:13px}
-.busca-arq{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.busca-arq input{flex:1;min-width:220px;font:inherit;padding:12px 16px;border:2px solid var(--blue);border-radius:999px;min-height:48px;background:#fff}
-.paginacao{display:flex;gap:14px;align-items:center;justify-content:center;margin:22px 0}
-.paginacao button{background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:800;border-radius:999px;padding:12px 26px;cursor:pointer;font:inherit;min-height:48px}
-.paginacao button:disabled{opacity:.4;cursor:default}
-.arq-card{background:#fff;border-radius:14px;padding:16px 20px;margin:12px 0;box-shadow:0 2px 12px rgba(4,30,66,.07)}
-.arq-card h2{font-size:19px;margin:4px 0;line-height:1.3}
-.filtros{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.filtros input,.filtros select{flex:1;min-width:180px;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:48px}
-.grid-prazos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-@media(max-width:680px){.grid-prazos{grid-template-columns:1fr}}
-.prazo-card{background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 12px rgba(4,30,66,.07)}
-.prazo-card .topo{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.prazo-card .cidade{font-weight:900;color:var(--blue);text-transform:uppercase;font-size:13px;letter-spacing:.04em}
-.prazo-card .cat2{background:#e8efff;color:var(--navy);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
-.prazo-card h2{font-size:20px;margin:0;line-height:1.25;color:var(--navy)}
-.prazo-box{background:var(--navy);color:#fff;border-radius:12px;padding:10px 12px}.prazo-box b{color:var(--gold)}
-.falta{float:right;font-weight:900}.falta.urgente{color:#ff8a8a}.falta.perto{color:var(--gold)}.falta.ok{color:#8be3a8}
-.prazo-card p{margin:0;color:#33475e}.prazo-card a.btn{margin-top:auto;background:var(--blue);color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:800;min-height:48px}
-.aviso{background:#fff3cd;color:#5c4700;border-radius:12px;padding:12px 16px;font-weight:700;text-align:center;margin:14px 0}
-.vazio{background:#fff;border-radius:16px;padding:36px;text-align:center;color:var(--mut);grid-column:1/-1}
-.giro-grid{display:grid;gap:14px;max-width:920px}
-.erro404{text-align:center;padding:44px 20px 10px}.erro404 .cod{font-size:clamp(64px,12vw,120px);font-weight:900;color:var(--navy);line-height:1}
-.erro404 h1{color:var(--navy);font-size:clamp(28px,5vw,42px);margin:8px 0}.erro404 p{color:var(--mut);max-width:560px;margin:0 auto 20px}
-.erro404 a.btn{background:var(--blue);color:#fff;font-weight:900;border-radius:999px;padding:13px 24px;display:inline-block;margin:6px;min-height:48px}
-
-/* Banner topo padrão PDF (hero Notícias/Cidades) */
-.hero-pag{background:linear-gradient(105deg,#eef6fd 0%,#f7fbff 55%,#e3f2e9 100%);border-bottom:1px solid var(--line);position:relative;padding:28px 20px 30px;overflow:hidden}
-.hero-pag .wrap{position:relative}
-.hero-pag h1{font-size:64px;line-height:1;margin:8px 0 10px;color:var(--navy);letter-spacing:-.02em}
-.hero-pag h1::after{content:"";display:block;width:110px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--green));margin-top:14px}
-.hero-pag .sub{font-size:17px;color:#33475e;max-width:520px;margin:0}
-.hero-pag .crumb{font-size:13.5px;color:var(--mut);font-weight:700;margin:0}
-.hero-pag .crumb a{color:var(--blue)}
-.hero-cap{position:absolute;right:290px;bottom:0;height:230px;width:auto;z-index:2;pointer-events:none}
-.hero-balao2{position:absolute;right:20px;top:44px;width:250px;background:#dcefff;border-radius:16px;padding:18px 20px;color:var(--navy);z-index:3}
-.hero-balao2 b{font-size:20px;line-height:1.25;display:block}
-.hero-balao2 p{color:#33475e;font-size:14.5px;margin:6px 0 0}
-.hero-balao2::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#dcefff}
-.hero-pag .escudo{width:110px;height:110px;object-fit:contain;float:left;margin:6px 22px 10px 0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 8px 28px rgba(4,30,66,.12)}
-.hero-pag .kicker{color:var(--blue);font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase;margin:0}
-.hero-pag .clube-atalhos{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;clear:left}
-.hero-pag .clube-atalhos a{background:var(--navy);color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;text-decoration:none}
-@media(max-width:1100px){.hero-cap{right:18px;height:62%}.hero-balao2{position:relative;right:auto;top:auto;width:auto;margin:16px 0 0}.hero-pag{padding-bottom:0}.hero-cap{position:static;height:190px;display:block;margin:14px auto 0}}
-@media(max-width:680px){.hero-pag h1{font-size:40px}.hero-pag .escudo{width:84px;height:84px}}
-</style><link rel="stylesheet" href="assets/piracidade-final.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/piracidade-banner.css?v=4"><link rel="stylesheet" href="assets/piracidade-criticos.css?v=4"><meta name="twitter:card" content="summary_large_image"></head><body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="topbar"><div class="wrap">
-<span>📍 <b>Piracicaba, SP</b></span><span id="data-hoje"></span>
-<span>Piracicaba + 24 cidades</span><span class="sp"></span>
-<span class="redes"><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads</a></span>
-<form class="top-search" action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"><button type="submit">Buscar</button></form>
-<a class="btn-assine" href="#assinar">Receber notícias (grátis)</a>
-</div></div>
-<header class="mast"><div class="wrap"><div class="mast-row">
-<button class="hamb" id="hamb" aria-label="Abrir menu" aria-controls="gaveta" aria-expanded="false">☰</button>
-<a href="index.html" aria-label="PiraCidade — início"><img loading="eager" fetchpriority="high" decoding="async" class="logo" src="assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque" width="640" height="473"></a>
-<nav class="main" aria-label="Editorias"><a href="noticias.html">Notícias</a><a href="cidades.html">Cidades</a><a href="esporte.html">Esporte</a><a href="cultura.html">Cultura</a><a href="videos.html">Vídeos</a><a href="radar-de-prazos.html">Serviço</a><a href="eventos.html">Eventos</a><a href="contato.html" aria-current="page">Contato</a></nav>
-<div class="mast-actions"><button class="icon-btn" id="btn-busca" aria-label="Buscar notícias" aria-controls="busca" aria-expanded="false">⌕</button>
-<a class="btn-anuncie" href="contato.html#anuncie">● Anuncie</a></div>
-</div></div>
-<nav class="tabs" id="menu-mobile" aria-label="Seções"><a href="index.html">Início</a><a href="noticias.html">Notícias</a><a href="piracicaba.html">Cidade</a><a href="videos.html">Vídeos</a><a href="eventos.html">Eventos</a><a href="cidades.html">Região</a><a href="esporte.html">Esporte</a><a href="radar-de-prazos.html">Serviço</a><a href="contato.html#anuncie">Anuncie</a> ›</nav>
-<nav class="drawer" id="gaveta" aria-label="Menu completo">
-<a href="index.html">Início</a><a href="noticias.html">Notícias</a><a href="piracicaba.html">Cidade — Piracicaba</a><a href="cidades.html">Região — 25 cidades</a><a href="cultura.html">Cultura</a><a href="esporte.html">Esporte</a><a href="economia.html">Economia</a><a href="saude.html">Saúde</a><a href="educacao.html">Educação</a><a href="concursos.html">Concursos</a><a href="videos.html">Vídeos</a><a href="eventos.html">Eventos</a><a href="radar-de-prazos.html">Radar de prazos</a><a href="giro-de-domingo.html">Giro de domingo</a><a href="arquivo.html">Arquivo de notícias</a><a href="sobre.html">Quem somos</a><a href="contato.html">Contato</a><a href="contato.html#anuncie">Anuncie</a>
-</nav></header>
-<div class="searchbar" id="busca"><div class="wrap"><form action="arquivo.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"><button type="submit">Buscar</button></form></div></div>
-<section class="hero-pag"><div class="wrap"><p class="crumb"><a href="index.html">Início</a> › <b>Contato</b></p><h1>Contato</h1><p class="sub">Fale com o PiraCidade: pauta, correção, publicidade, privacidade (LGPD) e relato responsável de segurança.</p><img loading="lazy" decoding="async" class="hero-cap" src="assets/mascote-seu-pira-neutro.svg" alt="Seu Pira, mascote repórter do PiraCidade"><div class="hero-balao2"><b>Capivara repórter traz as notícias da cidade</b><p>Informação com credibilidade, do jeito que Piracicaba gosta.</p></div></div></section> <main class="wrap" id="conteudo">
-<div class="cards2">
-<section class="painel2 contato-oficial"><h2>Canais oficiais do PiraCidade</h2><p>Fale com a redação somente pelos canais abaixo. O PiraCidade não pede pagamento, código ou senha por mensagem.</p><ul><li>E-mail da redação: <a href="mailto:contato@piracidade.com.br">contato@piracidade.com.br</a></li><li>Envie sua notícia: <a href="mailto:jornalismo@piracidade.com.br">jornalismo@piracidade.com.br</a></li><li>Publicidade: <a href="mailto:comercial@piracidade.com.br">comercial@piracidade.com.br</a></li><li>Instagram: <a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener noreferrer">@piracidadeoficial</a></li></ul></section><section class="painel2" id="enviar-mensagem"><h2>01 · Enviar mensagem direto daqui</h2><p>Preencha a caixa abaixo e envie direto para a equipe do PiraCidade — pauta, correção, reclamação, publicidade, privacidade ou dúvida. Casos são verificados antes de virar matéria e as informações são de responsabilidade de quem envia. Emergência: 190 ou 193.</p><p role="note" style="border:1px solid #dbe5ee;border-radius:10px;padding:12px 14px;background:#fff"><b>Privacidade do formulário:</b> o formulário abaixo é do Google Forms e as respostas vão para a equipe do PiraCidade, só para atender sua mensagem. Não envie senha, código ou dado bancário. Alternativa: <a href="mailto:contato@piracidade.com.br">contato@piracidade.com.br</a>. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p><iframe title="Formulário de contato do PiraCidade" src="https://docs.google.com/forms/d/e/1FAIpQLSdlP-brtUkjKQdLCSFHViNm6Lxeask8tHoReWuAZNyowm8kPQ/viewform?embedded=true" width="100%" height="1180" frameborder="0" marginheight="0" marginwidth="0" loading="lazy" style="border:0;border-radius:14px;background:#fff;max-width:100%">Carregando formulário…</iframe><p>Se a caixa não carregar, <a href="https://docs.google.com/forms/d/e/1FAIpQLSdlP-brtUkjKQdLCSFHViNm6Lxeask8tHoReWuAZNyowm8kPQ/viewform" target="_blank" rel="noopener">abra o formulário de contato</a> ou escreva para <a href="mailto:contato@piracidade.com.br">contato@piracidade.com.br</a>. Para pauta com foto do bairro, use também o <a href="manda-pra-gente.html">Manda pra gente</a>.</p></section>
-<section class="painel2"><h2>02 · Correção de matéria</h2><p>Identificou erro ou conteúdo indevido? Envie o link da matéria e a correção sugerida; a redação analisa e corrige quando confirmado.</p></section>
-<section class="painel2"><h2>03 · Privacidade e segurança</h2><p>Solicitações de privacidade (LGPD) e relato responsável de vulnerabilidade pelo mesmo e-mail, com o assunto “Privacidade” ou “Segurança”.</p></section>
+#pira-exato .texto{background:linear-gradient(160deg,#0a1c4d,#050f30);border:1px solid #ffffff26;border-radius:14px;padding:20px 22px;margin-top:14px;line-height:1.65;color:#dbeafe;font-size:15px}
+#pira-exato .texto h3{color:#fff;margin:18px 0 6px;font-size:18px}
+#pira-exato .texto h3:first-child{margin-top:0}
+#pira-exato .texto a{color:#60a5fa;font-weight:700}
+#pira-exato .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+#pira-exato .num-card{background:#071638;border:1px solid #ffffff26;border-radius:12px;padding:16px;text-align:center}
+#pira-exato .num-card b{font-size:28px;color:#2f9bff;display:block}
+#pira-exato .num-card span{font-size:12px;color:#aebadd}
+#pira-exato .banner{height:90px!important;overflow:hidden}
+#pira-exato .native{height:250px!important;overflow:hidden}
+@media(max-width:760px){#pira-exato .nums{grid-template-columns:repeat(2,1fr)}#pira-exato .banner{height:250px!important}}
+</style><link rel="icon" href="/assets/piracidade-favicon.svg" type="image/svg+xml">
+<style id="pira-premium">
+body{background:#f2f6fb!important}
+#pira-open{display:none!important}
+#pira-exato{background:#f2f6fb!important;color:#0a1e4a!important}
+#pira-exato .topbar{background:#04102f}
+#pira-exato header{background:#04102f!important;box-shadow:0 6px 24px #0a1e4a33}
+#pira-exato header img{height:46px}
+#pira-exato nav a{padding:6px 10px;border-radius:999px;color:#e8f0fe!important}
+#pira-exato .topbar a{color:#c7d7f5!important}
+#pira-exato .hero .btn{color:#fff!important}
+#pira-exato .hero .btn.ghost{background:#04102f99}
+#pira-exato .sec a{color:#1468e6!important}
+#pira-exato .chips{color:#5b6b8c}
+#pira-exato nav a.on{background:#1468e6;color:#fff!important;border-bottom:0;font-weight:700}
+#pira-exato .search{background:#ffffff14;color:#dbeafe}
+#pira-exato .hero{width:min(1014px,calc(100% - 32px));margin:18px auto 6px;border-radius:22px;min-height:300px;box-shadow:0 18px 44px #0a1e4a2e}
+#pira-exato .hero .wrap{min-height:300px}
+#pira-exato .hero .brand{display:none!important}
+#pira-exato .hero .capy{max-height:190px!important;width:auto!important}
+#pira-exato .chips .chip{background:#fff;color:#0a1e4a;border:1px solid #d7e3f4;box-shadow:0 2px 8px #0a1e4a0d}
+#pira-exato .sec h2{color:#0a1e4a}
+#pira-exato .muted{color:#5b6b8c!important}
+#pira-exato .busca{background:#fff!important;color:#0a1e4a!important;border:1px solid #d7e3f4!important;border-radius:999px!important;padding:14px 20px!important}
+#pira-exato .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #0a1e4a1a;border:1px solid #e2eaf6;position:relative}
+#pira-exato .card .in{background:linear-gradient(180deg,transparent,#04102fd9 55%)}
+#pira-exato .card h3{color:#fff}
+#pira-exato .card .meta{color:#cbd5e1}
+#pira-exato .grid{gap:18px}
+#pira-exato .rail{top:430px}
+#pira-exato .ad{border:0!important;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px #0a1e4a1a}
+#pira-exato footer{background:#0a1e4a;color:#dbeafe;border-radius:22px 22px 0 0;margin-top:10px}
+.pira-mais{display:block;margin:22px auto 6px;background:#0a1e4a;color:#fff;border:0;border-radius:999px;padding:14px 34px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px #0a1e4a33}
+.pira-conta{text-align:center;color:#5b6b8c;font-size:13px;margin:0 0 18px}
+.pira-meta{display:flex;gap:18px;align-items:center;justify-content:space-between;width:min(1014px,calc(100% - 32px));margin:18px auto;background:linear-gradient(90deg,#0a1e4a,#1468e6);color:#fff;border-radius:18px;padding:20px 26px;box-shadow:0 14px 34px #1468e633}
+.pira-meta b{font-size:22px}.pira-meta a{background:#ffc331;color:#0a1e4a;font-weight:800;border-radius:999px;padding:12px 22px;white-space:nowrap}
+body[data-tab="videos"] .card::after{content:'▶';position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#0a1e4acc;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid #ffffffaa}
+@media(max-width:760px){#pira-exato .hero{min-height:240px}#pira-exato .hero .wrap{min-height:240px}#pira-exato .hero .capy{max-height:120px!important}.pira-meta{flex-direction:column;text-align:center}#pira-exato nav{overflow-x:auto}}
+</style><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="PiraCidade"><meta property="og:url" content="https://piracidade.com.br/sobre.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sobre — PiraCidade"><meta name="twitter:description" content="O que é o PiraCidade: jornal digital privado e independente de Piracicaba e das 24 cidades da Região Metropolitana, sem vínculo com a Prefeitura."><meta name="twitter:image" content="https://danilobeer.github.io/assets/piracidade-capa.webp"><style id="pira-pente-fino-css">#pira-exato nav{overflow-x:auto;scrollbar-width:none;max-width:100%}#pira-exato nav::-webkit-scrollbar{display:none}.modal{z-index:120!important;padding:10px!important}.modal .sheet{width:min(720px,100%);max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;position:relative;font-size:16px;line-height:1.6}#mCloseTop{position:sticky;top:0;float:right;width:52px;height:52px;border:0;border-radius:50%;background:#0A2A6B;color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:2}#mClose{width:100%;min-height:54px;font-size:17px;margin-top:14px}@media(max-width:760px){.modal{padding:6px!important}.modal .sheet{max-height:96dvh!important;padding:16px!important;border-radius:16px!important}.modal .img{height:200px!important}.modal h2{font-size:24px!important}.modal p{font-size:16px!important}}</style><style id="pira-pente-fino-css">#pira-exato nav{overflow-x:auto;scrollbar-width:none;max-width:100%}#pira-exato nav::-webkit-scrollbar{display:none}@media(max-width:1500px){#pira-exato nav{gap:10px;font-size:11.5px}#pira-exato .search{min-width:105px;padding:7px 8px}}.modal{z-index:120!important;padding:10px!important}.modal .sheet{width:min(720px,100%);max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;position:relative;font-size:16px;line-height:1.6}#mCloseTop{position:sticky;top:0;float:right;width:52px;height:52px;border:0;border-radius:50%;background:#0A2A6B;color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:2}#mClose{width:100%;min-height:54px;font-size:17px;margin-top:14px}@media(max-width:760px){.modal{padding:6px!important}.modal .sheet{max-height:96dvh!important;padding:16px!important;border-radius:16px!important}.modal .img{height:200px!important}.modal h2{font-size:24px!important}.modal p{font-size:16px!important}}</style><style id="pira-pente-fino-css">#pira-exato nav{overflow-x:auto;scrollbar-width:none;max-width:100%}#pira-exato nav::-webkit-scrollbar{display:none}@media(max-width:1500px){#pira-exato nav{gap:10px;font-size:11.5px}#pira-exato .search{display:none}}.modal{z-index:120!important;padding:10px!important}.modal .sheet{width:min(720px,100%);max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;position:relative;font-size:16px;line-height:1.6}#mCloseTop{position:sticky;top:0;float:right;width:52px;height:52px;border:0;border-radius:50%;background:#0A2A6B;color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:2}#mClose{width:100%;min-height:54px;font-size:17px;margin-top:14px}@media(max-width:760px){.modal{padding:6px!important}.modal .sheet{max-height:96dvh!important;padding:16px!important;border-radius:16px!important}.modal .img{height:200px!important}.modal h2{font-size:24px!important}.modal p{font-size:16px!important}}</style><style id="logo-sapucaia-pensil-2026-12-28">header img{height:54px!important;width:auto;object-fit:contain}#logoFoot{width:216px;height:auto;background:#04102f;border-radius:14px;padding:8px}@media(max-width:760px){header img{height:44px!important}}</style><style id="pira-auditoria-2026-12-28">html,body{overflow-x:clip;max-width:100%}img{max-width:100%}#pira-exato .card h3,#pira-exato .hcard h2{overflow-wrap:anywhere}.modal .sheet{max-width:min(720px,calc(100vw - 12px))}@media(max-width:760px){#pira-exato .cards{grid-template-columns:1fr 1fr;gap:10px}#pira-exato .card h3{font-size:15px;line-height:1.3}}</style><style id="cidades-fonte-unica">:root{}
+/* padrao visual cidades 28/12/2026: moderno, topo/menu/hero/cards iguais nas 25 */
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 520px at 85% -80px,#123a8a55,transparent 60%),radial-gradient(900px 480px at -10% 320px,#0ea5e922,transparent 55%),#030a24}
+#pira-exato{background:transparent}
+.topbar{background:#02061acc;backdrop-filter:blur(8px);font-size:12px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.topbar::-webkit-scrollbar{display:none}
+#pira-exato header{height:auto;min-height:70px;flex-wrap:wrap;row-gap:0;background:#04102fd9;backdrop-filter:blur(14px);box-shadow:0 10px 30px #00000055;padding-top:8px;padding-bottom:8px}
+#pira-exato header>a{flex:none;display:flex;align-items:center}
+#pira-exato header img{height:68px!important;width:auto;max-width:170px;object-fit:contain;display:block}
+#pira-exato nav{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;gap:4px;margin-left:8px;padding:4px 2px}
+#pira-exato nav::-webkit-scrollbar{display:none}
+#pira-exato nav a{padding:7px 11px;border-radius:99px;transition:.2s}
+#pira-exato nav a:hover{background:#ffffff14;opacity:1}
+#pira-exato nav .on{background:linear-gradient(90deg,#2563eb,#2f9bff);border-bottom:none;font-weight:700}
+#pira-exato .search{flex:none;border-radius:99px;background:#ffffff0d}
+#pira-exato .hero{border-radius:22px;border:1px solid #ffffff2b;box-shadow:0 24px 50px #00000066;margin-top:16px}
+#pira-exato .hero .brand img.logo{width:300px}
+#pira-exato .hero .brand img.capy{height:150px}
+#pira-exato .flag-hero{height:30px;width:45px;object-fit:cover;border-radius:5px;border:1px solid #ffffff66;vertical-align:-8px;margin-right:8px}
+#pira-exato .pill{backdrop-filter:blur(6px)}
+#pira-exato .btn{border-radius:99px;box-shadow:0 10px 24px #2563eb55;transition:.2s}
+#pira-exato .btn:hover{transform:translateY(-2px)}
+#pira-exato .chip{border-radius:99px;transition:.2s}
+#pira-exato .chip:hover{border-color:#2f9bff;background:#0b2456}
+#pira-exato h2{position:relative;padding-left:14px}
+#pira-exato h2:before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:99px;background:linear-gradient(180deg,#2f9bff,#22c55e)}
+#pira-exato .card{border-radius:18px;box-shadow:0 14px 34px #00000055;transition:transform .25s,border-color .25s,box-shadow .25s}
+#pira-exato .card:hover{transform:translateY(-5px);box-shadow:0 22px 44px #00000077}
+#pira-exato .card .in{padding:16px;width:100%}
+#pira-exato .tag{border-radius:99px;padding:4px 10px;box-shadow:0 6px 16px #00000055}
+#pira-exato .busca{border-radius:99px;background:#ffffff0d;padding:13px 18px;outline:none;transition:.2s}
+#pira-exato .busca:focus{border-color:#2f9bff;box-shadow:0 0 0 3px #2f9bff33}
+#pira-exato .video,#pira-exato .rank{border-radius:18px;box-shadow:0 14px 34px #00000055}
+#pira-exato .allcities a{border-radius:14px;align-items:center;transition:.2s}
+#pira-exato .allcities a:hover{transform:translateY(-2px);background:#0b2456}
+#pira-exato .allcities .band{width:44px;height:30px;object-fit:cover;border-radius:4px;border:1px solid #ffffff33;flex:none}
+#pira-exato .allcities .info{flex:1;min-width:0}
+#pira-exato footer img{height:46px;width:auto}
+@media(max-width:1400px){#pira-exato .rail{display:none!important}}
+@media(max-width:1100px){#pira-exato .search{display:none}}
+@media(max-width:760px){
+#pira-exato header{min-height:0;padding:8px 14px 6px;gap:10px}
+#pira-exato header img{height:58px!important;max-width:140px}
+#pira-exato nav{order:3;flex-basis:100%;margin-left:0;padding:6px 0 4px;font-size:12.5px}
+#pira-exato .hero{border-radius:16px;margin:12px 10px 0;width:auto}
+#pira-exato .hero .wrap{padding:16px 16px 14px}
+#pira-exato .hero .brand img.logo{display:block;width:118px;max-width:34vw;margin-bottom:18px}
+#pira-exato .hero .brand img.capy{height:96px;margin-left:-34px}
+#pira-exato .hero .brand .loc{display:none}
+#pira-exato h1{font-size:30px}
+#pira-exato .sub{font-size:13px;max-width:250px}
+#pira-exato .g3{grid-template-columns:1fr}
+#pira-exato .g3 .card{min-height:240px}
+#pira-exato .g4{grid-template-columns:1fr 1fr;gap:10px}
+#pira-exato .g4 .card{min-height:178px}
+#pira-exato .g4 .card h3{font-size:13.5px;line-height:1.32}
+#pira-exato .g4 .card .in{padding:11px}
+#pira-exato .allcities{grid-template-columns:1fr 1fr}
+#pira-exato .banner,#pira-exato .native{max-width:100%}
+html,body{overflow-x:clip}
+}
+</style><script src="/assets/piracidade-temas-data.js?v=3"></script><script src="/assets/piracidade-binarios-data.js?v=3"></script><script src="/assets/js/piracidade-binarios.js?v=3"></script><script id="pc27-guard">/* padronizacao 2027: marca cedo p/ CSS esconder chrome antigo sem flash; container nativo reservado p/ dp-adsterra nao duplicar slots (preenchimento no piracidade-padrao-2027.js, mesmas zonas) */document.documentElement.className+=" pc27-on";document.addEventListener("DOMContentLoaded",function(){if(!document.getElementById("container-70d248fa11cfba903dc71a9b316f1bd5")){var d=document.createElement("div");d.id="container-70d248fa11cfba903dc71a9b316f1bd5";d.style.display="none";d.textContent="Publicidade nativo PiraCidade reservado pela padronizacao 2027 — preenchimento no script padrao, sem duplicar.";document.body.appendChild(d)}});</script><link rel="stylesheet" href="/assets/piracidade-padrao-2027.css?v=1"></head><body><div id="pira-exato">
+<div id="pira-open"><img src="/assets/piracidade-logo.svg" alt="PiraCidade"></div>
+<div class="topbar"><a href="privacidade.html">🛡 Segurança e Privacidade</a><a href="termos.html">Termos de Uso</a><a href="contato.html">✉ Contato — Enviar mensagem</a></div>
+<header><a href="/"><img src="/assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque"></a>
+<nav><a class="" href="/">Início</a><a class="" href="noticias.html">Notícias</a><a class="" href="cidades.html">Cidades</a><a class="" href="agricultura.html">Agricultura</a><a class="" href="eventos.html">Eventos</a><a class="" href="cultura.html">Cultura</a><a class="" href="economia.html">Economia</a><a class="" href="saude.html">Saúde</a><a class="" href="esporte.html">Esporte</a><a class="" href="educacao.html">Educação</a><a class="" href="transito.html">Trânsito</a><a class="" href="emprego.html">Emprego</a><a class="" href="policia.html">Polícia</a><a class="" href="videos.html">Vídeos</a><a class="on" href="sobre.html">Sobre</a></nav>
+<a class="search" href="noticias.html">⌕ Buscar no portal...</a></header>
+<aside class="rail l"><div class="ad" data-dp-ad="160x600" data-slot="piracidade-sobre-lateral-l-1">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div><div class="ad" data-dp-ad="160x300" data-slot="piracidade-sobre-lateral-l-2">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 300</b></div style="height:300px"><div class="ad" data-dp-ad="160x300" data-slot="piracidade-sobre-lateral-l-3">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 300</b></div style="height:300px"></aside><aside class="rail r"><div class="ad" data-dp-ad="160x600" data-slot="piracidade-sobre-lateral-r-1">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div><div class="ad" data-dp-ad="160x300" data-slot="piracidade-sobre-lateral-r-2">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 300</b></div style="height:300px"><div class="ad" data-dp-ad="160x300" data-slot="piracidade-sobre-lateral-r-3">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 300</b></div style="height:300px"></aside>
+<section class="hero" style="background-image:url('/assets/cidades-3d/piracicaba.webp')"><div class="wrap"><div class="txt"><span class="pill">PIRACIDADE</span><h1>Contato  <br><span>em destaque</span></h1><p class="sub">Fale com o PiraCidade: pauta, correção, publicidade, privacidade (LGPD) e relato responsável de segurança.</p></div><div class="brand"><img class="logo" src="/assets/piracidade-logo.svg" alt="PiraCidade"></div></div></section><div class="wrap"><section style="background:#071638;border:1px solid #ffffff26;border-radius:14px;padding:20px;margin:14px 0"><h2 style="margin:0 0 8px;font-size:22px">01 · Enviar mensagem</h2><p style="color:#dbeafe;line-height:1.65;margin:0">Para pauta, correção de matéria, publicidade ou dúvidas sobre o portal, escreva para <a href="mailto:contato@piracidade.com.br">contato@piracidade.com.br</a> ou fale com <a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">@piracidadeoficial</a> nas redes sociais.</p></section><section style="background:#071638;border:1px solid #ffffff26;border-radius:14px;padding:20px;margin:14px 0"><h2 style="margin:0 0 8px;font-size:22px">02 · Correção de matéria</h2><p style="color:#dbeafe;line-height:1.65;margin:0">Identificou erro ou conteúdo indevido? Envie o link da matéria e a correção sugerida; a redação analisa e corrige quando confirmado.</p></section><section style="background:#071638;border:1px solid #ffffff26;border-radius:14px;padding:20px;margin:14px 0"><h2 style="margin:0 0 8px;font-size:22px">03 · Privacidade e segurança</h2><p style="color:#dbeafe;line-height:1.65;margin:0">Solicitações de privacidade (LGPD) e relato responsável de vulnerabilidade pelo mesmo e-mail, com o assunto “Privacidade” ou “Segurança”.</p></section><div class="ad native" data-dp-ad="nativo" data-slot="piracidade-contato-nativo">📣 Espaço reservado para anúncio<br><small>Nativo</small></div></div><footer><div><img src="/assets/piracidade-logo.svg" alt="PiraCidade">
+<b>PiraCidade</b> — A cidade em destaque · Piracicaba, São Paulo · Brasil<br>
+Veículo privado e independente, sem vínculo com a Prefeitura.</div>
+<div><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Instagram @piracidadeoficial</a> · <a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads</a> · <a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.linkedin.com/company/piracidade/" target="_blank" rel="noopener">LinkedIn</a><br>
+<a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a> · <a href="contato.html">Contato</a> · © 2026 PiraCidade</div></footer>
 </div>
-<section class="anuncie-box" id="anuncie"><h2>Anuncie no PiraCidade</h2>
-<p>Sua marca para Piracicaba e 24 cidades da região. Para publicidade, escreva para comercial@piracidade.com.br ou fale com @piracidadeoficial no Instagram.</p>
-<a class="btn" href="mailto:comercial@piracidade.com.br?subject=Anuncie%20no%20PiraCidade">Anunciar por e-mail</a>
-<a class="btn" href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener">Falar no Instagram</a></section>
-<div class="ad ad-728" data-slot="house-1" role="complementary" aria-label="Publicidade"><small>Publicidade</small><a class="slot" href="contato.html#anuncie"><b>Anuncie no PiraCidade</b><span>Sua marca para Piracicaba e 24 cidades da região</span></a></div>
-</main>
-<footer class="pira-footer-ex13"><div class="pf-grid wrap"><div><a href="index.html"><img loading="eager" fetchpriority="high" decoding="async" class="pf-logo" src="assets/piracidade-logo.svg" alt="PiraCidade — A cidade em destaque" width="640" height="473"></a><p>O portal que valoriza Piracicaba e mantém você bem informado todos os dias.</p><p class="pf-redes"><a href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/piracidadeoficial" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener" aria-label="Threads">@</a></p></div><div><h3>Navegação</h3><ul><li><a href="index.html">Início</a></li><li><a href="noticias.html">Notícias</a></li><li><a href="piracicaba.html">Cidade</a></li><li><a href="esporte.html">Esporte</a></li><li><a href="cultura.html">Cultura</a></li></ul></div><div><h3>Editorias</h3><ul><li><a href="noticias.html">Geral</a></li><li><a href="economia.html">Economia</a></li><li><a href="educacao.html">Educação</a></li><li><a href="saude.html">Saúde</a></li><li><a href="videos.html">Vídeos</a></li></ul></div><div><h3>Institucional</h3><ul><li><a href="sobre.html">Quem somos</a></li><li><a href="contato.html#anuncie">Anuncie</a></li><li><a href="contato.html">Trabalhe conosco</a></li><li><a href="privacidade.html">Política de privacidade</a></li><li><a href="termos.html">Termos de uso</a></li><li><a href="contato.html">Fale conosco</a></li></ul></div><div id="assinar"><h3>Receba as notícias</h3><p>Cadastre seu e-mail e fique por dentro de tudo.</p><form id="news-form"><input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button type="submit">Assinar</button></form><p class="res" id="news-res" aria-live="polite"></p></div></div><div class="pf-base">© <span id="ano"></span> PiraCidade — A cidade em destaque. Todos os direitos reservados. &nbsp;|&nbsp; 📍 Piracicaba — SP</div></footer>
-<nav class="bottombar" aria-label="Navegação rápida"><a href="index.html"><b>⌂</b>Início</a><a href="noticias.html"><b>📰</b>Notícias</a><a href="videos.html"><b>▶</b>Vídeos</a><a href="cidades.html"><b>📍</b>Cidade</a><button type="button" id="menu-inferior" aria-controls="gaveta" aria-expanded="false"><b>☰</b>Menu</button></nav>
-
 <script>
-document.addEventListener('DOMContentLoaded',function(){
- var d=document.getElementById('data-hoje'); if(d)d.textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- var a=document.getElementById('ano'); if(a)a.textContent=new Date().getFullYear();
- var h=document.getElementById('hamb'),g=document.getElementById('gaveta');
- function menu(){if(g){g.classList.toggle('open');h&&h.setAttribute('aria-expanded',g.classList.contains('open'))}}
- h&&h.addEventListener('click',menu);
- var mi=document.getElementById('menu-inferior'); mi&&mi.addEventListener('click',function(){menu();window.scrollTo({top:0,behavior:'smooth'})});
- var b=document.getElementById('btn-busca'),s=document.getElementById('busca');
- b&&b.addEventListener('click',function(){if(s){s.classList.toggle('open');b.setAttribute('aria-expanded',s.classList.contains('open'));var i=s.querySelector('input');i&&i.focus()}});
- var nf=document.getElementById('news-form'); nf&&nf.addEventListener('submit',function(e){e.preventDefault();location.href='mailto:contato@piracidade.com.br?subject='+encodeURIComponent('Assinar notícias PiraCidade')+'&body='+encodeURIComponent('Quero receber as notícias do PiraCidade.')});
-});
-</script></body></html>
+var q=document.getElementById('q');
+if(q)q.addEventListener('input',function(){var t=q.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+document.querySelectorAll('#grid .noticia').forEach(function(c){var s=c.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+c.style.display=s.includes(t)?'':'none'})});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});
+</script><script src="/assets/js/dp-adsterra.js?v=49" defer></script>
+<script id="pira-premium-js">
+(function(){
+ var seen={},cards=[].slice.call(document.querySelectorAll('.card.noticia'));
+ cards.forEach(function(c){var k=c.getAttribute('href')+'|'+(c.querySelector('h3')||{}).textContent;
+  if(seen[k]){c.remove()}else{seen[k]=1}});
+ document.querySelectorAll('.grid').forEach(function(g){if(!g.querySelector('.card')){var p=g.previousElementSibling;if(p&&p.classList.contains('sec'))p.style.display='none';g.style.display='none'}});
+ var grids=[].slice.call(document.querySelectorAll('.grid'));
+ var main=grids[grids.length-1];
+ if(main){
+  var items=[].slice.call(main.querySelectorAll('.card.noticia'));
+  var LIM=9,shown=Math.min(LIM,items.length);
+  function apply(){items.forEach(function(c,i){c.style.display=i<shown?'':'none'});
+   conta.textContent='Mostrando '+shown+' de '+items.length;
+   btn.style.display=shown>=items.length?'none':''}
+  var btn=document.createElement('button');btn.className='pira-mais';btn.textContent='Mostrar mais ⌄';
+  var conta=document.createElement('p');conta.className='pira-conta';
+  main.after(conta);main.after(btn);
+  btn.onclick=function(){shown=Math.min(shown+9,items.length);apply()};
+  if(items.length>LIM)apply();else{btn.remove();conta.remove()}
+ }
+})();
+</script><script id="pira-temas-resolver">(function(){var T=window.PIRACIDADE_TEMAS||{};document.querySelectorAll('[style*="piracidade-temas/"]').forEach(function(e){var s=e.getAttribute("style"),m=s.match(/piracidade-temas\/([^'")]+)/);if(m&&T[m[1]])e.setAttribute("style",s.replace(/url\([^)]+\)/,"url("+T[m[1]]+")"));});})();</script><script id="pira-retorno-modal">(function(){try{var r=JSON.parse(sessionStorage.getItem('piraRestaurar')||'null');if(r&&r.url&&location.pathname===new URL(r.url,location.origin).pathname){sessionStorage.removeItem('piraRestaurar');requestAnimationFrame(function(){scrollTo(0,r.y||0)});}}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;var m=(a.getAttribute('href')||'').match(/#([A-Za-z0-9_-]+)$/);if(!m)return;if(['cidades','ultimas','conteudo','manchetes','mais-lidas'].indexOf(m[1])>-1)return;try{sessionStorage.setItem('piraRetorno',JSON.stringify({slug:m[1],url:location.pathname+location.search,y:Math.max(0,Math.round(a.getBoundingClientRect().top+scrollY-120))}));}catch(err){}},true);
+document.querySelectorAll('img.band,img[src*="wikimedia"]').forEach(function(i){i.addEventListener('error',function(){i.style.display='none'});if(i.complete&&!i.naturalWidth)i.style.display='none';});})();</script><script src="/assets/piracidade-padrao-2027.js?v=1"></script></body></html>

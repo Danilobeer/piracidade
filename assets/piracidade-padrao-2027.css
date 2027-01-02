@@ -1,0 +1,121 @@
+/* PiraCidade padronizacao 2027 (aprovada Danilo 02/01/2027) — chrome unico
+   barrinha/cabecalho azul/menu branco/rodape navy + layout com laterais.
+   Conteudo, materias, modal e scripts existentes preservados. */
+html.pc27-on body{background:#e8eef5!important;color:#0f1e3d;font-family:Arial,Helvetica,sans-serif;margin:0;overflow-x:clip}
+html.pc27-on *{box-sizing:border-box}
+.pc27-barrinha{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#071633;color:#dbe7ff;font-size:12.5px;padding:6px 18px;text-transform:capitalize;font-family:Arial,Helvetica,sans-serif}
+.pc27-barrinha a{color:#dbe7ff;text-decoration:none;margin-left:14px;text-transform:none}
+.pc27-cab{display:flex;align-items:center;gap:26px;background:linear-gradient(90deg,#0a2a6b,#0d47a1);padding:14px 26px;font-family:Arial,Helvetica,sans-serif}
+.pc27-cab .pc27-logo img{height:96px;width:auto;display:block}
+.pc27-busca{flex:1;display:flex;max-width:640px;margin:auto}
+.pc27-busca input{flex:1;min-width:0;padding:13px 16px;border:0;border-radius:10px 0 0 10px;font-size:15px}
+.pc27-busca button{background:#ffc107;border:0;font-weight:800;padding:0 22px;border-radius:0 10px 10px 0;cursor:pointer;font-size:15px}
+.pc27-redes{display:flex;gap:8px;flex-wrap:wrap}
+.pc27-redes a{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.pc27-menu{display:flex;gap:2px;align-items:center;background:#fff;padding:0 14px;box-shadow:0 2px 8px #0002;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:60;scrollbar-width:none;font-family:Arial,Helvetica,sans-serif}
+.pc27-menu::-webkit-scrollbar{display:none}
+.pc27-menu a{padding:12px 6px;font-size:12.8px;font-weight:700;color:#16305e;text-decoration:none}
+.pc27-menu a.on{color:#d97706;box-shadow:inset 0 -3px #f59e0b}
+.pc27-menu a.pc27-manda{background:#f97316;color:#fff;border-radius:20px;padding:8px 14px;margin-left:auto}
+.pc27-layout{display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:14px;max-width:1440px;margin:0 auto;padding:14px;font-family:Arial,Helvetica,sans-serif}
+.pc27-rail{display:flex;flex-direction:column;gap:12px}
+.pc27-ad{position:relative;border-radius:12px;overflow:hidden;flex:none;width:160px}
+.pc27-ad .pc27-house{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#fff;font-weight:800;text-decoration:none;font-size:17px;line-height:1.25}
+.pc27-ad .pc27-house small{opacity:.88;font-weight:600;font-size:11px;margin-top:6px}
+.pc27-ad .pc27-rotulo{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#ffffffcc;z-index:3;pointer-events:none}
+.pc27-ad iframe{position:relative;z-index:2;border:0;display:block;margin:0 auto;background:transparent}
+.pc27-main{min-width:0}
+.pc27-main img{max-width:100%}
+.pc27-hero{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}
+.pc27-hero-card{position:relative;border-radius:16px;overflow:hidden;min-height:430px;background:#0a2a6b center/cover;color:#fff;display:block;text-decoration:none}
+.pc27-hero-card .pc27-veu{position:absolute;inset:0;background:linear-gradient(90deg,#04122ee0 30%,#04122e33 78%)}
+.pc27-hero-card .pc27-txt{position:absolute;left:26px;bottom:26px;max-width:58%;z-index:2}
+.pc27-tag{display:inline-block;background:#dc2626;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:4px 8px;letter-spacing:.05em;text-transform:uppercase}
+.pc27-hero-card h1{font-size:32px;line-height:1.12;margin:10px 0;color:#fff}
+.pc27-hero-card .pc27-mascote{position:absolute;right:6px;bottom:0;height:400px;width:auto;filter:drop-shadow(0 10px 18px #000a);z-index:1}
+.pc27-meta{color:#64748b;font-size:12px;margin-top:4px}
+.pc27-hero-card .pc27-meta{color:#dbe7ff}
+.pc27-ultimas{background:#fff;border-radius:16px;padding:18px}
+.pc27-ultimas h2{margin:0 0 6px;font-size:20px;color:#0f1e3d}
+.pc27-ultimas a{display:block;padding:11px 0;border-top:1px solid #e2e8f0;color:#0f1e3d;text-decoration:none}
+.pc27-ultimas b{font-size:14.5px;line-height:1.35}
+.pc27-sec{font-size:24px;margin:26px 0 12px;color:#0f1e3d}
+.pc27-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pc27-card{background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:#0f1e3d;display:block}
+.pc27-card .pc27-foto{height:140px;background:#cbd5e1 center/cover}
+.pc27-card .pc27-in{padding:14px 16px}
+.pc27-card h3{font-size:15.5px;line-height:1.35;margin:8px 0 6px}
+.pc27-banner728{max-width:728px;margin:22px auto;border-radius:12px;overflow:hidden}
+.pc27-banner728 a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:90px;color:#fff;text-decoration:none;padding:10px 16px}
+.pc27-banner728 .pc27-b-t{font-size:24px;font-weight:900;line-height:1.1}
+.pc27-banner728 small{opacity:.9;font-size:12px;margin-top:4px}
+.pc27-xv{background:#0a0a0a;color:#fff;border-radius:16px;padding:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.pc27-xv .pc27-placar{font-size:34px;font-weight:900}
+.pc27-xv a{background:#fff;color:#000;border-radius:20px;padding:10px 18px;font-weight:800;margin-left:auto;text-decoration:none}
+.pc27-manda-linha{display:grid;grid-template-columns:1fr 300px;gap:14px;margin-top:16px;align-items:stretch}
+.pc27-manda-bloco{background:#f97316;color:#fff;border-radius:16px;padding:24px;text-decoration:none;display:block}
+.pc27-manda-bloco h2{margin:0 0 6px;color:#fff}
+.pc27-300{width:300px;max-width:100%;margin:0 auto}
+.pc27-cidades{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pc27-cidade{background:#fff;border-radius:12px;padding:14px 10px;text-align:center;font-weight:800;color:#0f1e3d;text-decoration:none;font-size:14px}
+.pc27-cidade img{width:72px;height:48px;object-fit:contain;display:block;margin:0 auto 8px;border:1px solid #e2e8f0;border-radius:5px;background:#fff}
+.pc27-nativo{background:#fff;border:2px dashed #cbd5e1;border-radius:12px;padding:14px;text-align:center;color:#64748b;margin-top:16px;min-height:120px}
+.pc27-nativo .pc27-house-cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:8px}
+.pc27-nativo .pc27-house-cards a{flex:1 1 180px;max-width:260px;color:#fff;text-decoration:none;border-radius:12px;padding:16px 14px;text-align:left}
+.pc27-titulo{background:linear-gradient(90deg,#0a2a6b,#0d47a1);color:#fff;border-radius:16px;padding:28px;position:relative;overflow:hidden;min-height:190px}
+.pc27-titulo h1{font-size:38px;margin:8px 0;color:#fff;max-width:70%}
+.pc27-titulo p{max-width:62%}
+.pc27-titulo img.pc27-mascote-t{position:absolute;right:18px;bottom:0;height:190px;width:auto}
+.pc27-titulo-barra{display:flex;align-items:baseline;gap:12px;background:#fff;border-radius:12px;padding:12px 18px;margin:12px 0 4px}
+.pc27-titulo-barra h1{font-size:24px;margin:0;color:#0f1e3d}
+.pc27-titulo-barra span{color:#64748b;font-size:13px}
+.pc27-main .pira-capa-2027{width:100%!important;margin:0 auto 6px!important;border-radius:16px}
+.pc27-arquivo{background:#fff;border-radius:16px;padding:22px;margin-top:26px}
+.pc27-arquivo button{background:#0d47a1;color:#fff;border:0;border-radius:20px;padding:11px 20px;font-weight:800;cursor:pointer}
+.pc27-footer{background:#071633;color:#dbe7ff;margin-top:34px;font-family:Arial,Helvetica,sans-serif}
+.pc27-fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;max-width:1200px;margin:auto;padding:30px 22px}
+.pc27-flogo{height:86px;width:auto}
+.pc27-footer a{display:block;padding:4px 0;color:#dbe7ff;text-decoration:none}
+.pc27-footer h3{color:#fff}
+.pc27-fbase{text-align:center;border-top:1px solid #ffffff2a;padding:14px;font-size:13px}
+.pc27-fbase a{display:inline}
+/* chrome antigo divergente: escondido, conteudo preservado */
+html.pc27-on body>nav[data-dp-legal],html.pc27-on .nh-topbar,html.pc27-on .topbar,html.pc27-on header.mast,html.pc27-on header.topo,html.pc27-on nav.main,html.pc27-on nav.tabs,html.pc27-on nav.drawer,html.pc27-on .bottombar,html.pc27-on footer.pira-footer-ex13,html.pc27-on #pira-exato>header,html.pc27-on #pira-exato>footer,html.pc27-on .pira-v2-ad,html.pc27-on .pira-v2-agora,html.pc27-on .pira-meta,html.pc27-on #pira-exato>.rail,html.pc27-on .ad-rail,html.pc27-on .dp-ad-banner-970,html.pc27-on .dp-adsterra,html.pc27-on .dp-ad-lateral,html.pc27-on .lateral,html.pc27-on #previa-badge,html.pc27-on .nomeiae-mobile,html.pc27-on #jornal-capivara{display:none!important}
+html.pc27-on #pira-exato{background:transparent!important;color:#0f1e3d!important;overflow:visible!important}
+html.pc27-on #pira-exato>.wrap{max-width:none!important;margin:0!important;padding:0!important}
+html.pc27-on .pc27-main>.wrap{max-width:none!important;margin:0!important;padding:0!important}
+html.pc27-on .pc27-main main.wrap{max-width:none!important;margin:0!important;padding:0!important}
+@media(max-width:1100px){.pc27-layout{grid-template-columns:minmax(0,1fr)}.pc27-rail{display:none}.pc27-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .pc27-barrinha .pc27-links{display:none}
+ .pc27-cab{flex-direction:column;gap:10px;padding:12px}
+ .pc27-cab .pc27-logo img{height:84px}
+ .pc27-busca{width:100%}
+ .pc27-redes{flex-wrap:wrap;justify-content:center}
+ .pc27-hero{grid-template-columns:1fr}
+ .pc27-hero-card{min-height:380px}
+ .pc27-hero-card .pc27-txt{max-width:64%;left:18px;bottom:18px}
+ .pc27-hero-card h1{font-size:25px}
+ .pc27-hero-card .pc27-mascote{height:205px}
+ .pc27-grid{grid-template-columns:1fr}
+ .pc27-cidades{grid-template-columns:repeat(2,1fr)}
+ .pc27-fgrid{grid-template-columns:1fr}
+ .pc27-xv{flex-direction:column;align-items:flex-start}
+ .pc27-xv a{margin:0}
+ .pc27-manda-linha{grid-template-columns:1fr}
+ .pc27-titulo h1{font-size:30px}
+ .pc27-titulo img.pc27-mascote-t{height:130px;opacity:.95}
+ .pc27-layout{padding:10px}
+}
+html.pc27-on body>footer.pc27-footer{display:block!important}
+html.pc27-on .pc27-main .pc27-titulo-barra{display:flex!important}
+/* vence CSS inline antigo com !important (home escura premium etc) */
+html.pc27-on body.pc27-body{background:#e8eef5!important;color:#0f1e3d!important;font-family:Arial,Helvetica,sans-serif!important}
+html.pc27-on .pc27-layout{background:#e8eef5!important}
+html.pc27-on header.pc27-cab{background:linear-gradient(90deg,#0a2a6b,#0d47a1)!important}
+html.pc27-on .pc27-cab .pc27-logo img{height:96px!important;width:auto!important;background:transparent!important}
+html.pc27-on nav.pc27-menu{background:#fff!important}
+html.pc27-on footer.pc27-footer{background:#071633!important;color:#dbe7ff!important}
+.pc27-hero-card h1,.pc27-sec,.pc27-ultimas h2,.pc27-card h3,.pc27-titulo h1{font-family:Arial,Helvetica,sans-serif!important}
+@media(max-width:760px){html.pc27-on .pc27-cab .pc27-logo img{height:84px!important}}
+html.pc27-on nav[data-dp-legal]{display:none!important}

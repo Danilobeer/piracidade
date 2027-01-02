@@ -1,0 +1,5 @@
+Contact: https://piracidade.com.br/contato.html
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://piracidade.com.br/.well-known/security.txt
+Policy: https://piracidade.com.br/privacidade.html

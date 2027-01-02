@@ -160,6 +160,8 @@
   if(ancora)ancora.after(topoAd);else main.insertBefore(topoAd,main.firstChild);
   var wrap300=document.createElement("div");wrap300.className="pc27-300";
   wrap300.appendChild(slot(300,250,HOUSE[16]));
+  var grade=main.querySelector(".grid");
+  if(grade){var w3=document.createElement("div");w3.className="pc27-300";w3.appendChild(slot(300,250,HOUSE[15]));grade.after(w3);}
   main.appendChild(banner728("anuncie"));
   main.appendChild(wrap300);
   main.appendChild(banner728("muse"));
@@ -281,6 +283,7 @@
  function fotoCards(){
   var T=window.PIRACIDADE_TEMAS||{};
   document.querySelectorAll('[data-img]').forEach(function(e){var u=T[e.getAttribute('data-img')];if(u){e.style.backgroundImage='url("'+u+'")';e.classList.add('pc27-com-foto');}});
+  document.querySelectorAll('.card.noticia[style*="piracidade-temas/"]').forEach(function(e){var m=(e.getAttribute('style')||'').match(/piracidade-temas\/([^\/'")]+)/);if(m&&T[m[1]]){e.style.backgroundImage='url("'+T[m[1]]+'")';e.classList.add('pc27-com-foto');}});
   document.querySelectorAll('img[data-tema],img[data-tema-lazy]').forEach(function(i){var u=T[i.getAttribute('data-tema')||i.getAttribute('data-tema-lazy')];if(u&&!i.getAttribute('src'))i.src=u;});
   document.querySelectorAll('article.card').forEach(function(c){
    if(c.querySelector('img,.foto,.pc27-cardfoto'))return;

@@ -150,3 +150,11 @@ html.pc27-clube .stripes,html.pc27-clube .xv27-stripes,html.pc27-clube .cl27-str
 #pira-exato .card.noticia.pc27-com-foto .meta{color:#64748b!important}
 .pc27-ad-topo{display:block!important;visibility:visible!important;opacity:1!important;min-height:90px!important;width:100%!important}
 .pc27-ad-topo a{display:flex!important;min-height:90px!important}
+/* anuncio proprio com logo, nao solido */
+.pc27-house{position:relative;overflow:hidden}
+.pc27-house::before{content:"";position:absolute;inset:0;background:url('/assets/piracidade-logo.svg') center 18%/72% no-repeat;opacity:.28}
+.pc27-house>*{position:relative;z-index:1}
+.pc27-banner728 a{position:relative;overflow:hidden}
+.pc27-banner728 a::before{content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:86px;height:64px;background:url('/assets/piracidade-logo.svg') center/contain no-repeat;opacity:.9}
+@media(max-width:640px){.pc27-banner728 a::before{display:none}}
+.pc27-house::before{background-size:56% auto;background-position:center 12%;opacity:.22}
